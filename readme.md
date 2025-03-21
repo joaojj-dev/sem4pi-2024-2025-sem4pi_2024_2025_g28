@@ -2,7 +2,8 @@
 
 ## 1. Description of the Project
 
-*To Do*
+Shodrone is a platform for managing drone shows, enabling the creation, validation and simulation of aerial figure sequences.
+The system integrates different modules, including user authentication, client management, drone configuration and a simulation environment to ensure show safety.
 
 ## 2. Planning and Technical Documentation
 
@@ -10,19 +11,22 @@
 
 ## 3. How to Build
 
-*To Do*
+mvn clean install
 
 ## 4. How to Execute Tests
 
-*To Do*
+mvn test
 
 ## 5. How to Run
 
-*To Do*
+java -jar target/shodrone.jar
 
 ## 6. How to Install/Deploy into Another Machine (or Virtual Machine)
 
-*To Do*
+git clone https://github.com/SEU_REPO/shodrone.git
+cd shodrone
+mvn clean package
+docker-compose up -d
 
 ## 7. How to Generate PlantUML Diagrams
 
