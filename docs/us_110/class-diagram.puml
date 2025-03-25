@@ -1,0 +1,138 @@
+@startuml
+
+package "Client Aggregate" {
+
+    entity Client <<entity, root>>
+    class VATNumber <<value>>
+    class Name <<value>>
+    class PhoneNumber <<value>>
+    class Email <<value>>
+    class Address <<value>>
+    enum Status <<value>> {
+        created
+        regular
+        vip
+        infringed
+        deleted
+    }
+
+    entity Employee <<entity>>
+    class Role <<value>>
+
+    Client --> "1" VATNumber
+    Client --> "1" Name
+    Client --> "1" PhoneNumber
+    Client --> "1" Email
+    Client --> "1" Address
+    Client --> "1" Status
+
+    Client --> "*" Employee : has
+
+    Employee --> "1" Name
+    Employee --> "1" Email
+    Employee --> "1" PhoneNumber
+    Employee --> "1" Role
+}
+
+package "Show Aggregate" {
+
+    entity Show <<entity, root>>
+    class Name <<value>>
+    class Description <<value>>
+    class Date <<value>>
+    class Duration <<value>>
+    class Location <<value>>
+    class DroneCount <<value>>
+
+    entity Figure <<entity>>
+    class Id <<value>>
+    class Code <<value>>
+    class Category <<value>>
+    class Version <<value>>
+    class DSLCode <<value>>
+
+    Show --> "1" Name
+    Show --> "1" Description
+    Show --> "1" Date
+    Show --> "1" Duration
+    Show --> "1" Location
+    Show --> "1" DroneCount
+
+    Show --> "*" Figure : has
+
+    Figure --> "1" Id
+    Figure --> "1" Code
+    Figure --> "1" Description
+    Figure --> "1" Category
+    Figure --> "1" Version
+    Figure --> "1" DSLCode
+
+    Show --> "*" Drone : has
+}
+
+package "ShowRequest Aggregate" {
+
+    entity ShowRequest <<entity, root>>
+    class Description <<value>>
+    class Date <<value>>
+    enum Status <<value>> {
+        created
+        underReview
+        approved
+        rejected
+        cancelled
+    }
+
+    ShowRequest --> "1" Description
+    ShowRequest --> "1" Date
+    ShowRequest --> "1" Status
+
+
+    ShowRequest "1" --> "1" Client : requested by
+    ShowRequest "1" --> "*" Figure : includes
+}
+
+package "Drone Aggregate" {
+
+    entity Drone <<entity, root>>
+    class Id <<value>>
+    class SerialNumber <<value>>
+    enum Status <<value>> {
+        active
+        underMaintenance
+        removed
+    }
+
+    entity Model <<entity>>
+    class Id <<value>>
+    class Name <<value>>
+    class Manufacturer <<value>>
+    class ProgrammingLanguage <<value>>
+
+    entity Coordinate3D <<entity>>
+    class x <<value>>
+    class y <<value>>
+    class z <<value>>
+
+    Drone --> "1" Id
+    Drone --> "1" SerialNumber
+    Drone --> "1" Status
+
+    Model --> "1" Id
+    Model --> "1" Name
+    Model --> "1" Manufacturer
+    Model --> "1" ProgrammingLanguage
+
+    Coordinate3D --> "1" x
+    Coordinate3D --> "1" y
+    Coordinate3D --> "1" z
+
+    Drone "1" --> "1" Model : has
+    Drone "1" --> "1" Coordinate3D : has
+
+}
+
+
+
+
+@enduml
