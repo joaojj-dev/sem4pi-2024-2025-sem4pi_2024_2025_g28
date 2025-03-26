@@ -41,6 +41,13 @@
 			<version>5.10.1</version>
 			<scope>test</scope>
 		</dependency>
+		<!-- Hamcrest dependency -->
+		<dependency>
+			<groupId>org.hamcrest</groupId>
+			<artifactId>hamcrest-core</artifactId>
+			<version>2.2</version>
+			<scope>test</scope>
+		</dependency>
 		<!-- drivers for H2 -->
 		<dependency>
 			<groupId>com.h2database</groupId>
@@ -66,7 +73,6 @@
 				<artifactId>maven-surefire-report-plugin</artifactId>
 				<version>3.0.0</version>
 				<configuration>
-					<testFailureIgnore>true</testFailureIgnore>
 					<aggregate>true</aggregate>
 				</configuration>
 				<executions>
