@@ -74,6 +74,24 @@ package "Drone Aggregate" {
 
 }
 
+package "Figure Aggregate" {
+
+    entity Figure <<entity>>
+    class Id <<value>>
+    class Code <<value>>
+    class Category <<value>>
+    class Version <<value>>
+    class DSLCode <<value>>
+
+    Figure --> "1" Id
+    Figure --> "1" Code
+    Figure --> "1" Description
+    Figure --> "1" Category
+    Figure --> "1" Version
+    Figure --> "1" DSLCode
+
+    Figure "1" --> "*" Drone : has
+}
 
 package "Show Aggregate" {
 
@@ -85,13 +103,6 @@ package "Show Aggregate" {
     class Location <<value>>
     class DroneCount <<value>>
 
-    entity Figure <<entity>>
-    class Id <<value>>
-    class Code <<value>>
-    class Category <<value>>
-    class Version <<value>>
-    class DSLCode <<value>>
-
     Show --> "1" Name
     Show --> "1" Description
     Show --> "1" Date
@@ -100,15 +111,6 @@ package "Show Aggregate" {
     Show --> "1" DroneCount
 
     Show --> "*" Figure : has
-
-    Figure --> "1" Id
-    Figure --> "1" Code
-    Figure --> "1" Description
-    Figure --> "1" Category
-    Figure --> "1" Version
-    Figure --> "1" DSLCode
-
-    Figure "1" --> "*" Drone : has
 }
 
 package "ShowRequest Aggregate" {
@@ -135,7 +137,7 @@ package "ShowRequest Aggregate" {
 
 
     ShowRequest "1" --> "1" Client : requested by
-    ShowRequest "1" --> "*" Figure : composed by
+    ShowRequest "1" --> "1" Show : composed by
 }
 
 @enduml
