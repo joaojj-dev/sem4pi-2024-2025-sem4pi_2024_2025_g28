@@ -84,7 +84,7 @@
 					</execution>
 				</executions>
 			</plugin>
-		
+
 			<plugin>
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>
@@ -115,32 +115,6 @@
 					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
-			<plugin>
-				<groupId>org.projectlombok</groupId>
-				<artifactId>lombok-maven-plugin</artifactId>
-				<version>1.18.20.0</version>
-				<executions>
-					<execution>
-						<id>delombok</id>
-						<phase>generate-sources</phase>
-						<goals>
-							<goal>delombok</goal>
-						</goals>
-						<configuration>
-							<sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
-							<outputDirectory>${project.build.directory}/delombok</outputDirectory>
-							<addOutputDirectory>false</addOutputDirectory>
-							<formatPreferences>
-								<javaLangAsFQN>skip</javaLangAsFQN>
-							</formatPreferences>
-							<verbose>false</verbose>
-						</configuration>
-					</execution>
-					<!-- This is for delomboking also your tests sources. <execution> <id>test-delombok</id>
-						<phase>generate-test-sources</phase> <goals> <goal>testDelombok</goal> </goals>
-						<configuration> <verbose>false</verbose> </configuration> </execution> -->
-				</executions>
-			</plugin>
 
 			<!-- dependency version -->
 			<plugin>
@@ -151,7 +125,7 @@
 					<generateBackupPoms>false</generateBackupPoms>
 				</configuration>
 			</plugin>
-			
+
 			<!-- javadoc -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
@@ -159,8 +133,8 @@
 				<version>3.2.0</version>
 				<configuration>
 					<!-- UML Taglet JDK 8 -->
-					<!-- <source>1.8</source> <javadocVersion>1.8.0</javadocVersion> <taglet>org.jdrupes.taglets.plantUml.Taglet</taglet> 
-						<tagletArtifact> <groupId>org.jdrupes.taglets</groupId> <artifactId>plantuml-taglet</artifactId> 
+					<!-- <source>1.8</source> <javadocVersion>1.8.0</javadocVersion> <taglet>org.jdrupes.taglets.plantUml.Taglet</taglet>
+						<tagletArtifact> <groupId>org.jdrupes.taglets</groupId> <artifactId>plantuml-taglet</artifactId>
 						<version>1.0.5</version> </tagletArtifact> -->
 
 					<!-- UML DocLet JDK 9+ -->
@@ -188,7 +162,7 @@
 						</goals>
 					</execution>
 				</executions>
-			</plugin>			
+			</plugin>
 		</plugins>
 	</build>
 
