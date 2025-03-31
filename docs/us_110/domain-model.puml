@@ -81,21 +81,25 @@ package "Figure Aggregate" {
     class Code <<value>>
     class Category <<value>>
     class Version <<value>>
-    class DSLCode <<value>>
+    class Program <<value>>
+    class DSLValidator <<service>>
+    class Description <<value>>
 
     Figure --> "1" Id
     Figure --> "1" Code
     Figure --> "1" Description
     Figure --> "1" Category
     Figure --> "1" Version
-    Figure --> "1" DSLCode
+    Figure --> "1" Program
 
     Figure "1" --> "*" Drone : has
+
+    DSLValidator ..> Program
 }
 
-package "Show Aggregate" {
+package "ShowProposal Aggregate" {
 
-    entity Show <<entity, root>>
+    entity ShowProposal <<entity, root>>
     class Name <<value>>
     class Description <<value>>
     class Date <<value>>
@@ -103,14 +107,15 @@ package "Show Aggregate" {
     class Location <<value>>
     class DroneCount <<value>>
 
-    Show --> "1" Name
-    Show --> "1" Description
-    Show --> "1" Date
-    Show --> "1" Duration
-    Show --> "1" Location
-    Show --> "1" DroneCount
+    ShowProposal --> "1" Name
+    ShowProposal --> "1" Description
+    ShowProposal --> "1" Date
+    ShowProposal --> "1" Duration
+    ShowProposal --> "1" Location
+    ShowProposal --> "1" DroneCount
 
-    Show --> "*" Figure : has
+    ShowProposal --> "*" Figure : has
+    ShowProposal "1" --> "1" Client : send to
 }
 
 package "ShowRequest Aggregate" {
@@ -120,6 +125,7 @@ package "ShowRequest Aggregate" {
     class Date <<value>>
     class Duration <<value>>
     class NumberDrones <<value>>
+    class Description <<value>>
     enum Status <<value>> {
         created
         underReview
@@ -129,15 +135,14 @@ package "ShowRequest Aggregate" {
     }
 
     ShowRequest --> "1" Description : has
-    ShowRequest --> "1" Location
-    ShowRequest --> "1" Date
-    ShowRequest --> "1" Duration
-    ShowRequest --> "1" NumberDrones
-    ShowRequest --> "1" Status
+    ShowRequest--> "1" Location
+    ShowRequest--> "1" Date
+    ShowRequest--> "1" Duration
+    ShowRequest--> "1" NumberDrones
+    ShowRequest--> "1" Status
 
 
-    ShowRequest "1" --> "1" Client : requested by
-    ShowRequest "1" --> "1" Show : composed by
+    ShowRequest"1" --> "1" Client : requested by
 }
 
 @enduml
