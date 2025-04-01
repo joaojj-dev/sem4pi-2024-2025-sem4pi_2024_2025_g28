@@ -34,6 +34,19 @@ package "Client Aggregate" {
     Employee --> "1" Role
 }
 
+
+package "Drone Model Aggregate" {
+    entity Model <<entity>>
+    class Id <<value>>
+    class Name <<value>>
+    class Manufacturer <<value>>
+    class ProgrammingLanguage <<value>>
+    Model --> "1" Id
+        Model --> "1" Name
+        Model --> "1" Manufacturer
+        Model --> "1" ProgrammingLanguage
+}
+
 package "Drone Aggregate" {
 
     entity Drone <<entity, root>>
@@ -45,25 +58,14 @@ package "Drone Aggregate" {
         removed
     }
 
-    entity Model <<entity>>
-    class Id <<value>>
-    class Name <<value>>
-    class Manufacturer <<value>>
-    class ProgrammingLanguage <<value>>
-
     entity Coordinate3D <<entity>>
-    class x <<value>>
-    class y <<value>>
-    class z <<value>>
+        class x <<value>>
+        class y <<value>>
+        class z <<value>>
 
     Drone --> "1" Id
     Drone --> "1" SerialNumber
     Drone --> "1" Status
-
-    Model --> "1" Id
-    Model --> "1" Name
-    Model --> "1" Manufacturer
-    Model --> "1" ProgrammingLanguage
 
     Coordinate3D --> "1" x
     Coordinate3D --> "1" y
