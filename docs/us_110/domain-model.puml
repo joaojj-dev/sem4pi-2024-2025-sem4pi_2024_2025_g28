@@ -1,4 +1,16 @@
 @startuml
+package "Employee Aggregate" {
+    entity Employee <<entity>>
+    class Name <<value>>
+    class PhoneNumber <<value>>
+    class Email <<value>>
+    class Role <<value>>
+
+    Employee --> "1" Name
+    Employee --> "1" Email
+    Employee --> "1" PhoneNumber
+    Employee --> "1" Role
+}
 
 package "Client Aggregate" {
 
@@ -16,9 +28,6 @@ package "Client Aggregate" {
         deleted
     }
 
-    entity Employee <<entity>>
-    class Role <<value>>
-
     Client --> "1" VATNumber
     Client --> "1" Name
     Client --> "1" PhoneNumber
@@ -27,24 +36,19 @@ package "Client Aggregate" {
     Client --> "1" Status
 
     Client --> "*" Employee : has
-
-    Employee --> "1" Name
-    Employee --> "1" Email
-    Employee --> "1" PhoneNumber
-    Employee --> "1" Role
 }
 
-
 package "Drone Model Aggregate" {
-    entity Model <<entity>>
+    entity Model <<entity, root>>
     class Id <<value>>
     class Name <<value>>
     class Manufacturer <<value>>
     class ProgrammingLanguage <<value>>
+
     Model --> "1" Id
-        Model --> "1" Name
-        Model --> "1" Manufacturer
-        Model --> "1" ProgrammingLanguage
+    Model --> "1" Name
+    Model --> "1" Manufacturer
+    Model --> "1" ProgrammingLanguage
 }
 
 package "Drone Aggregate" {
@@ -78,7 +82,7 @@ package "Drone Aggregate" {
 
 package "Figure Aggregate" {
 
-    entity Figure <<entity>>
+    entity Figure <<entity, root>>
     class Id <<value>>
     class Code <<value>>
     class Category <<value>>

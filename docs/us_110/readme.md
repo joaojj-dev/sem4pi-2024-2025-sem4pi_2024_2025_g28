@@ -2,7 +2,10 @@
 
 ## 1. Context
 
-*Explain the context for this task. It is the first time the task is assigned to be developed or this tasks was incomplete in a previous sprint and is to be completed in this sprint? Are we fixing some bug?*
+
+
+*Explain the context for this task. It is the first time the task is assigned to be developed or this tasks was 
+incomplete in a previous sprint and is to be completed in this sprint? Are we fixing some bug?*
 
 ### 1.1 List of issues
 
