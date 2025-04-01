@@ -96,7 +96,6 @@ package "Figure Aggregate" {
     Figure --> "1" Description
     Figure --> "1" Category
     Figure --> "1" Version
-    Figure --> "1" Program
 
     Figure "1" --> "*" Drone : has
 }
@@ -106,7 +105,7 @@ package "ShowRequest Aggregate" {
     entity ShowRequest <<entity, root>>
     class Location <<value>>
     class Date <<value>>
-    class Duration <<value>>
+    class Time <<value>>
     class NumberDrones <<value>>
     class Description <<value>>
     enum Status <<value>> {
@@ -120,7 +119,7 @@ package "ShowRequest Aggregate" {
     ShowRequest --> "1" Description
     ShowRequest--> "1" Location
     ShowRequest--> "1" Date
-    ShowRequest--> "1" Duration
+    ShowRequest--> "1" Time
     ShowRequest--> "1" NumberDrones
     ShowRequest--> "1" Status
 
@@ -131,19 +130,11 @@ package "ShowRequest Aggregate" {
 package "ShowProposal Aggregate" {
 
     entity ShowProposal <<entity, root>>
-    class Name <<value>>
-    class Description <<value>>
     class Date <<value>>
-    class Duration <<value>>
-    class Location <<value>>
-    class DroneCount <<value>>
+    class Time <<value>>
 
-    ShowProposal --> "1" Name
-    ShowProposal --> "1" Description
     ShowProposal --> "1" Date
-    ShowProposal --> "1" Duration
-    ShowProposal --> "1" Location
-    ShowProposal --> "1" DroneCount
+    ShowProposal --> "1" Time
 
     ShowProposal --> "*" Figure : has
     ShowProposal "1" --> "*" ShowRequest : belongs to
