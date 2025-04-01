@@ -1,16 +1,4 @@
 @startuml
-package "Employee Aggregate" {
-    entity Employee <<entity>>
-    class Name <<value>>
-    class PhoneNumber <<value>>
-    class Email <<value>>
-    class Role <<value>>
-
-    Employee --> "1" Name
-    Employee --> "1" Email
-    Employee --> "1" PhoneNumber
-    Employee --> "1" Role
-}
 
 package "Client Aggregate" {
 
@@ -34,8 +22,21 @@ package "Client Aggregate" {
     Client --> "1" Email
     Client --> "1" Address
     Client --> "1" Status
+}
 
-    Client --> "*" Employee : has
+package "Representative Aggregate" {
+    entity Representative <<entity, root>>
+    class Name <<value>>
+    class PhoneNumber <<value>>
+    class Email <<value>>
+    class Role <<value>>
+
+    Representative --> "1" Name
+    Representative --> "1" Email
+    Representative --> "1" PhoneNumber
+    Representative --> "1" Role
+
+    Representative "*" --> "1" Client : represents
 }
 
 package "Drone Model Aggregate" {
@@ -59,6 +60,7 @@ package "Drone Aggregate" {
     enum Status <<value>> {
         active
         underMaintenance
+        underRepair
         removed
     }
 
@@ -75,7 +77,7 @@ package "Drone Aggregate" {
     Coordinate3D --> "1" y
     Coordinate3D --> "1" z
 
-    Drone "1" --> "1" Model : has
+    Drone "*" --> "1" Model : has
     Drone "1" --> "1" Coordinate3D : has
 
 }
@@ -87,8 +89,6 @@ package "Figure Aggregate" {
     class Code <<value>>
     class Category <<value>>
     class Version <<value>>
-    class Program <<value>>
-    class DSLValidator <<service>>
     class Description <<value>>
 
     Figure --> "1" Id
@@ -99,8 +99,33 @@ package "Figure Aggregate" {
     Figure --> "1" Program
 
     Figure "1" --> "*" Drone : has
+}
 
-    DSLValidator ..> Program
+package "ShowRequest Aggregate" {
+
+    entity ShowRequest <<entity, root>>
+    class Location <<value>>
+    class Date <<value>>
+    class Duration <<value>>
+    class NumberDrones <<value>>
+    class Description <<value>>
+    enum Status <<value>> {
+        created
+        underReview
+        approved
+        rejected
+        cancelled
+    }
+
+    ShowRequest --> "1" Description
+    ShowRequest--> "1" Location
+    ShowRequest--> "1" Date
+    ShowRequest--> "1" Duration
+    ShowRequest--> "1" NumberDrones
+    ShowRequest--> "1" Status
+
+
+    ShowRequest"1" --> "1" Client : requested by
 }
 
 package "ShowProposal Aggregate" {
@@ -121,34 +146,7 @@ package "ShowProposal Aggregate" {
     ShowProposal --> "1" DroneCount
 
     ShowProposal --> "*" Figure : has
-    ShowProposal "1" --> "1" Client : send to
-}
-
-package "ShowRequest Aggregate" {
-
-    entity ShowRequest <<entity, root>>
-    class Location <<value>>
-    class Date <<value>>
-    class Duration <<value>>
-    class NumberDrones <<value>>
-    class Description <<value>>
-    enum Status <<value>> {
-        created
-        underReview
-        approved
-        rejected
-        cancelled
-    }
-
-    ShowRequest --> "1" Description : has
-    ShowRequest--> "1" Location
-    ShowRequest--> "1" Date
-    ShowRequest--> "1" Duration
-    ShowRequest--> "1" NumberDrones
-    ShowRequest--> "1" Status
-
-
-    ShowRequest"1" --> "1" Client : requested by
+    ShowProposal "1" --> "*" ShowRequest : belongs to
 }
 
 @enduml
