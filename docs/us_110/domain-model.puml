@@ -16,113 +16,93 @@ package "Client Aggregate" {
         deleted
     }
 
-    Client --> "1" VATNumber
-    Client --> "1" Name
-    Client --> "1" PhoneNumber
-    Client --> "1" Email
-    Client --> "1" Address
-    Client --> "1" Status
+    Client "1" --> "1" VATNumber : has >
+    Client "1" --> "1" Name : has >
+    Client "1" --> "1" PhoneNumber : has >
+    Client "1" --> "1" Email : has >
+    Client "1" --> "1" Address : has >
+    Client "1" --> "1" Status : has >
 }
 
 package "Representative Aggregate" {
     entity Representative <<entity, root>>
     class Name <<value>>
-    class PhoneNumber <<value>>
     class Email <<value>>
-    class Role <<value>>
+    class Position <<value>>
 
-    Representative --> "1" Name
-    Representative --> "1" Email
-    Representative --> "1" PhoneNumber
-    Representative --> "1" Role
+    Representative "1" --> "1" Name : has >
+    Representative "1" --> "1" Email : has >
+    Representative "1" --> "1" Position : has >
 
-    Representative "*" --> "1" Client : represents
+    Representative "1..*" --> "1" Client : represents >
 }
 
 package "Drone Model Aggregate" {
     entity Model <<entity, root>>
-    class Id <<value>>
     class Name <<value>>
     class Manufacturer <<value>>
     class ProgrammingLanguage <<value>>
 
-    Model --> "1" Id
-    Model --> "1" Name
-    Model --> "1" Manufacturer
-    Model --> "1" ProgrammingLanguage
+    Model "1" --> "1" Name : has >
+    Model "1" --> "1" Manufacturer : has >
+    Model "1" --> "1" ProgrammingLanguage : has >
 }
 
 package "Drone Aggregate" {
 
     entity Drone <<entity, root>>
-    class Id <<value>>
     class SerialNumber <<value>>
     enum Status <<value>> {
         active
         underMaintenance
-        underRepair
+        broken
         removed
     }
 
-    entity Coordinate3D <<entity>>
-        class x <<value>>
-        class y <<value>>
-        class z <<value>>
+    Drone "1" --> "1" SerialNumber : has >
+    Drone "1" --> "1" Status : has >
 
-    Drone --> "1" Id
-    Drone --> "1" SerialNumber
-    Drone --> "1" Status
-
-    Coordinate3D --> "1" x
-    Coordinate3D --> "1" y
-    Coordinate3D --> "1" z
-
-    Drone "*" --> "1" Model : has
-    Drone "1" --> "1" Coordinate3D : has
+    Drone "1..*" --> "1" Model : has
 
 }
 
 package "Figure Aggregate" {
 
     entity Figure <<entity, root>>
-    class Id <<value>>
     class Code <<value>>
     class Category <<value>>
     class Version <<value>>
     class Description <<value>>
 
-    Figure --> "1" Id
-    Figure --> "1" Code
-    Figure --> "1" Description
-    Figure --> "1" Category
-    Figure --> "1" Version
+    Figure "1" --> "1" Code : has >
+    Figure "1" --> "1" Description : has >
+    Figure "1" --> "1" Category : has >
+    Figure "1" --> "1" Version : has >
 
-    Figure "1" --> "*" Drone : has
+    Figure "1" --> "1..*" Drone : composed by >
 }
 
 package "ShowRequest Aggregate" {
 
     entity ShowRequest <<entity, root>>
-    class Location <<value>>
-    class Date <<value>>
+    class Place <<value>>
     class Time <<value>>
     class NumberDrones <<value>>
     class Description <<value>>
+    class Duration <<value>>
     enum Status <<value>> {
-        created
-        underReview
-        approved
+        concluded
+        pending
         rejected
         cancelled
     }
 
-    ShowRequest --> "1" Description
-    ShowRequest--> "1" Location
-    ShowRequest--> "1" Date
-    ShowRequest--> "1" Time
-    ShowRequest--> "1" NumberDrones
-    ShowRequest--> "1" Status
-
+    ShowRequest "1" --> "1" Place : has >
+    ShowRequest "1" --> "1" Time : has >
+    ShowRequest "1" --> "1" NumberDrones : has >
+    ShowRequest "1" --> "1" Duration : has >
+    ShowRequest "1" --> "1" Description : has >
+    ShowRequest "1" --> "1" Status : has >
 
     ShowRequest"1" --> "1" Client : requested by
 }
@@ -132,12 +112,41 @@ package "ShowProposal Aggregate" {
     entity ShowProposal <<entity, root>>
     class Date <<value>>
     class Time <<value>>
+    enum Status <<value>> {
+        accepted
+        pending
+        rejected
+    }
 
-    ShowProposal --> "1" Date
-    ShowProposal --> "1" Time
+    ShowProposal "1" --> "1" Date : has >
+    ShowProposal "1" --> "1" Time : has >
+    ShowProposal "1" --> "1" Status : has >
 
-    ShowProposal --> "*" Figure : has
-    ShowProposal "1" --> "*" ShowRequest : belongs to
+    ShowProposal "1" --> "1..*" Figure : has >
+    ShowProposal "1..*" -left> "1" ShowRequest : belongs to >
+}
+
+package "Simulation Aggregate" {
+
+    entity Simulation <<entity, root>>
+    class CollisionReport <<value>>
+    class Orchestrator <<value>>
+
+    entity Coordinate3D <<entity>>
+        class x <<value>>
+        class y <<value>>
+        class z <<value>>
+
+    Coordinate3D "1" --> "1" x : has >
+    Coordinate3D "1" --> "1" y : has >
+    Coordinate3D "1" --> "1" z : has >
+
+
+    Simulation "1" --> "1" CollisionReport : has >
+    Simulation "1" --> "1" Orchestrator : has >
+    Simulation "1" --> "1" Coordinate3D : has >
+
+    Simulation "1" --> "1" Figure : simulates >
 }
 
 @enduml
