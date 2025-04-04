@@ -123,7 +123,7 @@ package "ShowProposal Aggregate" {
     ShowProposal "1" --> "1" Status : has >
 
     ShowProposal "1" --> "1..*" Figure : has >
-    ShowProposal "1..*" -left> "1" ShowRequest : belongs to >
+    ShowProposal "1..*" --> "1" ShowRequest : belongs to >
 }
 
 package "Simulation Aggregate" {
@@ -146,6 +146,7 @@ package "Simulation Aggregate" {
     Simulation "1" --> "1" Orchestrator : has >
     Simulation "1" --> "1" Coordinate3D : has >
 
+    Simulation "1" --> "1" ShowProposal : simulates >
     Simulation "1" --> "1" Figure : simulates >
 }
 
