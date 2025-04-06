@@ -23,7 +23,7 @@ java -jar target/shodrone.jar
 
 ## 6. How to Install/Deploy into Another Machine (or Virtual Machine)
 
-git clone https://github.com/SEU_REPO/shodrone.git
+git clone https://github.com/Departamento-de-Engenharia-Informatica/sem4pi-2024-2025-sem4pi_2024_2025_g28.git
 cd shodrone
 mvn clean package
 docker-compose up -d
