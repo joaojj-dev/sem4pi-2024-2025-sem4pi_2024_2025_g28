@@ -22,9 +22,7 @@ package "Client Aggregate" {
     Client "1" --> "1" Email : has >
     Client "1" --> "1" Address : has >
     Client "1" --> "1" Status : has >
-}
 
-package "Representative Aggregate" {
     entity Representative <<entity, root>>
     class Name <<value>>
     class Email <<value>>
@@ -105,9 +103,6 @@ package "ShowRequest Aggregate" {
     ShowRequest "1" --> "1" Status : has >
 
     ShowRequest"1" --> "1" Client : requested by
-}
-
-package "ShowProposal Aggregate" {
 
     entity ShowProposal <<entity, root>>
     class Date <<value>>
@@ -122,11 +117,15 @@ package "ShowProposal Aggregate" {
     ShowProposal "1" --> "1" Time : has >
     ShowProposal "1" --> "1" Status : has >
 
-    ShowProposal "1" --> "1..*" Figure : has >
     ShowProposal "1..*" --> "1" ShowRequest : belongs to >
-}
 
-package "Simulation Aggregate" {
+    entity SequenceOfFigures <<entity, root>>
+    class Sequence <<value>>
+
+    SequenceOfFigures "1" --> "1" Sequence : has >
+
+    SequenceOfFigures "1" --> "1" ShowProposal : belongs to >
+    SequenceOfFigures "1" --> "1..*" Figure : has >
 
     entity Simulation <<entity, root>>
     class CollisionReport <<value>>
