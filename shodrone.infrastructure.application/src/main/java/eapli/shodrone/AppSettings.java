@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package eapli.ecafeteria;
+package eapli.shodrone;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -71,9 +71,9 @@ public class AppSettings {
 
 	private void setDefaultProperties() {
 		applicationProperties.setProperty(REPOSITORY_FACTORY_KEY,
-				"eapli.ecafeteria.persistence.jpa.JpaRepositoryFactory");
+				"eapli.shodrone.persistence.jpa.JpaRepositoryFactory");
 		applicationProperties.setProperty(UI_MENU_LAYOUT_KEY, "horizontal");
-		applicationProperties.setProperty(PERSISTENCE_UNIT_KEY, "eapli.eCafeteriaPU");
+		applicationProperties.setProperty(PERSISTENCE_UNIT_KEY, "eapli.shodronePU");
 		applicationProperties.setProperty(HIGH_CALORIES_DISH_LIMIT, "300");
 	}
 

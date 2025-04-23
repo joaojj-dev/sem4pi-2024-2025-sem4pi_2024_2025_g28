@@ -21,10 +21,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package eapli.ecafeteria.infrastructure.authz;
+package eapli.shodrone.infrastructure.authz;
 
-import eapli.framework.infrastructure.authz.application.Authenticator;
-import eapli.framework.infrastructure.authz.application.AuthzRegistry;
 import eapli.framework.infrastructure.authz.domain.model.Role;
 
 /**
@@ -32,13 +30,6 @@ import eapli.framework.infrastructure.authz.domain.model.Role;
  * @author Paulo Gandra de Sousa 2022.11.24
  *
  */
-public class AuthenticationCredentialHandler implements CredentialHandler {
-
-	private final Authenticator authenticationService = AuthzRegistry.authenticationService();
-
-	@Override
-	public boolean authenticated(String username, String password, Role onlyWithThis) {
-		return authenticationService.authenticate(username, password, onlyWithThis).isPresent();
-	}
-
+public interface CredentialHandler {
+	boolean authenticated(String username, String password, Role onlyWithThis);
 }
