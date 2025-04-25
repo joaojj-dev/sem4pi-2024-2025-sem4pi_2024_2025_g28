@@ -18,11 +18,11 @@
  * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-package eapli.exemplo.persistence.impl.jpa;
+package eapli.shodrone.persistence.impl.jpa;
 
-import eapli.exemplo.Application;
-import eapli.exemplo.infrastructure.persistence.RepositoryFactory;
-import eapli.exemplo.utentemanagement.repositories.SignupRequestRepository;
+import eapli.shodrone.Application;
+import persistence.RepositoryFactory;
+import utentemanagement.repositories.SignupRequestRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.repositories.UserRepository;
 import eapli.framework.infrastructure.authz.repositories.impl.jpa.JpaAutoTxUserRepository;

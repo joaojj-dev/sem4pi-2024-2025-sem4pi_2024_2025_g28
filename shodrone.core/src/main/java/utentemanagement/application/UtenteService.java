@@ -26,7 +26,7 @@ package utentemanagement.application;
 import persistence.PersistenceContext;
 import usermanagement.domain.ShodroneRoles;
 import utentemanagement.domain.MecanographicNumber;
-import utentemanagement.domain.Utente;
+import eapli.shodrone.utentemanagement.domain.Utente;
 import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.infrastructure.authz.application.AuthorizationService;
 import eapli.framework.infrastructure.authz.application.AuthzRegistry;
@@ -42,12 +42,12 @@ public class UtenteService {
 	private final AuthorizationService authz = AuthzRegistry.authorizationService();
 	private final UtenteRepository repo = PersistenceContext.repositories().utentes();
 
-	public Optional<Utente> findExemploUtenteByMecNumber(final String mecNumber) {
+	public Optional<Utente> findUtenteByMecNumber(final String mecNumber) {
 		authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.POWER_USER, ShodroneRoles.ADMIN, ShodroneRoles.OTHER_EXAMPLE);
 		return repo.ofIdentity(MecanographicNumber.valueOf(mecNumber));
 	}
 
-	public Optional<Utente> findExemploUtenteByUsername(final Username user) {
+	public Optional<Utente> findUtenteByUsername(final Username user) {
 		authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.POWER_USER, ShodroneRoles.ADMIN);
 		return repo.findByUsername(user);
 	}

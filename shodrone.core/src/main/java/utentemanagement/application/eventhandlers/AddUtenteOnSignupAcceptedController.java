@@ -24,7 +24,7 @@
 package utentemanagement.application.eventhandlers;
 
 import persistence.PersistenceContext;
-import utentemanagement.domain.Utente;
+import eapli.shodrone.utentemanagement.domain.Utente;
 import utentemanagement.domain.UtenteBuilder;
 import utentemanagement.domain.events.NewUserRegisteredFromSignupEvent;
 import utentemanagement.repositories.UtenteRepository;
@@ -45,7 +45,7 @@ import java.util.Optional;
     private final UtenteRepository clientUserRepository = PersistenceContext
             .repositories().utentes();
 
-    public Utente addExemploUtente(final NewUserRegisteredFromSignupEvent event) {
+    public Utente addUtente(final NewUserRegisteredFromSignupEvent event) {
         final Optional<SystemUser> newUser = findUser(event);
 
         return newUser.map(u -> {

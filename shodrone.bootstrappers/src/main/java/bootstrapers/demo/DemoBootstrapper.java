@@ -23,7 +23,7 @@
  */
 package bootstrapers.demo;
 
-import eapli.exemplo.infrastructure.bootstrapers.ExemploBootstrapper;
+import bootstrapers.ShodroneBootstrapper;
 import eapli.framework.actions.Action;
 import eapli.framework.infrastructure.authz.application.AuthenticationService;
 import eapli.framework.infrastructure.authz.application.AuthorizationService;
@@ -34,7 +34,7 @@ import eapli.framework.validations.Invariants;
 /**
  * Bootstrapping data app
  *
- * @todo avoid duplication with {@link ExemploBootstrapper}
+ * @todo avoid duplication with {@link ShodroneBootstrapper}
  * @author Paulo Gandra de Sousa
  */
 @SuppressWarnings("squid:S106")

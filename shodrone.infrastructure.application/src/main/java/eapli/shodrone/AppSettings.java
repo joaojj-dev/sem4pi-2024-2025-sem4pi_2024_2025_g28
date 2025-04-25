@@ -31,7 +31,8 @@ import java.util.Map;
 import java.util.Properties;
 
 import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The application settings.
@@ -39,7 +40,7 @@ import org.apache.logging.log4j.Logger;
  * @author Paulo Gandra Sousa
  */
 public class AppSettings {
-	private static final Logger LOGGER = LogManager.getLogger(AppSettings.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(AppSettings.class);
 
 	private static final String PROPERTIES_RESOURCE = "application.properties";
 	private static final String REPOSITORY_FACTORY_KEY = "persistence.repositoryFactory";
@@ -47,7 +48,6 @@ public class AppSettings {
 	private static final String PERSISTENCE_UNIT_KEY = "persistence.persistenceUnit";
 	private static final String SCHEMA_GENERATION_KEY = "jakarta.persistence.schema-generation.database.action";
 	private static final String HIGH_CALORIES_DISH_LIMIT = "HighCaloriesDishLimit";
-	private static final String USE_EVENTFUL_CONTROLLERS = "UseEventfulControllers";
 
 	private final Properties applicationProperties = new Properties();
 
@@ -56,12 +56,12 @@ public class AppSettings {
 	}
 
 	private void loadProperties() {
-		try (InputStream propertiesStream = this.getClass().getClassLoader().getResourceAsStream(PROPERTIES_RESOURCE)) {
+		try (var propertiesStream = this.getClass().getClassLoader().getResourceAsStream(PROPERTIES_RESOURCE)) {
 			if (propertiesStream == null) {
 				throw new FileNotFoundException(
-						"Property file '" + PROPERTIES_RESOURCE + "' not found in the classpath");
+						"property file '" + PROPERTIES_RESOURCE + "' not found in the classpath");
 			}
-			applicationProperties.load(propertiesStream);
+			this.applicationProperties.load(propertiesStream);
 		} catch (final IOException exio) {
 			setDefaultProperties();
 
@@ -70,41 +70,37 @@ public class AppSettings {
 	}
 
 	private void setDefaultProperties() {
-		applicationProperties.setProperty(REPOSITORY_FACTORY_KEY,
-				"eapli.shodrone.persistence.jpa.JpaRepositoryFactory");
-		applicationProperties.setProperty(UI_MENU_LAYOUT_KEY, "horizontal");
-		applicationProperties.setProperty(PERSISTENCE_UNIT_KEY, "eapli.shodronePU");
-		applicationProperties.setProperty(HIGH_CALORIES_DISH_LIMIT, "300");
+		this.applicationProperties.setProperty(REPOSITORY_FACTORY_KEY,
+				"eapli.exemplo.persistence.jpa.JpaRepositoryFactory");
+		this.applicationProperties.setProperty(UI_MENU_LAYOUT_KEY, "horizontal");
+		this.applicationProperties.setProperty(PERSISTENCE_UNIT_KEY, "eapli.exemplo");
+		this.applicationProperties.setProperty(HIGH_CALORIES_DISH_LIMIT, "300");
 	}
 
-	public boolean isMenuLayoutHorizontal() {
+	public Boolean isMenuLayoutHorizontal() {
 		return "horizontal".equalsIgnoreCase(this.applicationProperties.getProperty(UI_MENU_LAYOUT_KEY));
 	}
 
-	public String persistenceUnitName() {
-		return applicationProperties.getProperty(PERSISTENCE_UNIT_KEY);
+	public String getPersistenceUnitName() {
+		return this.applicationProperties.getProperty(PERSISTENCE_UNIT_KEY);
 	}
 
-	public String repositoryFactory() {
-		return applicationProperties.getProperty(REPOSITORY_FACTORY_KEY);
+	public String getRepositoryFactory() {
+		return this.applicationProperties.getProperty(REPOSITORY_FACTORY_KEY);
 	}
 
-	public Integer highCaloriesDishLimit() {
+	public Integer getHighCaloriesDishLimit() {
 		return Integer.valueOf(this.applicationProperties.getProperty(HIGH_CALORIES_DISH_LIMIT));
 	}
 
 	@SuppressWarnings({ "rawtypes", "unchecked" })
-	public Map extendedPersistenceProperties() {
+	public Map getExtendedPersistenceProperties() {
 		final Map ret = new HashMap();
-		ret.put(SCHEMA_GENERATION_KEY, applicationProperties.getProperty(SCHEMA_GENERATION_KEY));
+		ret.put(SCHEMA_GENERATION_KEY, this.applicationProperties.getProperty(SCHEMA_GENERATION_KEY));
 		return ret;
 	}
 
 	public String getProperty(final String prop) {
-		return applicationProperties.getProperty(prop);
-	}
-
-	public boolean useEventfulControllers() {
-		return Boolean.parseBoolean(applicationProperties.getProperty(USE_EVENTFUL_CONTROLLERS));
+		return this.applicationProperties.getProperty(prop);
 	}
 }

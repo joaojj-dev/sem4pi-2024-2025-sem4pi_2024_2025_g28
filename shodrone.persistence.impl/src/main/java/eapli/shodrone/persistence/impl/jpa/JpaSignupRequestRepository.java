@@ -18,11 +18,11 @@
  * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-package eapli.exemplo.persistence.impl.jpa;
+package eapli.shodrone.persistence.impl.jpa;
 
-import eapli.exemplo.Application;
-import eapli.exemplo.utentemanagement.domain.SignupRequest;
-import eapli.exemplo.utentemanagement.repositories.SignupRequestRepository;
+import eapli.shodrone.Application;
+import utentemanagement.domain.SignupRequest;
+import utentemanagement.repositories.SignupRequestRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.model.Username;
 import eapli.framework.infrastructure.repositories.impl.jpa.JpaAutoTxRepository;
@@ -44,6 +44,6 @@ class JpaSignupRequestRepository extends JpaAutoTxRepository<SignupRequest, User
 
 	@Override
 	public Iterable<SignupRequest> pendingSignupRequests() {
-		return match("e.approvalStatus=eapli.exemplo.utentemanagement.domain.ApprovalStatus.PENDING");
+		return match("e.approvalStatus=eapli.shodrone.utentemanagement.domain.ApprovalStatus.PENDING");
 	}
 }

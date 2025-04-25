@@ -22,6 +22,7 @@ package utentemanagement.domain;
 
 import eapli.framework.domain.model.DomainFactory;
 import eapli.framework.infrastructure.authz.domain.model.SystemUser;
+import eapli.shodrone.utentemanagement.domain.Utente;
 
 /**
  * A factory for User entities.

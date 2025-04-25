@@ -47,6 +47,6 @@ public class NewUserRegisteredFromSignupWatchDog implements EventHandler {
 
         final AddUtenteOnSignupAcceptedController
                 controller = new AddUtenteOnSignupAcceptedController();
-        controller.addExemploUtente(event);
+        controller.addUtente(event);
     }
 }

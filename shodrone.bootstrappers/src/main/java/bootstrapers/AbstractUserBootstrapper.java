@@ -20,8 +20,8 @@
  */
 package bootstrapers;
 
-import eapli.exemplo.usermanagement.application.AddUserController;
-import eapli.exemplo.usermanagement.application.ListUsersController;
+import usermanagement.application.AddUserController;
+import usermanagement.application.ListUsersController;
 import eapli.framework.domain.repositories.ConcurrencyException;
 import eapli.framework.domain.repositories.IntegrityViolationException;
 import eapli.framework.infrastructure.authz.domain.model.Role;

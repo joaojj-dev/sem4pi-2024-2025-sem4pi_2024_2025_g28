@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import eapli.shodrone.Application;
-import eapli.exemplo.utentemanagement.domain.Utente;
+import eapli.shodrone.utentemanagement.domain.Utente;
 import utentemanagement.domain.MecanographicNumber;
 import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.domain.repositories.TransactionalContext;

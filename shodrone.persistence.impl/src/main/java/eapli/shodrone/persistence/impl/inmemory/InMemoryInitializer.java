@@ -20,7 +20,7 @@
  */
 package eapli.shodrone.persistence.impl.inmemory;
 
-import eapli.shodrone.infrastructure.bootstrapers.ShodroneBootstrapper;
+import bootstrapers.ShodroneBootstrapper;
 
 /**
  * A static initialiser to make sure there is the default bootstrapping data,

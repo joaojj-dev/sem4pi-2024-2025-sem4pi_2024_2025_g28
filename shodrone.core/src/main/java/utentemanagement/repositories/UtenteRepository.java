@@ -21,7 +21,7 @@
 package utentemanagement.repositories;
 
 import utentemanagement.domain.MecanographicNumber;
-import utentemanagement.domain.Utente;
+import eapli.shodrone.utentemanagement.domain.Utente;
 import eapli.framework.domain.repositories.DomainRepository;
 import eapli.framework.infrastructure.authz.domain.model.Username;
 

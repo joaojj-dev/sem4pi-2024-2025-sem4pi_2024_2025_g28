@@ -18,13 +18,13 @@
  * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-package eapli.exemplo.persistence.impl.inmemory;
+package eapli.shodrone.persistence.impl.inmemory;
 
 import java.util.Optional;
 
-import eapli.exemplo.utentemanagement.domain.MecanographicNumber;
-import eapli.exemplo.utentemanagement.domain.Utente;
-import eapli.exemplo.utentemanagement.repositories.UtenteRepository;
+import utentemanagement.domain.MecanographicNumber;
+import eapli.shodrone.utentemanagement.domain.Utente;
+import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.infrastructure.authz.domain.model.Username;
 import eapli.framework.infrastructure.repositories.impl.inmemory.InMemoryDomainRepository;
 

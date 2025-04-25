@@ -22,7 +22,7 @@ package application;
 
 import persistence.PersistenceContext;
 import usermanagement.domain.ShodroneRoles;
-import utentemanagement.domain.Utente;
+import eapli.shodrone.utentemanagement.domain.Utente;
 import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.infrastructure.authz.application.AuthorizationService;
 import eapli.framework.infrastructure.authz.application.AuthzRegistry;
