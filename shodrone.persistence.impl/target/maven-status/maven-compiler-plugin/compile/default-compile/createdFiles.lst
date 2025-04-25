@@ -1,0 +1,11 @@
+eapli/exemplo/persistence/impl/jpa/PersistenceSettings.class
+eapli/shodrone/persistence/impl/inmemory/InMemorySignupRequestRepository.class
+eapli/shodrone/persistence/impl/jpa/BaseJpaRepositoryBase.class
+eapli/shodrone/persistence/impl/inmemory/InMemoryUtenteRepository.class
+eapli/shodrone/persistence/impl/jpa/JpaSignupRequestRepository.class
+eapli/shodrone/persistence/impl/inmemory/InMemoryInitializer.class
+eapli/shodrone/persistence/impl/jpa/JpaRepositoryFactory.class
+eapli/shodrone/persistence/impl/inmemory/InMemoryInitializer$LazyHolder.class
+eapli/shodrone/persistence/impl/inmemory/InMemoryRepositoryFactory.class
+eapli/shodrone/persistence/impl/jpa/JpaClientUserRepository.class
+eapli/shodrone/persistence/impl/jpa/ExemploJpaReportingRepositoryBase.class

@@ -1,0 +1,13 @@
+application
+eapli.shodrone.utentemanagement.domain
+persistence
+usermanagement
+usermanagement.application
+usermanagement.application.eventhandlers
+usermanagement.domain
+utentemanagement
+utentemanagement.application
+utentemanagement.application.eventhandlers
+utentemanagement.domain
+utentemanagement.domain.events
+utentemanagement.repositories

@@ -1,0 +1,10 @@
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/inmemory/InMemoryInitializer.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/inmemory/InMemoryRepositoryFactory.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/inmemory/InMemoryUtenteRepository.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/jpa/BaseJpaRepositoryBase.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/jpa/JpaClientUserRepository.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/inmemory/InMemorySignupRequestRepository.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/jpa/JpaSignupRequestRepository.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/jpa/ExemploJpaReportingRepositoryBase.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/jpa/PersistenceSettings.java
+/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.persistence.impl/src/main/java/eapli/shodrone/persistence/impl/jpa/JpaRepositoryFactory.java

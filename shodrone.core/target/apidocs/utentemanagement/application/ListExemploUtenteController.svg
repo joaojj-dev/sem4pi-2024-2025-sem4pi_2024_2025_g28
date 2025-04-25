@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="129px" preserveAspectRatio="none" style="width:284px;height:129px;" version="1.1" viewBox="0 0 284 129" width="284px" zoomAndPan="magnify"><defs><filter height="300%" id="f18zgn27x6rmxk" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[bf94cd3fbf9f01478f7cdcb95161da30]
+class utentemanagement.application.ListExemploUtenteController--><a href="ListExemploUtenteController.html" target="_top" title="ListExemploUtenteController.html" xlink:actuate="onRequest" xlink:href="ListExemploUtenteController.html" xlink:show="new" xlink:title="ListExemploUtenteController.html" xlink:type="simple"><rect codeLine="5" fill="#FEFECE" filter="url(#f18zgn27x6rmxk)" height="92.3516" id="utentemanagement.application.ListExemploUtenteController" style="stroke: #A80036; stroke-width: 1.5;" width="258" x="7" y="7"/><ellipse cx="35.5" cy="25.9688" fill="#ADD1B2" rx="11" ry="11" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M38.4688,31.6094 Q37.8906,31.9063 37.25,32.0469 Q36.6094,32.2031 35.9063,32.2031 Q33.4063,32.2031 32.0781,30.5625 Q30.7656,28.9063 30.7656,25.7813 Q30.7656,22.6563 32.0781,21 Q33.4063,19.3438 35.9063,19.3438 Q36.6094,19.3438 37.25,19.5 Q37.9063,19.6563 38.4688,19.9531 L38.4688,22.6719 Q37.8438,22.0938 37.25,21.8281 Q36.6563,21.5469 36.0313,21.5469 Q34.6875,21.5469 34,22.625 Q33.3125,23.6875 33.3125,25.7813 Q33.3125,27.875 34,28.9531 Q34.6875,30.0156 36.0313,30.0156 Q36.6563,30.0156 37.25,29.75 Q37.8438,29.4688 38.4688,28.8906 L38.4688,31.6094 Z "/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="196" x="52.5" y="24.9951">ListExemploUtenteController</text><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="152" x="74.5" y="37.5791">utentemanagement.application</text><line style="stroke: #A80036; stroke-width: 1.5;" x1="8" x2="264" y1="44.9375" y2="44.9375"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="15" y="52.9375"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="153" x="27" y="59.1479">authz: AuthorizationService</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="15" y="65.7422"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="131" x="27" y="71.9526">repo: UtenteRepository</text><line style="stroke: #A80036; stroke-width: 1.5;" x1="8" x2="264" y1="78.5469" y2="78.5469"/><ellipse cx="18" cy="89.5469" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="232" x="27" y="92.7573">activeExemploUtente(): Iterable&lt;Utente&gt;</text></a><text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="192" x="40" y="115.6338">UMLDoclet 2.0.12, PlantUML 1.2020.16</text><!--MD5=[7849d084070e3abc26e4fec4808ab9c6]
+@startuml
+    set namespaceSeparator none
+    hide empty fields
+    hide empty methods
+
+    class "<size:14>ListExemploUtenteController\n<size:10>utentemanagement.application" as utentemanagement.application.ListExemploUtenteController [[ListExemploUtenteController.html]] {
+        -authz: AuthorizationService
+        -repo: UtenteRepository
+        +activeExemploUtente(): Iterable<Utente>
+    }
+
+    center footer UMLDoclet 2.0.12, PlantUML 1.2020.16
+@enduml
+
+PlantUML version 1.2020.16(Sun Aug 23 21:20:43 WEST 2020)
+(APACHE source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>
