@@ -12,7 +12,11 @@
 		<module>shodrone.app2</module>
 		<module>shodrone.util.ci</module>
 		<module>shodrone.app.common.console</module>
+		<module>shodrone.app.other.console</module>
+		<module>shodrone.bootstrappers</module>
+		<module>shodrone.core</module>
 		<module>shodrone.infrastructure.application</module>
+		<module>shodrone.persistence.impl</module>
 	</modules>
 	<version>0.1.0</version>
 
