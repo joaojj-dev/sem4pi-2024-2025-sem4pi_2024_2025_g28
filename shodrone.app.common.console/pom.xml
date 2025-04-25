@@ -9,8 +9,7 @@
         <version>0.1.0</version>
     </parent>
 
-    <groupId>shodrone</groupId>
-    <artifactId>app.common.console</artifactId>
+    <artifactId>shodrone.app.common.console</artifactId>
     <packaging>jar</packaging>
 
     <name>shodrone.app.common.console</name>
@@ -19,11 +18,10 @@
         <slf4jVersion>1.7.20</slf4jVersion>
     </properties>
 
-
     <dependencies>
         <dependency>
-            <groupId>shodrone</groupId>
-            <artifactId>infrastructure.application</artifactId>
+            <groupId>lapr4</groupId>
+            <artifactId>shodrone.core</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
     </dependencies>

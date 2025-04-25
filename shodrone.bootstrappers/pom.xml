@@ -1,22 +1,21 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <parent>
-        <groupId>eapli</groupId>
-        <artifactId>exemplo</artifactId>
+        <groupId>lapr4</groupId>
+        <artifactId>shodrone</artifactId>
         <relativePath>../</relativePath>
-        <version>1.4.0-SNAPSHOT</version>
+        <version>0.1.0</version>
     </parent>
-    
-    <artifactId>exemplo.bootstrappers</artifactId>
-    <packaging>jar</packaging>
 
-    <name>exemplo.bootstrapper</name>
+    <artifactId>shodrone.bootstrappers</artifactId>
 
     <properties>
+        <maven.compiler.source>23</maven.compiler.source>
+        <maven.compiler.target>23</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
 
     <dependencies>
@@ -27,9 +26,16 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>eapli</groupId>
-            <artifactId>exemplo.core</artifactId>
-            <version>${project.parent.version}</version>
+            <groupId>lapr4</groupId>
+            <artifactId>shodrone.core</artifactId>
+            <version>0.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.bitbucket.pag_isep.eapliframework</groupId>
+            <artifactId>eapli.framework.infrastructure.authz</artifactId>
+            <version>25.0.0-RELEASE</version>
+            <scope>compile</scope>
         </dependency>
     </dependencies>
+
 </project>

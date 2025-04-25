@@ -11,8 +11,6 @@
       <set>
         <option value="$PROJECT_DIR$/shodrone.app.backoffice.console/pom.xml" />
         <option value="$PROJECT_DIR$/shodrone.app.bootstrap/pom.xml" />
-        <option value="$PROJECT_DIR$/shodrone.bootstrappers/pom.xml" />
-        <option value="$PROJECT_DIR$/shodrone.core/pom.xml" />
       </set>
     </option>
   </component>

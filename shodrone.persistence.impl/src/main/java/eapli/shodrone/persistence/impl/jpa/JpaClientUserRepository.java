@@ -18,16 +18,16 @@
  * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-package eapli.exemplo.persistence.impl.jpa;
+package eapli.shodrone.persistence.impl.jpa;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import eapli.exemplo.Application;
+import eapli.shodrone.Application;
 import eapli.exemplo.utentemanagement.domain.Utente;
-import eapli.exemplo.utentemanagement.domain.MecanographicNumber;
-import eapli.exemplo.utentemanagement.repositories.UtenteRepository;
+import utentemanagement.domain.MecanographicNumber;
+import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.model.Username;
 import eapli.framework.infrastructure.repositories.impl.jpa.JpaAutoTxRepository;

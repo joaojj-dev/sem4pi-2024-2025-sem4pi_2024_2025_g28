@@ -13,14 +13,42 @@
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
         </processorPath>
         <module name="shodrone.app2" />
-        <module name="exemplo.persistence.impl" />
         <module name="shodrone.app1" />
-        <module name="app.common.console" />
-        <module name="exemplo.app.other.console" />
-        <module name="infrastructure.application" />
+        <module name="shodrone.persistence.impl" />
+        <module name="shodrone.bootstrappers" />
+        <module name="shodrone.app.other.console" />
+      </profile>
+      <profile name="Annotation profile for shodrone.infrastructure.application" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+        </processorPath>
+        <module name="shodrone.infrastructure.application" />
+      </profile>
+      <profile name="Annotation profile for shodrone.app.common.console" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+        </processorPath>
+        <module name="shodrone.app.common.console" />
+      </profile>
+      <profile name="Annotation profile for shodrone.core" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+        </processorPath>
+        <module name="shodrone.core" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -28,6 +56,7 @@
       <module name="bootstrappers" target="1.5" />
       <module name="core" target="1.5" />
       <module name="exemplo.app.backoffice.console" target="11" />
+      <module name="exemplo.persistence.impl" target="11" />
     </bytecodeTargetLevel>
   </component>
 </project>

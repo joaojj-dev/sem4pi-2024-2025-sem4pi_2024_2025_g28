@@ -23,13 +23,13 @@
 
     <dependencies>
         <dependency>
-            <groupId>shodrone</groupId>
-            <artifactId>app.common.console</artifactId>
+            <groupId>lapr4</groupId>
+            <artifactId>shodrone.app.common.console</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
-            <groupId>shodrone</groupId>
-            <artifactId>persistence.impl</artifactId>
+            <groupId>lapr4</groupId>
+            <artifactId>shodrone.persistence.impl</artifactId>
             <version>${project.parent.version}</version>
             <scope>runtime</scope>
         </dependency>

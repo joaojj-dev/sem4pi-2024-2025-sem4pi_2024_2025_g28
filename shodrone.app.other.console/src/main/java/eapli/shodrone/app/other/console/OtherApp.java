@@ -18,13 +18,13 @@
  * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-package eapli.exemplo.app.other.console;
+package eapli.shodrone.app.other.console;
 
-import eapli.exemplo.app.common.console.presentation.authz.LoginAction;
-import eapli.exemplo.app.other.console.presentation.MainMenu;
-import eapli.exemplo.infrastructure.persistence.PersistenceContext;
-import eapli.exemplo.usermanagement.domain.ExemploPasswordPolicy;
-import eapli.exemplo.usermanagement.domain.ExemploRoles;
+import eapli.shodrone.app.common.console.presentation.authz.LoginAction;
+import eapli.shodrone.app.other.console.presentation.MainMenu;
+import persistence.PersistenceContext;
+import usermanagement.domain.ShodronePasswordPolicy;
+import usermanagement.domain.ShodroneRoles;
 import eapli.framework.infrastructure.authz.application.AuthzRegistry;
 import eapli.framework.infrastructure.authz.domain.model.PlainTextEncoder;
 
@@ -47,11 +47,11 @@ public final class OtherApp {
 		System.out.println("(C) 2016-2024");
 		System.out.println("=====================================");
 
-		AuthzRegistry.configure(PersistenceContext.repositories().users(), new ExemploPasswordPolicy(),
+		AuthzRegistry.configure(PersistenceContext.repositories().users(), new ShodronePasswordPolicy(),
 				new PlainTextEncoder());
 
 		// login and go to main menu
-		if (new LoginAction(ExemploRoles.OTHER_EXAMPLE).execute()) {
+		if (new LoginAction(ShodroneRoles.OTHER_EXAMPLE).execute()) {
 			final var menu = new MainMenu();
 			menu.mainLoop();
 		}

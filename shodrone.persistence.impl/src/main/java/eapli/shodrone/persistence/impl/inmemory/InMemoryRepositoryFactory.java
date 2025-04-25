@@ -18,13 +18,13 @@
  * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-package eapli.exemplo.persistence.impl.inmemory;
+package eapli.shodrone.persistence.impl.inmemory;
 
-import eapli.exemplo.infrastructure.persistence.RepositoryFactory;
-import eapli.exemplo.usermanagement.domain.ExemploRoles;
-import eapli.exemplo.usermanagement.domain.UserBuilderHelper;
-import eapli.exemplo.utentemanagement.repositories.SignupRequestRepository;
-import eapli.exemplo.utentemanagement.repositories.UtenteRepository;
+import persistence.RepositoryFactory;
+import usermanagement.domain.ShodroneRoles;
+import usermanagement.domain.UserBuilderHelper;
+import utentemanagement.repositories.SignupRequestRepository;
+import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.repositories.UserRepository;
 import eapli.framework.infrastructure.authz.repositories.impl.inmemory.InMemoryUserRepository;
@@ -41,7 +41,7 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 		// ensure we have at least a power user to be able to use the application
 		final var userBuilder = UserBuilderHelper.builder();
 		userBuilder.withUsername("poweruser").withPassword("Password1").withName("joe", "power")
-				.withEmail("joe@email.org").withRoles(ExemploRoles.POWER_USER);
+				.withEmail("joe@email.org").withRoles(ShodroneRoles.POWER_USER);
 		final var newUser = userBuilder.build();
 		repo.save(newUser);
 		return repo;

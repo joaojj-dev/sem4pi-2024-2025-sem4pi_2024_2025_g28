@@ -9,9 +9,7 @@
 		<version>0.1.0</version>
 	</parent>
 
-	<groupId>shodrone</groupId>
-	<artifactId>infrastructure.application</artifactId>
-	<version>0.1.0</version>
+	<artifactId>shodrone.infrastructure.application</artifactId>
 	<packaging>jar</packaging>
 	<name>shodrone.infrastructure.application</name>
 
