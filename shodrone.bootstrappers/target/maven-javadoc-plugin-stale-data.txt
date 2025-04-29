@@ -38,8 +38,8 @@ bootstrapers
 bootstrapers
 bootstrapers
 smoketests
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.core/target/shodrone.core-0.1.0.jar = 1745918942802
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.infrastructure.application/target/shodrone.infrastructure.application-0.1.0.jar = 1745918930309
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.core/target/shodrone.core-0.1.0.jar = 1745939789566
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.infrastructure.application/target/shodrone.infrastructure.application-0.1.0.jar = 1745939772225
 /home/dinis/.m2/repository/org/bitbucket/pag_isep/eapliframework/eapli.framework.infrastructure.authz/25.0.0-RELEASE/eapli.framework.infrastructure.authz-25.0.0-RELEASE.jar = 1745916847212
 /home/dinis/.m2/repository/org/springframework/boot/spring-boot-starter-security/3.2.3/spring-boot-starter-security-3.2.3.jar = 1745916847382
 /home/dinis/.m2/repository/org/springframework/boot/spring-boot-starter/3.2.3/spring-boot-starter-3.2.3.jar = 1744125167352
@@ -97,23 +97,23 @@ smoketests
 /home/dinis/.m2/repository/javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0.jar = 1745916582736
 /home/dinis/.m2/repository/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar = 1744732657999
 /mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java = 1745910152519
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/generated-sources/annotations = 1745918970525
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/allclasses-index.html = 1745918973545
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/allpackages-index.html = 1745918973548
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/constant-values.html = 1745918973436
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/element-list = 1745918973383
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/help-doc.html = 1745918973594
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/index-all.html = 1745918973571
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/index.html = 1745918973532
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/jquery-ui.overrides.css = 1745918973682
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/member-search-index.js = 1745918973556
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/module-search-index.js = 1745918973550
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/overview-summary.html = 1745918973576
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/overview-tree.html = 1745918973528
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/package-dependencies.svg = 1745918975423
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/package-search-index.js = 1745918973552
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/script.js = 1745918973611
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/search.js = 1745918973623
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/stylesheet.css = 1745918973605
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/tag-search-index.js = 1745918973558
-/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/type-search-index.js = 1745918973554
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/generated-sources/annotations = 1745939823555
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/allclasses-index.html = 1745939827510
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/allpackages-index.html = 1745939827515
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/constant-values.html = 1745939827393
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/element-list = 1745939827331
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/help-doc.html = 1745939827559
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/index-all.html = 1745939827549
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/index.html = 1745939827496
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/jquery-ui.overrides.css = 1745939827599
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/member-search-index.js = 1745939827529
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/module-search-index.js = 1745939827519
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/overview-summary.html = 1745939827553
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/overview-tree.html = 1745939827491
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/package-dependencies.svg = 1745939829182
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/package-search-index.js = 1745939827521
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/script.js = 1745939827566
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/search.js = 1745939827570
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/stylesheet.css = 1745939827563
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/tag-search-index.js = 1745939827533
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/target/apidocs/type-search-index.js = 1745939827525

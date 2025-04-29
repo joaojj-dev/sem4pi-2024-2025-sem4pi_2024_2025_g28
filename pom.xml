@@ -17,6 +17,9 @@
 		<module>shodrone.persistence.impl</module>
 		<module>shodrone.core</module>
 		<module>shodrone.bootstrappers</module>
+		<module>shodrone.app.backoffice.console</module>
+		<module>shodrone.app.user.console</module>
+		<module>shodrone.app.bootstrap</module>
 	</modules>
 	<version>0.1.0</version>
 

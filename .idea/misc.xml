@@ -9,8 +9,7 @@
     </option>
     <option name="ignoredFiles">
       <set>
-        <option value="$PROJECT_DIR$/shodrone.app.backoffice.console/pom.xml" />
-        <option value="$PROJECT_DIR$/shodrone.app.bootstrap/pom.xml" />
+        <option value="$PROJECT_DIR$/backoffice.console/pom.xml" />
       </set>
     </option>
   </component>

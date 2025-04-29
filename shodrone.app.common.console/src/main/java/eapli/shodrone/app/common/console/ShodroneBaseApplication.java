@@ -25,22 +25,23 @@ import org.apache.logging.log4j.Logger;
 
 import eapli.shodrone.Application;
 import eapli.framework.infrastructure.pubsub.EventDispatcher;
-import eapli.framework.infrastructure.pubsub.PubSubRegistry;
 import eapli.framework.infrastructure.pubsub.impl.inprocess.service.InProcessPubSub;
 
 
 @SuppressWarnings("squid:S106")
 public abstract class ShodroneBaseApplication {
 
-	protected static final String SEPARATOR_HR = "============================================";
+	// we are assuming we will always use the in process event dispatcher. check the
+	// Spring version of the eCafeteria project for an alternative
+	final EventDispatcher dispatcher = InProcessPubSub.dispatcher();
+
+	protected static final String SEPARATOR_HR = "=====================================";
 	private static final Logger LOGGER = LogManager.getLogger(ShodroneBaseApplication.class);
 
 	/**
 	 * @param args the command line arguments
 	 */
 	public void run(final String[] args) {
-		configure();
-
 		printHeader();
 
 		try {
@@ -77,39 +78,17 @@ public abstract class ShodroneBaseApplication {
 
 	private final void clearEventHandlers() {
 		try {
-			doClearEventHandlers(PubSubRegistry.dispatcher());
+			doClearEventHandlers(dispatcher);
 
-			PubSubRegistry.dispatcher().shutdown();
+			dispatcher.shutdown();
 		} catch (final Exception e) {
 			LOGGER.error("Unable to cleanup event handlers", e);
 		}
 	}
 
 	private final void setupEventHandlers() {
-		doSetupEventHandlers(PubSubRegistry.dispatcher());
+		doSetupEventHandlers(dispatcher);
 	}
-
-	protected void configure() {
-		configureAuthz();
-
-		configurePubSub();
-	}
-
-	protected void configurePubSub() {
-		// TODO use a factory/registry to obtain the pub/sub engine
-		/*
-		 * SimplePersistentPubSub.configure(PersistenceContext.repositories().
-		 * eventRecord(), PersistenceContext.repositories().eventConsumption(),
-		 * Application.settings().getProperty("eapli.framework.pubsub.instanceKey"),
-		 * Integer.valueOf(Application.settings().getProperty(
-		 * "eapli.framework.pubsub.poolInterval") ));
-		 * PubSubRegistry.configure(SimplePersistentPubSub.dispatcher(),
-		 * SimplePersistentPubSub.publisher());
-		 */
-		PubSubRegistry.configure(InProcessPubSub.dispatcher(), InProcessPubSub.publisher());
-	}
-
-	protected abstract void configureAuthz();
 
 	protected abstract void doMain(final String[] args);
 

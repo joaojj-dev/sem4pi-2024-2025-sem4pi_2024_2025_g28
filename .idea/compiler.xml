@@ -13,13 +13,15 @@
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
         </processorPath>
+        <module name="shodrone.app.backoffice.console" />
         <module name="shodrone.core" />
         <module name="shodrone.infrastructure.application" />
         <module name="shodrone.app2" />
         <module name="shodrone.app1" />
         <module name="shodrone.persistence.impl" />
+        <module name="shodrone.app.bootstrap" />
+        <module name="shodrone.app.user.console" />
         <module name="shodrone.bootstrappers" />
         <module name="shodrone.app.common.console" />
         <module name="shodrone.app.other.console" />
@@ -27,6 +29,7 @@
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="app.bootstrap" target="1.5" />
+      <module name="backoffice.console" target="11" />
       <module name="bootstrappers" target="1.5" />
       <module name="core" target="1.5" />
       <module name="exemplo.app.backoffice.console" target="11" />
