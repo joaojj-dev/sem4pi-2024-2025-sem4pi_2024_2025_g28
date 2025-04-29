@@ -1,8 +1,8 @@
-/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/TestDataConstants.java
-/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/AbstractUserBootstrapper.java
-/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/demo/DemoBootstrapper.java
-/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/smoketests/DemoSmokeTester.java
-/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/demo/UtenteBootstrapper.java
-/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/MasterUsersBootstrapper.java
-/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/demo/BackofficeUsersBootstrapper.java
-/mnt/c/Users/Dinis/OneDrive/Documentos/GitHub/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/ShodroneBootstrapper.java
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/ShodroneBootstrapper.java
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/demo/BackofficeUsersBootstrapper.java
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/demo/UtenteBootstrapper.java
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/MasterUsersBootstrapper.java
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/smoketests/DemoSmokeTester.java
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/demo/DemoBootstrapper.java
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/AbstractUserBootstrapper.java
+/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/shodrone.bootstrappers/src/main/java/bootstrapers/TestDataConstants.java
