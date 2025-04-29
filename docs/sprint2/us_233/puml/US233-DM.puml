@@ -1,0 +1,70 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+
+title Domain Model - US09 - Buy Locomotive
+
+'Conceptual Classes
+
+class User{
+    username
+    password
+}
+
+class Player {
+}
+
+class Locomotive {
+    locomotiveType
+    acceleration
+    topSpeed
+    startYearOperation
+    acquisitionPrice
+    fuelType
+    currentDate
+}
+
+note left of Locomotive #lightblue
+    fuelType:
+    Steam,
+    Diesel,
+    Electricity
+end note
+
+note right of Locomotive #lightblue
+    locomotiveType:
+    Steam,
+    Diesel,
+    Electric
+end note
+
+class Scenario {
+    name
+    startDate
+    endDate
+    temporalRestrictions
+}
+
+class HistoricContext {
+    name
+    startDate
+    endDate
+    temporalRestrictions
+}
+
+class Event {
+}
+
+'Associations
+
+User <|--- Player
+Player "1" ---- "1..*" Locomotive : buys >
+Scenario "1" ---- "1" HistoricContext : has >
+Scenario "1" ---- "*" Locomotive : has >
+HistoricContext "1" --- "*" Event : has >
+HistoricContext "1" ---- "*" Locomotive : contains >
+@enduml

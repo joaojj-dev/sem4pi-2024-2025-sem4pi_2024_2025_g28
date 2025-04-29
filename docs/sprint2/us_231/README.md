@@ -3,7 +3,7 @@
 
 # 1. Requirements
 
-US231 - As CRM Collaborator, I want to list all public figures in the catalogue so that I can select them during a show request proposal.
+US231 - As CRM Collaborator, I want to list all acƟve public figures in the catalogue so that I can select them during the design of a show request proposal.
 
 ### 1.1 Specifications and feedback from client
 

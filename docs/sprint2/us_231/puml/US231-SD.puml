@@ -1,0 +1,124 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US09 - Buy Locomotive
+
+autonumber
+
+actor "Player" as Player
+participant ":BuyLocomotiveUI" as UI
+participant ":BuyLocomotiveController" as CTRL
+participant ":Repositories" as RepositorySingleton
+participant "repositories\n:Repositories" as PLAT
+participant "locomotiveRepository\n:LocomotiveRepository" as LCTR
+participant "scenarioRepository\n:ScenarioRepository" as SR
+participant "locomotive\n:Locomotive" as LCT
+
+activate Player
+
+    Player -> UI : asks to buy a locomotive
+    activate UI
+
+        UI -> CTRL : getScenariosList()
+        activate CTRL
+
+            CTRL -> RepositorySingleton : getInstance()
+            activate RepositorySingleton
+
+            RepositorySingleton --> CTRL : repositories
+            deactivate RepositorySingleton
+
+            CTRL -> PLAT : getScenarioRepository()
+            activate PLAT
+
+            PLAT --> CTRL : scenarioRepository
+            deactivate PLAT
+
+            CTRL -> SR : getScenariosList()
+            activate SR
+
+            SR --> CTRL : scenariosList
+            deactivate SR
+
+        CTRL --> UI : scenariosList
+        deactivate CTRL
+
+    UI --> Player : shows a list of scenarios and requests to select one
+    deactivate UI
+
+    Player -> UI : selects the scenario
+    activate UI
+
+        UI -> CTRL : getLocomotivesList()
+        activate CTRL
+
+            CTRL -> RepositorySingleton : getInstance()
+            activate RepositorySingleton
+
+            RepositorySingleton --> CTRL : repositories
+            deactivate RepositorySingleton
+
+            CTRL -> PLAT : getLocomotiveRepository()
+            activate PLAT
+
+            PLAT --> CTRL : stationRepository
+            deactivate PLAT
+
+            CTRL -> LCTR : getLocomotivesList()
+            activate LCTR
+
+            LCTR --> CTRL : locomotivesList
+            deactivate LCTR
+
+        CTRL --> UI : locomotivesList
+        deactivate CTRL
+
+    UI --> Player : shows a list of available locomotives and requests to select one
+    deactivate UI
+
+    Player -> UI : selects one locomotive
+    activate UI
+
+        UI -> CTRL : validateLocomotive(locomotive)
+        activate CTRL
+
+            CTRL -> RepositorySingleton : getInstance()
+            activate RepositorySingleton
+
+            RepositorySingleton --> CTRL : repositories
+            deactivate RepositorySingleton
+
+            CTRL -> PLAT : getLocomotiveRepository()
+            activate PLAT
+
+            PLAT --> CTRL : locomotiveRepository
+            deactivate PLAT
+
+            CTRL -> LCTR : getLocomotive(locomotive)
+            activate LCTR
+
+                LCTR -> LCT ** : validateLocomotive(locomotive)
+                activate LCT
+
+                    LCT -> LCT : validateLocomotive(locomotive)
+
+                LCT --> LCTR : locomotive
+                deactivate LCT
+
+            LCTR --> CTRL : locomotive
+            deactivate LCTR
+
+        CTRL --> UI : locomotive
+        deactivate CTRL
+
+    UI --> Player : shows all data and request confirmation
+
+    Player -> UI : confirms the selected data
+
+    UI --> Player : displays operation success
+    deactivate UI
+
+deactivate Player
+@enduml
