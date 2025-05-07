@@ -23,19 +23,6 @@
         <code.coverage.overall.data.folder>${basedir}/target/</code.coverage.overall.data.folder>
     </properties>
 
-    <dependencies>
-        <dependency>
-            <version>0.1.0</version>
-            <groupId>lapr4</groupId>
-            <artifactId>shodrone.app1</artifactId>
-        </dependency>
-        <dependency>
-            <version>0.1.0</version>
-            <groupId>lapr4</groupId>
-            <artifactId>shodrone.app2</artifactId>
-        </dependency>
-    </dependencies>
-
     <build>
         <plugins>
 
@@ -45,6 +32,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>2.19.1</version>
                 <configuration>
+                    <!--suppress UnresolvedMavenProperty -->
                     <argLine>${argLine} -Xms256m -Xmx2048m</argLine>
                     <forkCount>1</forkCount>
                     <runOrder>random</runOrder>
