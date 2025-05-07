@@ -27,12 +27,14 @@ import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.repositories.UserRepository;
 import eapli.framework.infrastructure.authz.repositories.impl.jpa.JpaAutoTxUserRepository;
 import eapli.framework.infrastructure.repositories.impl.jpa.JpaAutoTxRepository;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  *
  * Created by nuno on 21/03/16.
  */
 public class JpaRepositoryFactory implements RepositoryFactory {
+    private static final Logger LOGGER = LoggerFactory.getLogger(JpaRepositoryFactory.class);
 
     @Override
     public UserRepository users(final TransactionalContext autoTx) {
@@ -41,6 +43,7 @@ public class JpaRepositoryFactory implements RepositoryFactory {
 
     @Override
     public UserRepository users() {
+        LOGGER.debug("Persistence Unit Name: {}", Application.settings().getPersistenceUnitName());
         return new JpaAutoTxUserRepository(Application.settings().getPersistenceUnitName(),
                 Application.settings().getExtendedPersistenceProperties());
     }

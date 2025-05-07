@@ -75,6 +75,9 @@ public class AppSettings {
 		this.applicationProperties.setProperty(UI_MENU_LAYOUT_KEY, "horizontal");
 		this.applicationProperties.setProperty(PERSISTENCE_UNIT_KEY, "eapli.exemplo");
 		this.applicationProperties.setProperty(HIGH_CALORIES_DISH_LIMIT, "300");
+		// extra
+		this.applicationProperties.setProperty("logging.level.org.hibernate.SQL", "DEBUG");
+		this.applicationProperties.setProperty("logging.level.org.hibernate.type.descriptor.sql.BasicBinder", "TRACE");
 	}
 
 	public Boolean isMenuLayoutHorizontal() {
@@ -82,6 +85,7 @@ public class AppSettings {
 	}
 
 	public String getPersistenceUnitName() {
+		LOGGER.debug("Persistence Unit Name: {}", this.applicationProperties.getProperty(PERSISTENCE_UNIT_KEY));
 		return this.applicationProperties.getProperty(PERSISTENCE_UNIT_KEY);
 	}
 
