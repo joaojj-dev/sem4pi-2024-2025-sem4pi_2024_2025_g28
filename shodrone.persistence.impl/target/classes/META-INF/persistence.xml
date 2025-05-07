@@ -14,8 +14,8 @@
     <class>utentemanagement.domain.SignupRequest</class>
 
     <properties>
-      <!--<property name="jakarta.persistence.jdbc.url" value="jdbc:h2:tcp://localhost/~/eapliexemplo"/>-->
-      <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:~\eapliexemplo"/>
+      <!--<property name="jakarta.persistence.jdbc.url" value="jdbc:h2:tcp://localhost/~/eaplishodrone"/>-->
+      <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:~\eaplishodrone"/>
       <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
       <property name="jakarta.persistence.jdbc.user" value="sa"/>
       <property name="jakarta.persistence.jdbc.password" value=""/>

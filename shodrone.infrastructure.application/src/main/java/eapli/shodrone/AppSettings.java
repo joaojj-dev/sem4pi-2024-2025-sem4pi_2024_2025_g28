@@ -47,7 +47,6 @@ public class AppSettings {
 	private static final String UI_MENU_LAYOUT_KEY = "ui.menu.layout";
 	private static final String PERSISTENCE_UNIT_KEY = "persistence.persistenceUnit";
 	private static final String SCHEMA_GENERATION_KEY = "jakarta.persistence.schema-generation.database.action";
-	private static final String HIGH_CALORIES_DISH_LIMIT = "HighCaloriesDishLimit";
 
 	private final Properties applicationProperties = new Properties();
 
@@ -71,10 +70,9 @@ public class AppSettings {
 
 	private void setDefaultProperties() {
 		this.applicationProperties.setProperty(REPOSITORY_FACTORY_KEY,
-				"eapli.exemplo.persistence.jpa.JpaRepositoryFactory");
+				"eapli.shodrone.persistence.jpa.JpaRepositoryFactory");
 		this.applicationProperties.setProperty(UI_MENU_LAYOUT_KEY, "horizontal");
-		this.applicationProperties.setProperty(PERSISTENCE_UNIT_KEY, "eapli.exemplo");
-		this.applicationProperties.setProperty(HIGH_CALORIES_DISH_LIMIT, "300");
+		this.applicationProperties.setProperty(PERSISTENCE_UNIT_KEY, "eapli.shodrone");
 		// extra
 		this.applicationProperties.setProperty("logging.level.org.hibernate.SQL", "DEBUG");
 		this.applicationProperties.setProperty("logging.level.org.hibernate.type.descriptor.sql.BasicBinder", "TRACE");
@@ -91,10 +89,6 @@ public class AppSettings {
 
 	public String getRepositoryFactory() {
 		return this.applicationProperties.getProperty(REPOSITORY_FACTORY_KEY);
-	}
-
-	public Integer getHighCaloriesDishLimit() {
-		return Integer.valueOf(this.applicationProperties.getProperty(HIGH_CALORIES_DISH_LIMIT));
 	}
 
 	@SuppressWarnings({ "rawtypes", "unchecked" })

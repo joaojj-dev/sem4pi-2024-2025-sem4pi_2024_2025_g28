@@ -52,7 +52,6 @@ public class DeactivateUserUI extends AbstractUI {
         } else {
             int cont = 1;
             System.out.println("SELECT User to deactivate\n");
-            // FIXME use select widget, see, ChangeDishTypeUI
             System.out.printf("%-6s%-10s%-30s%-30s%n", "Nº:", "Username", "Firstname", "Lastname");
             for (final SystemUser user : iterable) {
                 list.add(user);

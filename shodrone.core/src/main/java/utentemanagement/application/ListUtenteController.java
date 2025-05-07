@@ -34,12 +34,12 @@ import eapli.framework.infrastructure.authz.application.AuthzRegistry;
  *
  * @author losa
  */
-public class ListExemploUtenteController {
+public class ListUtenteController {
     private final AuthorizationService authz = AuthzRegistry.authorizationService();
 
     private final UtenteRepository repo = PersistenceContext.repositories().utentes();
 
-    public Iterable<Utente> activeExemploUtente() {
+    public Iterable<Utente> activeUtente() {
         authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.POWER_USER, ShodroneRoles.ADMIN);
 
         return this.repo.findAllActive();

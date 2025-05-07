@@ -68,8 +68,8 @@ public class AcceptRefuseSignupRequestControllerTxImpl implements AcceptRefuseSi
 	/*
 	 * (non-Javadoc)
 	 *
-	 * @see eapli.exemplo.clientusermanagement.application.
-	 * AcceptRefuseSignupRequestController#acceptSignupRequest(eapli.exemplo.
+	 * @see eapli.shodrone.clientusermanagement.application.
+	 * AcceptRefuseSignupRequestController#acceptSignupRequest(eapli.shodrone.
 	 * utentemanagement.domain.SignupRequest)
 	 */
 	@Override
@@ -117,8 +117,8 @@ public class AcceptRefuseSignupRequestControllerTxImpl implements AcceptRefuseSi
 	/*
 	 * (non-Javadoc)
 	 *
-	 * @see eapli.exemplo.utentemanagement.application.
-	 * AcceptRefuseSignupRequestController#refuseSignupRequest(eapli.exemplo.
+	 * @see eapli.shodrone.utentemanagement.application.
+	 * AcceptRefuseSignupRequestController#refuseSignupRequest(eapli.shodrone.
 	 * utentemanagement.domain.SignupRequest)
 	 */
 	@Override
@@ -144,7 +144,7 @@ public class AcceptRefuseSignupRequestControllerTxImpl implements AcceptRefuseSi
 	/*
 	 * (non-Javadoc)
 	 *
-	 * @see eapli.exemplo.utentemanagement.application.
+	 * @see eapli.shodrone.utentemanagement.application.
 	 * AcceptRefuseSignupRequestController#listPendingSignupRequests()
 	 */
 	@Override

@@ -26,19 +26,16 @@ import eapli.framework.infrastructure.repositories.impl.jpa.JpaTransactionalCont
 /**
  * a base class for all reporting repositories to use the same persistence unit
  *
- * @param <T>
- * @param <K>
- *
  * @author Paulo Gandra de Sousa
  */
-/* package */ class ExemploJpaReportingRepositoryBase extends JpaTransactionalContext {
+/* package */ class JpaReportingRepositoryBase extends JpaTransactionalContext {
 
-    ExemploJpaReportingRepositoryBase() {
+    JpaReportingRepositoryBase() {
         super(Application.settings().getPersistenceUnitName(),
                 Application.settings().getExtendedPersistenceProperties());
     }
 
-    ExemploJpaReportingRepositoryBase(final String persistenceUnitName) {
+    JpaReportingRepositoryBase(final String persistenceUnitName) {
         super(persistenceUnitName, Application.settings().getExtendedPersistenceProperties());
     }
 }
