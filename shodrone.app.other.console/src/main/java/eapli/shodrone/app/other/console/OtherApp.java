@@ -40,7 +40,7 @@ public final class OtherApp {
 	 */
 	private OtherApp() {
 	}
-
+	// BD --> USERNAME: admin PASSWORD: senha123 ROLE: ADMIN
 	public static void main(final String[] args) {
 		System.out.println("=====================================");
 		System.out.println("Other App");
@@ -51,7 +51,7 @@ public final class OtherApp {
 				new PlainTextEncoder());
 
 		// login and go to main menu
-		if (new LoginAction(ShodroneRoles.OTHER_EXAMPLE).execute()) {
+		if (new LoginAction(ShodroneRoles.ADMIN).execute()) {
 			final var menu = new MainMenu();
 			menu.mainLoop();
 		}

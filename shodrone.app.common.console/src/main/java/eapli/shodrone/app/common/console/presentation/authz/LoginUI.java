@@ -27,6 +27,7 @@ import eapli.shodrone.infrastructure.authz.CredentialHandler;
 import eapli.framework.infrastructure.authz.domain.model.Role;
 import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
+import java.util.logging.Logger;
 
 /**
  * UI for user login action.
@@ -35,7 +36,7 @@ import eapli.framework.presentation.console.AbstractUI;
  */
 @SuppressWarnings("squid:S106")
 public class LoginUI extends AbstractUI {
-
+	private static final Logger LOGGER = Logger.getLogger(LoginUI.class.getName());
 	private Role onlyWithThis;
 	private static final int DEFAULT_MAX_ATTEMPTS = 3;
 	private final int maxAttempts;
@@ -71,16 +72,27 @@ public class LoginUI extends AbstractUI {
 			final String userName = Console.readNonEmptyLine("Username:", "Please provide a username");
 			final String password = Console.readLine("Password:");
 
+			final int currentAttempt = attempt;
+			final String currentUserName = userName;
+
+			LOGGER.info(() -> "Attempt " + currentAttempt + " for username: " + currentUserName);
+
 			if (credentialHandler.authenticated(userName, password, onlyWithThis)) {
+				LOGGER.info(() -> "User " + currentUserName + " authenticated successfully.");
+				System.out.println("Autenticado com sucesso!");
 				return true;
 			}
+
+			LOGGER.warning(() -> "Authentication failed for user " + currentUserName + ". Attempts left: " + (maxAttempts - currentAttempt));
 			System.out.printf("Wrong username or password. You have %d attempts left.%n%n»»»»»»»»»%n",
 					maxAttempts - attempt);
 			attempt++;
 		}
-		System.out.println("Sorry, we are unable to authenticate you. Please contact your system admnistrator.");
+		LOGGER.severe("Authentication failed after maximum attempts.");
+		System.out.println("Sorry, we are unable to authenticate you. Please contact your system administrator.");
 		return false;
 	}
+
 
 	@Override
 	public String headline() {
