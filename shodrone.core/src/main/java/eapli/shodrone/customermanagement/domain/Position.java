@@ -1,16 +1,16 @@
 package eapli.shodrone.customermanagement.domain;
 
-import jakarta.persistence.Embeddable;
-
-@Embeddable
 public class Position {
-    private String role;
+    private final String role;
 
     public Position(String role) {
+        if (role == null || role.isBlank()) {
+            throw new IllegalArgumentException("Role cannot be null or blank");
+        }
         this.role = role;
     }
 
-    public Position() {
-
+    public String role() {
+        return role;
     }
 }

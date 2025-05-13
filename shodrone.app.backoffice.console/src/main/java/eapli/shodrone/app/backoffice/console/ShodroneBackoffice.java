@@ -63,9 +63,7 @@ public final class ShodroneBackoffice extends ShodroneBaseApplication {
 
 	@Override
 	protected void doMain(final String[] args) {
-		// login and go to main menu
 		if (new LoginUI(new AuthenticationCredentialHandler()).show()) {
-			// go to main menu
 			final var menu = new MainMenu();
 			menu.mainLoop();
 		}

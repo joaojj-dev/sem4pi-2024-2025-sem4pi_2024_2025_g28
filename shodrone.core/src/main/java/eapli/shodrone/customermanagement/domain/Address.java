@@ -1,23 +1,62 @@
 package eapli.shodrone.customermanagement.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import eapli.framework.strings.util.StringPredicates;
 import jakarta.persistence.Embeddable;
+import eapli.framework.domain.model.ValueObject;
+import javax.xml.bind.annotation.XmlElement;
+import java.io.Serializable;
+import java.util.regex.Pattern;
+
 
 @Embeddable
-public class Address {
-    private String street;
-    private String city;
-    private String postalCode;
-    private String country;
+public class Address implements ValueObject, Serializable {
 
-    // Construtor protegido sem argumentos para JPA
-    protected Address() {}
+    private static final long serialVersionUID = 1L;
+    @XmlElement
+    @JsonProperty
+    public String street;
+    @XmlElement
+    @JsonProperty
+    public String zipCode;
+    public Address(final String street, String zipCode) {
 
-    public Address(String street, String city, String postalCode, String country) {
+        if (StringPredicates.isNullOrEmpty(street) || StringPredicates.isNullOrEmpty(zipCode)) {
+            throw new IllegalArgumentException("All fields should be filled");
+        }
+
+        if (!isValidZipCode(zipCode)) {
+            throw new IllegalArgumentException("Invalid zip code - it should be in the format 1234-567");
+        }
+
         this.street = street;
-        this.city = city;
-        this.postalCode = postalCode;
-        this.country = country;
+        this.zipCode = zipCode;
+
     }
 
-    // Getters
+    protected Address() {}
+
+    private boolean isValidZipCode(String zipCode) {
+        String regex = "^\\d{4}-\\d{3}$";
+        return Pattern.matches(regex, zipCode);
+    }
+
+    public String street() {
+        return this.street;
+    }
+
+    public String zipCode() {
+        return this.zipCode;
+    }
+
+    public static Address valueOf(final String street, final String zipCode) {
+        return new Address(street, zipCode);
+    }
+
+    public String toString() {
+        return "Address:" +
+                "\n  Street: '" + street + '\'' +
+                "\n  Zip Code: '" + zipCode + '\'';
+    }
+
 }

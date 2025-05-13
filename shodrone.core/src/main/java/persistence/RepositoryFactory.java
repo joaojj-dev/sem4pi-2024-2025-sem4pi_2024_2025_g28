@@ -20,6 +20,8 @@
  */
 package persistence;
 
+import eapli.shodrone.customermanagement.domain.Customer;
+import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import utentemanagement.repositories.SignupRequestRepository;
 import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
@@ -83,4 +85,5 @@ public interface RepositoryFactory {
      */
     SignupRequestRepository signupRequests();
 
+    CustomerRepository customers();
 }

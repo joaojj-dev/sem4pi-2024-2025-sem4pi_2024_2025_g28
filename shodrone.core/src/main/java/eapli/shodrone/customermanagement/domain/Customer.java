@@ -2,66 +2,94 @@ package eapli.shodrone.customermanagement.domain;
 
 import jakarta.persistence.*;
 
+import eapli.framework.domain.model.AggregateRoot;
+import eapli.framework.domain.model.DomainEntities;
+import eapli.framework.general.domain.model.Designation;
+import eapli.framework.validations.Preconditions;
+
+import java.io.Serializable;
+
 @Entity
-public class Customer {
+public class Customer implements AggregateRoot<VatNumber>, Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     @Id
-    @GeneratedValue
-    private Long id;
-
-    private String name;
-    private String email;
-
-    @Embedded
-    private PhoneNumber phoneNumber;
-
-    @OneToOne(cascade = CascadeType.ALL)
-    private Representative representative;
-
-    @Embedded
     private VatNumber vatNumber;
 
-    @Embedded
-    private Position position;
+    @Version
+    private Long version;
 
-    @Embedded
+    @Column
+    private Designation name;
+
+    @Column
     private Address address;
 
-    @Enumerated(EnumType.STRING)
+    @Column
     private CustomerStatus status;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    @Column
+    private PhoneNumber phoneNumber;
 
-    public void setName(String name) {
+    public Customer(final Designation name, final VatNumber vatNumber, final Address address, final CustomerStatus status, final PhoneNumber phoneNumber) {
+        Preconditions.noneNull(name, vatNumber, address, status, phoneNumber, "All fields should be filled");
         this.name = name;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setPhoneNumber(PhoneNumber phoneNumber) {
+        this.vatNumber = vatNumber;
+        this.address = address;
+        this.status = status;
         this.phoneNumber = phoneNumber;
     }
 
-    public void setRepresentative(Representative representative) {
-        this.representative = representative;
+
+    protected Customer() {}
+
+    public Designation name() {
+        return name;
     }
 
-    public void setVatNumber(VatNumber vatNumber) {
-        this.vatNumber = vatNumber;
+    public VatNumber vatNumber() {
+        return vatNumber;
     }
 
-    public void setPosition(Position position) {
-        this.position = position;
+    public Address address() {
+        return address;
     }
 
-    public void setAddress(Address address) {
-        this.address = address;
+    public CustomerStatus status() {
+        return status;
     }
 
-    public void setStatus(CustomerStatus status) {
-        this.status = status;
+    public PhoneNumber phoneNumber() {
+        return phoneNumber;
     }
+
+    @Override
+    public boolean equals(final Object o) {
+        return DomainEntities.areEqual(this, o);
+    }
+
+    @Override
+    public int hashCode() {
+        return DomainEntities.hashCode(this);
+    }
+
+    @Override
+    public boolean sameAs(Object other) {
+        return DomainEntities.areEqual(this, other);
+    }
+
+    public VatNumber identity() {
+        return this.vatNumber;
+    }
+
+    public String toString() {
+        return "Customer:" +
+                "\n  Name: '" + name + '\'' +
+                "\n  VAT Number: '" + vatNumber + '\'' +
+                "\n  Address: '" + address + '\'' +
+                "\n  Status: '" + status + '\'' +
+                "\n  Phone Number: '" + phoneNumber + '\'';
+    }
+
 }

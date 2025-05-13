@@ -31,7 +31,7 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.ListUsersAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
-import eapli.shodrone.customermanagement.application.RegisterCustomerAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.RegisterCustomerAction;
 import usermanagement.domain.ShodroneRoles;
 import eapli.framework.actions.Actions;
 import eapli.framework.actions.menu.Menu;
@@ -67,14 +67,11 @@ public class MainMenu extends AbstractUI {
 	// CUSTOMER
 	private static final int REGISTER_CUSTOMER_OPTION = 1;
 
-	// SETTINGS
-	private static final int SET_KITCHEN_ALERT_LIMIT_OPTION = 1;
 
 	// MAIN MENU
 	private static final int MY_USER_OPTION = 1;
 	private static final int USERS_OPTION = 2;
 	private static final int CUSTOMER_OPTION = 3;
-	private static final int SETTINGS_OPTION = 4;
 
 	private static final String SEPARATOR_LABEL = "--------------";
 
@@ -123,10 +120,11 @@ public class MainMenu extends AbstractUI {
 		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.POWER_USER, ShodroneRoles.ADMIN)) {
 			final var usersMenu = buildUsersMenu();
 			mainMenu.addSubMenu(USERS_OPTION, usersMenu);
-			final var customerMenu = buildCustomerMenu(); // Adiciona o menu de Customer
-			mainMenu.addSubMenu(CUSTOMER_OPTION, customerMenu);
-			final var settingsMenu = buildAdminSettingsMenu();
-			mainMenu.addSubMenu(SETTINGS_OPTION, settingsMenu);
+		}
+
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR, ShodroneRoles.CRM_MANAGER)) {
+			final var customersMenu = buildCustomerMenu();
+			mainMenu.addSubMenu(CUSTOMER_OPTION, customersMenu);
 		}
 
 		if (!Application.settings().isMenuLayoutHorizontal()) {
@@ -139,19 +137,9 @@ public class MainMenu extends AbstractUI {
 	}
 
 	private Menu buildCustomerMenu() {
-		final var menu = new Menu("Customer >");
+		final var menu = new Menu("Customers >");
 
-		menu.addItem(REGISTER_CUSTOMER_OPTION, "Register Customer", new RegisterCustomerAction(customerService));
-		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
-
-		return menu;
-	}
-
-	private Menu buildAdminSettingsMenu() {
-		final var menu = new Menu("Settings >");
-
-		menu.addItem(SET_KITCHEN_ALERT_LIMIT_OPTION, "Set kitchen alert limit",
-				new ShowMessageAction("Not implemented yet"));
+		menu.addItem(REGISTER_CUSTOMER_OPTION, "Register Costumer", new RegisterCustomerAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
 		return menu;

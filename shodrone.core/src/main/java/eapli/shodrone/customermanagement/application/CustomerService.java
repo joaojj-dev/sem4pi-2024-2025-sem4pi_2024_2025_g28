@@ -1,32 +1,38 @@
 package eapli.shodrone.customermanagement.application;
 
+import eapli.framework.general.domain.model.Designation;
+import eapli.framework.infrastructure.authz.application.AuthorizationService;
+import eapli.framework.infrastructure.authz.application.AuthzRegistry;
 import eapli.shodrone.customermanagement.domain.*;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import persistence.PersistenceContext;
+import usermanagement.domain.ShodroneRoles;
 
 @Service
 public class CustomerService {
-
+    private final AuthorizationService authz;
     private final CustomerRepository customerRepository;
 
-    public CustomerService(CustomerRepository customerRepository) {
-        this.customerRepository = customerRepository;
+    public CustomerService() {
+        this.authz = AuthzRegistry.authorizationService();
+        this.customerRepository = PersistenceContext.repositories().customers();
     }
 
-    @Transactional
-    public Customer registerCustomer(String name, String email, PhoneNumber phoneNumber,
-                                     Representative representative, VatNumber vatNumber,
-                                     Position position, Address address, CustomerStatus status) {
-        Customer customer = new Customer();
-        customer.setName(name);
-        customer.setEmail(email);
-        customer.setPhoneNumber(phoneNumber);
-        customer.setRepresentative(representative);
-        customer.setVatNumber(vatNumber);
-        customer.setPosition(position);
-        customer.setAddress(address);
-        customer.setStatus(status);
-        return customerRepository.save(customer);
+    public Customer registerCustomer(final String name, final String vatNumber, final String street,
+                                     final String zipCode, final String phoneNumber) {
+
+        authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.CRM_MANAGER, ShodroneRoles.CRM_COLLABORATOR);
+
+
+        System.out.println("Registering customer...");
+        System.out.println("Name: " + name);
+        System.out.println("Vat Number: " + vatNumber);
+        System.out.println("Street: " + street);
+        System.out.println("Zip Code: " + zipCode);
+        System.out.println("Phone Number: " + phoneNumber);
+
+        return customerRepository.save(new Customer(Designation.valueOf(name),VatNumber.valueOf(vatNumber),
+                Address.valueOf(street, zipCode), CustomerStatus.valueOf("CREATED"), PhoneNumber.valueOf(phoneNumber)));
     }
 }
