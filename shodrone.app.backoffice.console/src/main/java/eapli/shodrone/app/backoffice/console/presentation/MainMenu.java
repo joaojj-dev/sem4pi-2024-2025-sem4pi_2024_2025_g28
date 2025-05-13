@@ -30,6 +30,8 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.DeactivateUserAc
 import eapli.shodrone.app.backoffice.console.presentation.authz.ListUsersAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
+import eapli.shodrone.customermanagement.application.CustomerService;
+import eapli.shodrone.customermanagement.application.RegisterCustomerAction;
 import usermanagement.domain.ShodroneRoles;
 import eapli.framework.actions.Actions;
 import eapli.framework.actions.menu.Menu;
@@ -62,17 +64,23 @@ public class MainMenu extends AbstractUI {
 	private static final int ACTIVATE_USER_OPTION = 4;
 	private static final int ACCEPT_REFUSE_SIGNUP_REQUEST_OPTION = 5;
 
+	// CUSTOMER
+	private static final int REGISTER_CUSTOMER_OPTION = 1;
+
 	// SETTINGS
 	private static final int SET_KITCHEN_ALERT_LIMIT_OPTION = 1;
 
 	// MAIN MENU
 	private static final int MY_USER_OPTION = 1;
 	private static final int USERS_OPTION = 2;
+	private static final int CUSTOMER_OPTION = 3;
 	private static final int SETTINGS_OPTION = 4;
 
 	private static final String SEPARATOR_LABEL = "--------------";
 
 	private final AuthorizationService authz = AuthzRegistry.authorizationService();
+	private CustomerService customerService;
+
 
 	@Override
 	public boolean show() {
@@ -115,6 +123,8 @@ public class MainMenu extends AbstractUI {
 		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.POWER_USER, ShodroneRoles.ADMIN)) {
 			final var usersMenu = buildUsersMenu();
 			mainMenu.addSubMenu(USERS_OPTION, usersMenu);
+			final var customerMenu = buildCustomerMenu(); // Adiciona o menu de Customer
+			mainMenu.addSubMenu(CUSTOMER_OPTION, customerMenu);
 			final var settingsMenu = buildAdminSettingsMenu();
 			mainMenu.addSubMenu(SETTINGS_OPTION, settingsMenu);
 		}
@@ -126,6 +136,15 @@ public class MainMenu extends AbstractUI {
 		mainMenu.addItem(EXIT_OPTION, "Exit", new ExitWithMessageAction("Bye, Bye"));
 
 		return mainMenu;
+	}
+
+	private Menu buildCustomerMenu() {
+		final var menu = new Menu("Customer >");
+
+		menu.addItem(REGISTER_CUSTOMER_OPTION, "Register Customer", new RegisterCustomerAction(customerService));
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
 	}
 
 	private Menu buildAdminSettingsMenu() {

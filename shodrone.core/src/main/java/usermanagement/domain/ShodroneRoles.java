@@ -81,6 +81,11 @@ public final class ShodroneRoles {
 
 
 	/**
+	 * Customer
+	 */
+	public static final Role CUSTOMER = Role.valueOf("CUSTOMER");
+
+	/**
 	 * Representative
 	 */
 	public static final Role REPRESENTATIVE = Role.valueOf("REPRESENTATIVE");
@@ -91,7 +96,7 @@ public final class ShodroneRoles {
 	 * @return
 	 */
 	public static Role[] nonUserValues() {
-		return new Role[] { ADMIN, CRM_COLLABORATOR, CRM_MANAGER, DRONE_TECH, SHOW_DESIGNER, REPRESENTATIVE };
+		return new Role[] { ADMIN, CRM_COLLABORATOR, CRM_MANAGER, DRONE_TECH, SHOW_DESIGNER, CUSTOMER, REPRESENTATIVE };
 	}
 
 	public boolean isCollaborator(final Role role) {
