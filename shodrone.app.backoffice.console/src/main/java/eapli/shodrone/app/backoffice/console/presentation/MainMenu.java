@@ -68,6 +68,7 @@ public class MainMenu extends AbstractUI {
 	// MAIN MENU
 	private static final int MY_USER_OPTION = 1;
 	private static final int USERS_OPTION = 2;
+	private static final int FIGURE_OPTION = 3;
 	private static final int SETTINGS_OPTION = 4;
 
 	private static final String SEPARATOR_LABEL = "--------------";
@@ -104,6 +105,8 @@ public class MainMenu extends AbstractUI {
 
 	private Menu buildMainMenu() {
 		final var mainMenu = new Menu();
+		//final var figuresMenu = buildFiguresMenu();
+		//mainMenu.addSubMenu(FIGURE_OPTION, figuresMenu);
 
 		final Menu myUserMenu = new MyUserMenu();
 		mainMenu.addSubMenu(MY_USER_OPTION, myUserMenu);
@@ -151,5 +154,16 @@ public class MainMenu extends AbstractUI {
 
 		return menu;
 	}
+	/*private Menu buildFiguresMenu() {
+		final var menu = new Menu("Figures >");
+
+		menu.addItem(1, "Add Figure", new AddFigureAction());
+		menu.addItem(2, "Edit Figure", new EditFigureAction());
+		menu.addItem(3, "List Figures", new ListFigureAction());
+		menu.addItem(4, "Enable/Disable Figure", new EnableDisableFigureAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
+	}*/
 
 }
