@@ -25,10 +25,11 @@ package usermanagement.domain;
 
 import eapli.framework.infrastructure.authz.domain.model.Role;
 
+
 /**
  * TODO you must adpat this enum to the roles that make sense for your
  * application.
- * 
+ *
  * @author Paulo Gandra Sousa
  *
  */
@@ -59,15 +60,41 @@ public final class ShodroneRoles {
 	public static final Role OTHER_EXAMPLE = Role.valueOf("OTHER_EXAMPLE");
 
 	/**
+	 * CRM Collaborator
+	 */
+	public static final Role CRM_COLLABORATOR = Role.valueOf("CRM_COLLABORATOR");
+
+	/**
+	 * CRM Manager
+	 */
+	public static final Role CRM_MANAGER = Role.valueOf("CRM_MANAGER");
+
+	/**
+	 * Drone Tech
+	 */
+	public static final Role DRONE_TECH = Role.valueOf("DRONE_TECH");
+
+	/**
+	 * Show Designer
+	 */
+	public static final Role SHOW_DESIGNER = Role.valueOf("SHOW_DESIGNER");
+
+
+	/**
+	 * Representative
+	 */
+	public static final Role REPRESENTATIVE = Role.valueOf("REPRESENTATIVE");
+
+	/**
 	 * get available role types for adding new users
 	 *
 	 * @return
 	 */
 	public static Role[] nonUserValues() {
-		return new Role[] { ADMIN, SAMPLE_1_MANAGER, ANOTHER_EXAMPLE_MANAGER, OTHER_EXAMPLE };
+		return new Role[] { ADMIN, CRM_COLLABORATOR, CRM_MANAGER, DRONE_TECH, SHOW_DESIGNER, REPRESENTATIVE };
 	}
 
 	public boolean isCollaborator(final Role role) {
-		return role != UTENTE;
+		return role!=UTENTE;
 	}
 }
