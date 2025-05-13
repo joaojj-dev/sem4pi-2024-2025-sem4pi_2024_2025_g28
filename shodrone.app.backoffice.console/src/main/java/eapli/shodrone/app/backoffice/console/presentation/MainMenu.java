@@ -62,6 +62,14 @@ public class MainMenu extends AbstractUI {
 	private static final int ACTIVATE_USER_OPTION = 4;
 	private static final int ACCEPT_REFUSE_SIGNUP_REQUEST_OPTION = 5;
 
+	//FIGURES
+	private static final int ADD_FIGURE_CATEGORY_OPTION = 1;
+	private static final int EDIT_FIGURE_CATEGORY_OPTION = 2;
+	private static final int LIST_FIGURE_CATEGORIES_OPTION = 3;
+	private static final int TOGGLE_FIGURE_CATEGORY_STATUS_OPTION = 4;
+
+
+
 	// SETTINGS
 	private static final int SET_KITCHEN_ALERT_LIMIT_OPTION = 1;
 
@@ -157,10 +165,16 @@ public class MainMenu extends AbstractUI {
 	/*private Menu buildFiguresMenu() {
 		final var menu = new Menu("Figures >");
 
-		menu.addItem(1, "Add Figure", new AddFigureAction());
-		menu.addItem(2, "Edit Figure", new EditFigureAction());
-		menu.addItem(3, "List Figures", new ListFigureAction());
-		menu.addItem(4, "Enable/Disable Figure", new EnableDisableFigureAction());
+		// Submenu para Categories
+		final var categoriesMenu = new Menu("Categories >");
+		categoriesMenu.addItem(ADD_FIGURE_CATEGORY_OPTION, "Add Category", new AddFigureCategoryUI()::show);
+		categoriesMenu.addItem(EDIT_FIGURE_CATEGORY_OPTION, "Edit Category", new EditFigureCategoryUI()::show);
+		categoriesMenu.addItem(LIST_FIGURE_CATEGORIES_OPTION, "List Categories", new ListFigureCategoriesUI()::show);
+		categoriesMenu.addItem(TOGGLE_FIGURE_CATEGORY_STATUS_OPTION, "Activate/Deactivate Category",
+				new ToggleFigureCategoryStatusUI()::show);
+		categoriesMenu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		menu.addSubMenu(1, categoriesMenu);
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
 		return menu;
