@@ -1,11 +1,25 @@
 package figure.domain;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-public class FigureCategory {
+@Entity
+public class Category {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String name;
     private boolean active;
 
-    public FigureCategory(String name) {
+    protected Category() {
+
+    }
+
+    public Category(String name) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Category name cannot be null or empty");
         }
@@ -33,7 +47,7 @@ public class FigureCategory {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        FigureCategory that = (FigureCategory) o;
+        Category that = (Category) o;
         return name.equalsIgnoreCase(that.name);
     }
 
