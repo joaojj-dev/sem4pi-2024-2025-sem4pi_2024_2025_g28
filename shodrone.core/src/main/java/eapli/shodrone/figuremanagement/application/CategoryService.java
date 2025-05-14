@@ -1,28 +1,31 @@
 package eapli.shodrone.figuremanagement.application;
 
+import eapli.framework.general.domain.model.Designation;
+import eapli.framework.infrastructure.authz.application.AuthorizationService;
+import eapli.framework.infrastructure.authz.application.AuthzRegistry;
 import eapli.shodrone.figuremanagement.domain.Category;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import persistence.PersistenceContext;
+import usermanagement.domain.ShodroneRoles;
 
 @Service
 public class CategoryService {
-    private final CategoryRepository repository;
+    private final AuthorizationService authz;
+    private final CategoryRepository categoryRepository;
 
-    public CategoryService(CategoryRepository repository) {
-        this.repository = repository;
+    public CategoryService() {
+        this.authz = AuthzRegistry.authorizationService();
+        this.categoryRepository = PersistenceContext.repositories().categories();
     }
 
-    public Category addCategory(String name) {
-        if (repository.existsByName(name)) {
-            throw new IllegalArgumentException("Category with the same name already exists");
-        }
-        Category category = new Category(name);
-        return repository.save(category);
+    public Category addCategory(final String name, final boolean status) {
+        authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.CRM_MANAGER, ShodroneRoles.CRM_COLLABORATOR);
+
+        return categoryRepository.save(new Category(Designation.valueOf(name), status));
     }
 
-    public List<Category> getAllCategories() {
-        return repository.findAll();
+    public Iterable<Category> getAllCategories() {
+        return categoryRepository.findAll();
     }
 }

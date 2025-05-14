@@ -19,7 +19,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package eapli.shodrone.persistence.impl.jpa;
-
+import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
+import eapli.shodrone.persistence.impl.jpa.JpaCategoryRepository;
 import eapli.shodrone.Application;
 import persistence.RepositoryFactory;
 import utentemanagement.repositories.SignupRequestRepository;
@@ -80,4 +81,9 @@ public class JpaRepositoryFactory implements RepositoryFactory {
         return JpaAutoTxRepository.buildTransactionalContext(Application.settings().getPersistenceUnitName(),
                 Application.settings().getExtendedPersistenceProperties());
     }
+    @Override
+    public CategoryRepository categories() {
+        return new JpaCategoryRepository("yourPersistenceUnitName");
+    }
+
 }

@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package persistence;
-
+import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import utentemanagement.repositories.SignupRequestRepository;
@@ -89,4 +89,5 @@ public interface RepositoryFactory {
 
     CustomerRepository customers();
 
+    CategoryRepository categories();
 }

@@ -1,63 +1,66 @@
 package eapli.shodrone.figuremanagement.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import eapli.framework.domain.model.AggregateRoot;
+import eapli.framework.domain.model.DomainEntities;
+import eapli.framework.general.domain.model.Designation;
+import eapli.framework.validations.Preconditions;
+
+import java.io.Serializable;
 
 @Entity
-public class Category implements Comparable<Category> {
+public class Category implements AggregateRoot<Designation>, Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Designation name;
 
-    private String name;
-    private boolean active;
 
-    protected Category() {
-        // Construtor protegido para ORM
+
+    @Column
+    private boolean status;
+
+    public Category(final Designation name, final boolean status) {
+        Preconditions.noneNull(name, "Name is required");
+        this.name = name;
+        this.status = status;
     }
 
-    public Category(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Category name cannot be null or empty");
-        }
-        this.name = name.trim();
-        this.active = true;
-    }
+    protected Category() {}
 
-    public String getName() {
+    public Designation name() {
         return name;
     }
 
-    public boolean isActive() {
-        return active;
-    }
-
-    public void deactivate() {
-        this.active = false;
-    }
-
-    public void activate() {
-        this.active = true;
+    public boolean status() {
+        return status;
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Category that = (Category) o;
-        return name.equalsIgnoreCase(that.name);
+    public boolean equals(final Object o) {
+        return DomainEntities.areEqual(this, o);
     }
 
     @Override
     public int hashCode() {
-        return name.toLowerCase().hashCode();
+        return DomainEntities.hashCode(this);
     }
 
     @Override
-    public int compareTo(Category other) {
-        return this.name.compareToIgnoreCase(other.name);
+    public boolean sameAs(Object other) {
+        return DomainEntities.areEqual(this, other);
+    }
+
+    @Override
+    public Designation identity() {
+        return this.name;
+    }
+
+    @Override
+    public String toString() {
+        return "Category: " +
+                "\n  Name: '" + name + '\'' +
+                "\n  Status: " + status;
     }
 }
