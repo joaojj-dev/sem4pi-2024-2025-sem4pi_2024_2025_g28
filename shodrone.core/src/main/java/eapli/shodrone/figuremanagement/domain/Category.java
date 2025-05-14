@@ -6,7 +6,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-public class Category {
+public class Category implements Comparable<Category> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,7 +16,7 @@ public class Category {
     private boolean active;
 
     protected Category() {
-
+        // Construtor protegido para ORM
     }
 
     public Category(String name) {
@@ -54,5 +54,10 @@ public class Category {
     @Override
     public int hashCode() {
         return name.toLowerCase().hashCode();
+    }
+
+    @Override
+    public int compareTo(Category other) {
+        return this.name.compareToIgnoreCase(other.name);
     }
 }

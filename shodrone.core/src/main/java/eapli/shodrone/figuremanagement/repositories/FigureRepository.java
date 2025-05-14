@@ -1,6 +1,6 @@
-package persistence;
+package eapli.shodrone.figuremanagement.repositories;
 
-import eapli.shodrone.utentemanagement.domain.Figure;
+import eapli.shodrone.figuremanagement.domain.Figure;
 
 import java.util.List;
 import java.util.Optional;

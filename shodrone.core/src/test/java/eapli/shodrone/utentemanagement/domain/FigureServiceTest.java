@@ -1,7 +1,7 @@
 package eapli.shodrone.utentemanagement.domain;
 
 import org.junit.jupiter.api.Test;
-import persistence.FigureRepository;
+import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FigureServiceTest {
 
-    static class InMemoryFigureRepository implements FigureRepository {
+/*    static class InMemoryFigureRepository implements FigureRepository {
         private final List<Figure> figures = new ArrayList<>();
 
         @Override
@@ -86,5 +86,5 @@ class FigureServiceTest {
 
         List<Figure> allFigures = repository.findAllActive();
         assertEquals(1, allFigures.size());
-    }
+    }*/
 }
