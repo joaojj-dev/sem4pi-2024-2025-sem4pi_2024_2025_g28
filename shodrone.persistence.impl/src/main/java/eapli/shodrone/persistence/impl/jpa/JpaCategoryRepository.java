@@ -25,4 +25,11 @@ public class JpaCategoryRepository extends JpaAutoTxRepository<Category, String,
         query.setParameter("name", name);
         return query.getSingleResult() > 0;
     }
+
+    @Override
+    public Iterable<Category> findActiveCategories() {
+        final TypedQuery<Category> query = entityManager().createQuery(
+                "SELECT c FROM Category c WHERE c.status = true", Category.class);
+        return query.getResultList();
+    }
 }

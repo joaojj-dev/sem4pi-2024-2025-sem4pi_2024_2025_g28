@@ -9,7 +9,10 @@ public class InMemoryCategoryRepository extends InMemoryDomainRepository<Categor
     static {
         InMemoryInitializer.init();
     }
-
+    @Override
+    public Iterable<Category> findActiveCategories() {
+        return match(Category::status);
+    }
     @Override
     public boolean existsByName(String name) {
         return findById(name).isPresent();
