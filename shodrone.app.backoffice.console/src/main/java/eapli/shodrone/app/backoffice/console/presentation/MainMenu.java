@@ -67,6 +67,11 @@ public class MainMenu extends AbstractUI {
 	// CUSTOMER
 	private static final int REGISTER_CUSTOMER_OPTION = 1;
 
+	// FIGURE
+	private static final int LIST_FIGURE_OPTION = 1;
+	private static final int SEARCH_FIGURE_OPTION = 2;
+	private static final int ADD_FIGURE_OPTION = 3;
+	private static final int DECOMISSION_FIGURE_OPTION = 4;
 
 	// MAIN MENU
 	private static final int MY_USER_OPTION = 1;
@@ -154,6 +159,18 @@ public class MainMenu extends AbstractUI {
 		menu.addItem(ACTIVATE_USER_OPTION, "Activate User", new ActivateUserAction());
 		menu.addItem(ACCEPT_REFUSE_SIGNUP_REQUEST_OPTION, "Accept/Refuse Signup Request",
 				new AcceptRefuseSignupRequestAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
+	}
+
+	private Menu buildFigureMenu() {
+		final var menu = new Menu("Figures >");
+
+		menu.addItem(LIST_FIGURE_OPTION, "List Active Figures", new RegisterCustomerAction());
+		menu.addItem(SEARCH_FIGURE_OPTION, "Search Figure Catalogue", new RegisterCustomerAction());
+		menu.addItem(ADD_FIGURE_OPTION, "Add Figure to the Catalogue", new RegisterCustomerAction());
+		menu.addItem(DECOMISSION_FIGURE_OPTION, "Decomission Figure", new RegisterCustomerAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
 		return menu;
