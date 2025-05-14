@@ -1,14 +1,14 @@
 @startuml
 
-package "Client Aggregate" {
+package "Customer Aggregate" {
 
-    entity Client <<entity, root>>
-    class VATNumber <<value>>
+    entity Customer <<entity, root>>
+    class VatNumber <<value>>
     class Name <<value>>
     class PhoneNumber <<value>>
     class Email <<value>>
     class Address <<value>>
-    enum Status <<value>> {
+    enum CustomerStatus <<value>> {
         created
         regular
         vip
@@ -16,23 +16,25 @@ package "Client Aggregate" {
         deleted
     }
 
-    Client "1" --> "1" VATNumber : has >
-    Client "1" --> "1" Name : has >
-    Client "1" --> "1" PhoneNumber : has >
-    Client "1" --> "1" Email : has >
-    Client "1" --> "1" Address : has >
-    Client "1" --> "1" Status : has >
+    Customer "1" --> "1" VatNumber : has >
+    Customer "1" --> "1" Name : has >
+    Customer "1" --> "1" PhoneNumber : has >
+    Customer "1" --> "1" Email : has >
+    Customer "1" --> "1" Address : has >
+    Customer "1" --> "1" CustomerStatus : has >
 
     entity Representative <<entity, root>>
     class Name <<value>>
     class Email <<value>>
     class Position <<value>>
+    class ActiveStatus <<value>>
 
     Representative "1" --> "1" Name : has >
     Representative "1" --> "1" Email : has >
     Representative "1" --> "1" Position : has >
+    Representative "1" --> "1" ActiveStatus : has >
 
-    Representative "1..*" --> "1" Client : represents >
+    Representative "1..*" --> "1" Customer : represents >
 }
 
 package "Drone Model Aggregate" {
@@ -102,7 +104,7 @@ package "ShowRequest Aggregate" {
     ShowRequest "1" --> "1" Description : has >
     ShowRequest "1" --> "1" Status : has >
 
-    ShowRequest"1" --> "1" Client : requested by
+    ShowRequest"1" --> "1" Customer : requested by
 
     entity ShowProposal <<entity, root>>
     class Date <<value>>
