@@ -1,12 +1,12 @@
 package figure.application;
 
 
-import figure.domain.FigureCategory;
-import figure.service.FigureCategoryService;
+//import figure.domain.FigureCategory;
+//import figure.service.FigureCategoryService;
 
-import java.util.List;
+//import java.util.List;
 
-public class FigureCategoryController {
+public class FigureCategoryController {/*
     private final FigureCategoryService service;
 
     public FigureCategoryController(FigureCategoryService service) {
@@ -22,5 +22,5 @@ public class FigureCategoryController {
 
     public List<FigureCategory> listAllCategories() {
         return service.getAllCategories();
-    }
+    }*/
 }

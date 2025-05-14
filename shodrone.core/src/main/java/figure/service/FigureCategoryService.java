@@ -1,12 +1,12 @@
 package figure.service;
 
 
-import figure.domain.FigureCategory;
-import figure.repository.FigureCategoryRepository;
+//import figure.domain.FigureCategory;
+//import figure.repository.FigureCategoryRepository;
 
-import java.util.List;
+//import java.util.List;
 
-public class FigureCategoryService {
+public class FigureCategoryService {/*
     private final FigureCategoryRepository repository;
 
     public FigureCategoryService(FigureCategoryRepository repository) {
@@ -24,5 +24,5 @@ public class FigureCategoryService {
 
     public boolean categoryExists(String name) {
         return repository.existsByName(name);
-    }
+    }*/
 }

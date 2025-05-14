@@ -20,6 +20,7 @@
  */
 package eapli.shodrone.persistence.impl.inmemory;
 
+import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import persistence.RepositoryFactory;
 import usermanagement.domain.ShodroneRoles;
 import usermanagement.domain.UserBuilderHelper;
@@ -69,13 +70,22 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 	}
 
 	@Override
+	public CustomerRepository customers(TransactionalContext autoTx) {
+		return null;
+	}
+
+	@Override
+	public CustomerRepository customers() {
+		return customers(null);
+	}
+
+	@Override
 	public SignupRequestRepository signupRequests(final TransactionalContext tx) {
-		return new InMemorySignupRequestRepository();
+		return null;
 	}
 
 	@Override
 	public TransactionalContext newTransactionalContext() {
-		// in memory does not support transactions...
 		return null;
 	}
 
