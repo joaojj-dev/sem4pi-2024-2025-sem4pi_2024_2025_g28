@@ -77,6 +77,7 @@ public class MainMenu extends AbstractUI {
 	private static final int MY_USER_OPTION = 1;
 	private static final int USERS_OPTION = 2;
 	private static final int CUSTOMER_OPTION = 3;
+	private static final int FIGURE_OPTION = 4;
 
 	private static final String SEPARATOR_LABEL = "--------------";
 
@@ -130,6 +131,11 @@ public class MainMenu extends AbstractUI {
 		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR, ShodroneRoles.CRM_MANAGER)) {
 			final var customersMenu = buildCustomerMenu();
 			mainMenu.addSubMenu(CUSTOMER_OPTION, customersMenu);
+		}
+
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
+			final var figuresMenu = buildFigureMenu();
+			mainMenu.addSubMenu(FIGURE_OPTION, figuresMenu);
 		}
 
 		if (!Application.settings().isMenuLayoutHorizontal()) {

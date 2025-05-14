@@ -12,6 +12,7 @@
     <class>eapli.framework.infrastructure.authz.domain.model.RoleAssignment</class>
     <class>eapli.shodrone.utentemanagement.domain.Utente</class>
     <class>eapli.shodrone.customermanagement.domain.Customer</class>
+    <class>eapli.shodrone.figuremanagement.domain.Figure</class>
     <class>utentemanagement.domain.SignupRequest</class>
 
     <properties>
