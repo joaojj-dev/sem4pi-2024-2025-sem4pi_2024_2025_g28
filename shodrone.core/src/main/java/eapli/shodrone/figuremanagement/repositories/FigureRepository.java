@@ -1,13 +1,12 @@
 package eapli.shodrone.figuremanagement.repositories;
 
+import eapli.framework.domain.repositories.DomainRepository;
+import eapli.framework.general.domain.model.Designation;
 import eapli.shodrone.figuremanagement.domain.Figure;
 
 import java.util.List;
-import java.util.Optional;
 
-public interface FigureRepository {
+public interface FigureRepository extends DomainRepository<String, Figure> {
+    boolean existsByCategoryName(String categoryName);
     List<Figure> findAllActive();
-    List<Figure> searchByCategoryOrKeyword(String category, String keyword);
-    void save(Figure figure);
-    Optional<Figure> findByCode(String code);
 }

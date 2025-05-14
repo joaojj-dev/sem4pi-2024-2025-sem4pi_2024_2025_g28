@@ -22,7 +22,7 @@ public class CategoryService {
     public Category addCategory(final String name) {
         authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.CRM_MANAGER, ShodroneRoles.CRM_COLLABORATOR);
 
-        return categoryRepository.save(new Category(Designation.valueOf(name)));
+        return categoryRepository.save(new Category(String.valueOf(name)));
     }
 
     public Iterable<Category> getAllCategories() {

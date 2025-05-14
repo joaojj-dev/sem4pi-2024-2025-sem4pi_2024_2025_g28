@@ -29,6 +29,7 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.AddUserUI;
 import eapli.shodrone.app.backoffice.console.presentation.authz.DeactivateUserAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.ListUsersAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.category.RegisterCategoryAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.figure.AddFigureAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
@@ -186,10 +187,10 @@ public class MainMenu extends AbstractUI {
 	private Menu buildFigureMenu() {
 		final var menu = new Menu("Figures >");
 
-		menu.addItem(LIST_FIGURE_OPTION, "List Active Figures", new RegisterCustomerAction());
-		menu.addItem(SEARCH_FIGURE_OPTION, "Search Figure Catalogue", new RegisterCustomerAction());
-		menu.addItem(ADD_FIGURE_OPTION, "Add Figure to the Catalogue", new RegisterCustomerAction());
-		menu.addItem(DECOMISSION_FIGURE_OPTION, "Decomission Figure", new RegisterCustomerAction());
+		//menu.addItem(LIST_FIGURE_OPTION, "List Active Figures", new RegisterCustomerAction());
+		//menu.addItem(SEARCH_FIGURE_OPTION, "Search Figure Catalogue", new RegisterCustomerAction());
+		menu.addItem(ADD_FIGURE_OPTION, "Add Figure to the Catalogue", new AddFigureAction());
+		//menu.addItem(DECOMISSION_FIGURE_OPTION, "Decomission Figure", new RegisterCustomerAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
 		return menu;

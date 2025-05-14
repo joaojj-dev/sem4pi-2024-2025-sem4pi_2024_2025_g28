@@ -20,6 +20,7 @@
  */
 package eapli.shodrone.persistence.impl.jpa;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
+import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import eapli.shodrone.persistence.impl.jpa.JpaCategoryRepository;
 import eapli.shodrone.Application;
 import persistence.RepositoryFactory;
@@ -84,6 +85,11 @@ public class JpaRepositoryFactory implements RepositoryFactory {
     @Override
     public CategoryRepository categories() {
         return new JpaCategoryRepository("yourPersistenceUnitName");
+    }
+
+    @Override
+    public FigureRepository figures() {
+        return new JpaFigureRepository(Application.settings().getPersistenceUnitName());
     }
 
 }

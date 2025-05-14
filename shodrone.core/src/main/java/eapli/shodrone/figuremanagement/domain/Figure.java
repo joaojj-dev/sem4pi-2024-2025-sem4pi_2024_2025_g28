@@ -26,7 +26,7 @@ public class Figure implements AggregateRoot<String>, Serializable {
 
     public Figure(final Category category, final Description description, final Code code, final String version) {
         Preconditions.noneNull(category, description, code, version, "All fields must be filled.");
-        this.categoryName = category.getName();
+        this.categoryName = category.name();
         this.description = description;
         this.code = code;
         this.version = version;
@@ -52,6 +52,17 @@ public class Figure implements AggregateRoot<String>, Serializable {
         return version;
     }
 
+    @Column
+    private boolean isPublic;
+
+    public void setPublic(boolean isPublic) {
+        this.isPublic = isPublic;
+    }
+
+    public boolean isPublic() {
+        return isPublic;
+    }
+
     @Override
     public boolean equals(final Object o) {
         return DomainEntities.areEqual(this, o);
@@ -70,14 +81,5 @@ public class Figure implements AggregateRoot<String>, Serializable {
     @Override
     public String identity() {
         return this.categoryName;
-    }
-
-    @Override
-    public String toString() {
-        return "Figure:" +
-                "\n  Category Name: '" + categoryName + '\'' +
-                "\n  Description: '" + description + '\'' +
-                "\n  Code: '" + code + '\'' +
-                "\n  Version: '" + version + '\'';
     }
 }
