@@ -1,7 +1,7 @@
-package figure.application;
+package eapli.shodrone.figuremanagement.application;
 
-import figure.domain.Category;
-import figure.repository.CategoryRepository;
+import eapli.shodrone.figuremanagement.domain.Category;
+import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

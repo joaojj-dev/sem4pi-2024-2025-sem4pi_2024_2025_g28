@@ -1,6 +1,6 @@
 package eapli.shodrone.utentemanagement.domain;
 
-import figure.FigureService;
+import eapli.shodrone.figuremanagement.application.FigureService;
 import org.junit.jupiter.api.Test;
 import persistence.FigureRepository;
 

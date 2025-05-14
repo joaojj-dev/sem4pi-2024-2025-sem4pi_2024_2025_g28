@@ -1,4 +1,4 @@
-package figure.domain;
+package eapli.shodrone.figuremanagement.domain;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

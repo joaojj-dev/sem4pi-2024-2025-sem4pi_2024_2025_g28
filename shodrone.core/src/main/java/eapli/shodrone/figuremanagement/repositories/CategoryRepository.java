@@ -1,6 +1,6 @@
-package figure.repository;
+package eapli.shodrone.figuremanagement.repositories;
 
-import figure.domain.Category;
+import eapli.shodrone.figuremanagement.domain.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

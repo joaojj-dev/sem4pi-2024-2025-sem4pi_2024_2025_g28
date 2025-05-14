@@ -1,8 +1,7 @@
-package figure.application;
+package eapli.shodrone.figuremanagement.application;
 
 
-import figure.application.CategoryController;
-import figure.domain.Category;
+import eapli.shodrone.figuremanagement.domain.Category;
 import eapli.framework.io.util.Console;
 
 public class AddCategoryUI {

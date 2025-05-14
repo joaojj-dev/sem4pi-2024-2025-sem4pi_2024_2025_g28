@@ -1,7 +1,7 @@
-package figure.application;
+package eapli.shodrone.figuremanagement.application;
 
 
-import figure.domain.Category;
+import eapli.shodrone.figuremanagement.domain.Category;
 
 import java.util.List;
 

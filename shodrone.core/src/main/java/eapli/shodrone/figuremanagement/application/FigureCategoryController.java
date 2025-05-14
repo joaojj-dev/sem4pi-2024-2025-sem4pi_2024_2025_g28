@@ -1,4 +1,4 @@
-package figure.application;
+package eapli.shodrone.figuremanagement.application;
 
 
 //import figure.domain.FigureCategory;

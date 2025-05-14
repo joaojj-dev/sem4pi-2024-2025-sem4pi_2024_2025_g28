@@ -1,4 +1,4 @@
-package figure;
+package eapli.shodrone.figuremanagement.application;
 
 import eapli.shodrone.utentemanagement.domain.Figure;
 import persistence.FigureRepository;

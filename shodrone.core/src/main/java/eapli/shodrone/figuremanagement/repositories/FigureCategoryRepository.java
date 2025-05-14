@@ -1,4 +1,4 @@
-package figure.repository;
+package eapli.shodrone.figuremanagement.repositories;
 
 
 //import figure.domain.FigureCategory;

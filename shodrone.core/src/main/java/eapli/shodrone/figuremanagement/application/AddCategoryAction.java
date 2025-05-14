@@ -1,8 +1,7 @@
-package figure.application;
+package eapli.shodrone.figuremanagement.application;
 
 import eapli.framework.actions.Action;
-import figure.domain.Category;
-import figure.application.CategoryService;
+import eapli.shodrone.figuremanagement.domain.Category;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
