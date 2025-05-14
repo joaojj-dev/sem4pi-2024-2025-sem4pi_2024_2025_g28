@@ -1,4 +1,4 @@
-package eapli.shodrone.app.backoffice.console.presentation.category;
+package eapli.shodrone.app.backoffice.console.presentation.authz.category;
 
 
 import eapli.framework.actions.Action;

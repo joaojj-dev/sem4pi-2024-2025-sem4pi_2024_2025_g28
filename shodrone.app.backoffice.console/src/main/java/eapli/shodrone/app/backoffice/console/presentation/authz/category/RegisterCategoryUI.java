@@ -1,5 +1,4 @@
-package eapli.shodrone.app.backoffice.console.presentation.category;
-
+package eapli.shodrone.app.backoffice.console.presentation.authz.category;
 
 import eapli.framework.domain.repositories.ConcurrencyException;
 import eapli.framework.domain.repositories.IntegrityViolationException;
@@ -15,10 +14,9 @@ public class RegisterCategoryUI extends AbstractUI {
     @Override
     protected boolean doShow() {
         final String name = Console.readLine("Name");
-        final boolean status = Console.readBoolean("Status (true/false)");
 
         try {
-            Category category = this.controller.registerCategory(name, status);
+            Category category = this.controller.registerCategory(name);
             System.out.println("Category added successfully: " + category);
         } catch (final IntegrityViolationException | ConcurrencyException e) {
             System.out.println("That category name is already in use.");

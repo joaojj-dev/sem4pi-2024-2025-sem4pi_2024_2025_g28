@@ -17,14 +17,13 @@ public class Category implements AggregateRoot<Designation>, Serializable {
     private Designation name;
 
 
-
     @Column
     private boolean status;
 
-    public Category(final Designation name, final boolean status) {
+    public Category(final Designation name) {
         Preconditions.noneNull(name, "Name is required");
         this.name = name;
-        this.status = status;
+        this.status = false; // Always set status to inactive
     }
 
     protected Category() {}
@@ -62,5 +61,9 @@ public class Category implements AggregateRoot<Designation>, Serializable {
         return "Category: " +
                 "\n  Name: '" + name + '\'' +
                 "\n  Status: " + status;
+    }
+
+    public String getName() {
+        return name.toString();
     }
 }

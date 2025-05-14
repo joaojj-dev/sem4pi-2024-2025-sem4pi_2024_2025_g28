@@ -19,10 +19,10 @@ public class CategoryService {
         this.categoryRepository = PersistenceContext.repositories().categories();
     }
 
-    public Category addCategory(final String name, final boolean status) {
+    public Category addCategory(final String name) {
         authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.CRM_MANAGER, ShodroneRoles.CRM_COLLABORATOR);
 
-        return categoryRepository.save(new Category(Designation.valueOf(name), status));
+        return categoryRepository.save(new Category(Designation.valueOf(name)));
     }
 
     public Iterable<Category> getAllCategories() {

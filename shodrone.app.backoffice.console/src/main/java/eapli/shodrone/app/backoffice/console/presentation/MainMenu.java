@@ -28,6 +28,7 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.ActivateUserActi
 import eapli.shodrone.app.backoffice.console.presentation.authz.AddUserUI;
 import eapli.shodrone.app.backoffice.console.presentation.authz.DeactivateUserAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.ListUsersAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.category.RegisterCategoryAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
@@ -72,11 +73,19 @@ public class MainMenu extends AbstractUI {
 	private static final int ADD_FIGURE_OPTION = 3;
 	private static final int DECOMISSION_FIGURE_OPTION = 4;
 
+	//FIGURE CATEGORY
+	private static final int ADD_FIGURE_CATEGORY = 1;
+	private static final int EDIT_FIGURE_CATEGORY = 2;
+	private static final int LIST_FIGURE_CATEGORY = 3;
+	private static final int DA_FIGURE_CATEGORY = 4;
+
+
 	// MAIN MENU
 	private static final int MY_USER_OPTION = 1;
 	private static final int USERS_OPTION = 2;
 	private static final int CUSTOMER_OPTION = 3;
 	private static final int FIGURE_OPTION = 4;
+	private static final int CATEGORY_OPTION = 5;
 
 	private static final String SEPARATOR_LABEL = "--------------";
 
@@ -137,6 +146,11 @@ public class MainMenu extends AbstractUI {
 			mainMenu.addSubMenu(FIGURE_OPTION, figuresMenu);
 		}
 
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
+			final var categoryMenu = buildCategoryMenu();
+			mainMenu.addSubMenu(CATEGORY_OPTION, categoryMenu);
+		}
+
 		if (!Application.settings().isMenuLayoutHorizontal()) {
 			mainMenu.addItem(MenuItem.separator(SEPARATOR_LABEL));
 		}
@@ -180,5 +194,17 @@ public class MainMenu extends AbstractUI {
 
 		return menu;
 	}
+	private Menu buildCategoryMenu() {
+		final var menu = new Menu("Categories >");
+
+		menu.addItem(ADD_FIGURE_CATEGORY, "Add Figure Category", new RegisterCategoryAction());
+		//menu.addItem(EDIT_FIGURE_CATEGORY, "Edit Figure Category", new RegisterCustomerAction());
+		//menu.addItem(LIST_FIGURE_CATEGORY, "List Figure Category", new RegisterCustomerAction());
+		//menu.addItem(DA_FIGURE_CATEGORY, "D/A Figure Category Status", new RegisterCustomerAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
+	}
+
 
 }

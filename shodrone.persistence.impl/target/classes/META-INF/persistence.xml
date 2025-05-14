@@ -14,6 +14,7 @@
     <class>eapli.shodrone.customermanagement.domain.Customer</class>
     <class>eapli.shodrone.figuremanagement.domain.Figure</class>
     <class>utentemanagement.domain.SignupRequest</class>
+    <class>eapli.shodrone.figuremanagement.domain.Category</class>
 
     <properties>
       <!--<property name="jakarta.persistence.jdbc.url" value="jdbc:h2:tcp://localhost/~/eaplishodrone"/>-->

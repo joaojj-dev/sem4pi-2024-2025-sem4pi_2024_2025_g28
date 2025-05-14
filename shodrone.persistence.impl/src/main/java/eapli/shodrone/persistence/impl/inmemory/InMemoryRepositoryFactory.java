@@ -21,6 +21,7 @@
 package eapli.shodrone.persistence.impl.inmemory;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import persistence.RepositoryFactory;
 import usermanagement.domain.ShodroneRoles;
 import usermanagement.domain.UserBuilderHelper;
@@ -89,4 +90,8 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 		return null;
 	}
 
+	@Override
+	public CategoryRepository categories() {
+		return new InMemoryCategoryRepository();
+	}
 }
