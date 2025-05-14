@@ -1,4 +1,4 @@
-package eapli.shodrone.app.backoffice.console.presentation.authz;
+package eapli.shodrone.app.backoffice.console.presentation.customermanagement;
 
 import eapli.framework.actions.Action;
 
