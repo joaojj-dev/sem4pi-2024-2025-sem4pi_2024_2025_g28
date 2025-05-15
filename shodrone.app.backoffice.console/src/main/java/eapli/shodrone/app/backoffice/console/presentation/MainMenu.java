@@ -28,6 +28,8 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.ActivateUserActi
 import eapli.shodrone.app.backoffice.console.presentation.authz.AddUserUI;
 import eapli.shodrone.app.backoffice.console.presentation.authz.DeactivateUserAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.ListUsersAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.category.EditCategoryAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.category.EditCategoryStatusAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.category.ListCategoriesAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.category.RegisterCategoryAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.AddFigureAction;
@@ -200,9 +202,9 @@ public class MainMenu extends AbstractUI {
 		final var menu = new Menu("Categories >");
 
 		menu.addItem(ADD_FIGURE_CATEGORY, "Add Figure Category", new RegisterCategoryAction());
-		//menu.addItem(EDIT_FIGURE_CATEGORY, "Edit Figure Category", new RegisterCustomerAction());
+		menu.addItem(EDIT_FIGURE_CATEGORY, "Edit Figure Category", new EditCategoryAction());
 		menu.addItem(LIST_FIGURE_CATEGORY, "List Figure Category", new ListCategoriesAction());
-		//menu.addItem(DA_FIGURE_CATEGORY, "D/A Figure Category Status", new RegisterCustomerAction());
+		menu.addItem(DA_FIGURE_CATEGORY, "D/A Figure Category Status", new EditCategoryStatusAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
 		return menu;

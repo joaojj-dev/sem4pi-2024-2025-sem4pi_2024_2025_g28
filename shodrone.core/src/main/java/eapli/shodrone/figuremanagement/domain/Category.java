@@ -37,6 +37,18 @@ public class Category implements AggregateRoot<String>, Serializable {
         return status;
     }
 
+    public void setName(final String newName) {
+        Preconditions.noneNull(newName, "Name is required");
+        if (newName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Category name cannot be empty");
+        }
+        this.name = newName.trim();
+    }
+
+    public void setStatus(final boolean newStatus) {
+        this.status = newStatus;
+    }
+
     @Override
     public boolean equals(final Object o) {
         return DomainEntities.areEqual(this, o);

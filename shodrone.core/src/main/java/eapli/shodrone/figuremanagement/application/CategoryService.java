@@ -24,6 +24,31 @@ public class CategoryService {
 
         return categoryRepository.save(new Category(String.valueOf(name)));
     }
+    public Category editCategory(final String currentName, final String newName) {
+        authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.CRM_MANAGER, ShodroneRoles.CRM_COLLABORATOR);
+
+        Category existing = categoryRepository.ofIdentity(currentName)
+                .orElseThrow(() -> new IllegalArgumentException("Category not found: " + currentName));
+
+        if (!currentName.equals(newName) && categoryRepository.existsByName(newName)) {
+            throw new IllegalArgumentException("A category with the new name already exists.");
+        }
+
+        existing.setName(newName);
+        return categoryRepository.save(existing);
+    }
+    public Category findByName(final String name) {
+        return categoryRepository.ofIdentity(name).orElse(null); // ou findById(name)
+    }
+
+    public Category updateStatus(final String name, final boolean newStatus) {
+        final Category category = categoryRepository.ofIdentity(name).orElseThrow(() ->
+                new IllegalArgumentException("Category not found: " + name));
+
+        category.setStatus(newStatus);
+        return categoryRepository.save(category);
+    }
+
 
     public Iterable<Category> getAllCategories() {
         return categoryRepository.findAll();
