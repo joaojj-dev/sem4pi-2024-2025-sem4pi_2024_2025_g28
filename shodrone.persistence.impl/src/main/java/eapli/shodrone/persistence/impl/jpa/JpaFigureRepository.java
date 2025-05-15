@@ -28,4 +28,18 @@ public class JpaFigureRepository extends JpaAutoTxRepository<Figure, String, Str
                 "SELECT f FROM Figure f WHERE f.isPublic = true", Figure.class);
         return query.getResultList();
     }
+
+    @Override
+    public List<Figure> searchFigures(String category, String keyword) {
+        String jpql = "SELECT f FROM Figure f WHERE " +
+                "(:keyword IS NULL OR " +
+                "LOWER(f.categoryName) LIKE CONCAT('%', LOWER(:keyword), '%') OR " +
+                "LOWER(CAST(f.code AS string)) LIKE CONCAT('%', LOWER(:keyword), '%') OR " +
+                "LOWER(CAST(f.description AS string)) LIKE CONCAT('%', LOWER(:keyword), '%') OR " +
+                "LOWER(f.version) LIKE CONCAT('%', LOWER(:keyword), '%')" +
+                ")";
+        return entityManager().createQuery(jpql, Figure.class)
+                .setParameter("keyword", keyword == null || keyword.isBlank() ? null : keyword)
+                .getResultList();
+    }
 }
