@@ -5,6 +5,7 @@ import eapli.framework.presentation.console.AbstractUI;
 import eapli.shodrone.figuremanagement.application.EditCategoryController;
 import eapli.shodrone.figuremanagement.domain.Category;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,10 +19,13 @@ public class EditCategoryUI extends AbstractUI {
 
         List<Category> categoryList = new ArrayList<>();
         int index = 1;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm");
+
         System.out.println("Inactive Categories:");
         for (Category cat : inactiveCategories) {
             categoryList.add(cat);
-            System.out.printf("%d. %s%n", index++, cat.name());
+            String formattedDate = cat.creationDate().format(formatter);
+            System.out.printf("%d. %s (Created: %s)%n", index++, cat.name(), formattedDate);
         }
 
         if (categoryList.isEmpty()) {

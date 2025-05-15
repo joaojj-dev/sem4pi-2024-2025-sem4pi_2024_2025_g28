@@ -21,9 +21,9 @@ public class CategoryService {
 
     public Category addCategory(final String name) {
         authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.CRM_MANAGER, ShodroneRoles.CRM_COLLABORATOR);
-
-        return categoryRepository.save(new Category(String.valueOf(name)));
+        return categoryRepository.save(new Category(name));
     }
+
     public Category editCategory(final String currentName, final String newName) {
         authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.CRM_MANAGER, ShodroneRoles.CRM_COLLABORATOR);
 
@@ -34,8 +34,9 @@ public class CategoryService {
             throw new IllegalArgumentException("A category with the new name already exists.");
         }
 
-        existing.setName(newName);
-        return categoryRepository.save(existing);
+        // Delete old and create new (new creation date is assigned)
+        categoryRepository.delete(existing);
+        return categoryRepository.save(new Category(newName));
     }
     public Category findByName(final String name) {
         return categoryRepository.ofIdentity(name).orElse(null); // ou findById(name)
