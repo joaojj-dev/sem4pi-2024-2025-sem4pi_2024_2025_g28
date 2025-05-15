@@ -10,4 +10,5 @@ public interface CategoryRepository extends DomainRepository<String, Category> {
     Iterable<Category> findActiveCategories();
     Optional<Category> findById(String id); // Add this method
     Iterable<Category> findAll();
+    Iterable<Category> findInactiveCategories();
 }

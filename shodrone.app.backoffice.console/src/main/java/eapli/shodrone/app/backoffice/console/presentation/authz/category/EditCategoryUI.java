@@ -1,11 +1,12 @@
 package eapli.shodrone.app.backoffice.console.presentation.authz.category;
 
-import eapli.framework.domain.repositories.ConcurrencyException;
-import eapli.framework.domain.repositories.IntegrityViolationException;
 import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
 import eapli.shodrone.figuremanagement.application.EditCategoryController;
 import eapli.shodrone.figuremanagement.domain.Category;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class EditCategoryUI extends AbstractUI {
 
@@ -13,16 +14,35 @@ public class EditCategoryUI extends AbstractUI {
 
     @Override
     protected boolean doShow() {
-        final String currentName = Console.readLine("Current Category Name");
-        final String newName = Console.readLine("New Category Name");
+        Iterable<Category> inactiveCategories = controller.listInactiveCategories();
+
+        List<Category> categoryList = new ArrayList<>();
+        int index = 1;
+        System.out.println("Inactive Categories:");
+        for (Category cat : inactiveCategories) {
+            categoryList.add(cat);
+            System.out.printf("%d. %s%n", index++, cat.name());
+        }
+
+        if (categoryList.isEmpty()) {
+            System.out.println("No inactive categories available to edit.");
+            return false;
+        }
+
+        int option = Console.readInteger("Select the category to edit [1-" + categoryList.size() + "]: ");
+        if (option < 1 || option > categoryList.size()) {
+            System.out.println("Invalid selection.");
+            return false;
+        }
+
+        Category selected = categoryList.get(option - 1);
+        String newName = Console.readLine("Enter new name for the category: ");
 
         try {
-            Category updated = controller.editCategory(currentName, newName);
-            System.out.println("Category updated successfully:\n" + updated);
-        } catch (IllegalArgumentException e) {
+            controller.editCategory(selected.name(), newName);
+            System.out.println("Category edited successfully.");
+        } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
-        } catch (final IntegrityViolationException | ConcurrencyException e) {
-            System.out.println("That category name is already in use or the category does not exist.");
         }
 
         return false;
@@ -30,6 +50,6 @@ public class EditCategoryUI extends AbstractUI {
 
     @Override
     public String headline() {
-        return "Edit Category";
+        return "Edit Inactive Category";
     }
 }

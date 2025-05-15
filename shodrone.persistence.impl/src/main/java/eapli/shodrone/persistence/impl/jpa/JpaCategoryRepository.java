@@ -32,4 +32,11 @@ public class JpaCategoryRepository extends JpaAutoTxRepository<Category, String,
                 "SELECT c FROM Category c WHERE c.status = true", Category.class);
         return query.getResultList();
     }
+    @Override
+    public Iterable<Category> findInactiveCategories() {
+        final TypedQuery<Category> query = entityManager().createQuery(
+                "SELECT c FROM Category c WHERE c.status = false", Category.class);
+        return query.getResultList();
+    }
+
 }

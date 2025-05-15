@@ -48,6 +48,15 @@ public class CategoryService {
         category.setStatus(newStatus);
         return categoryRepository.save(category);
     }
+    public Iterable<Category> getInactiveCategories() {
+        return categoryRepository.findInactiveCategories();
+    }
+
+    public void deleteCategory(final String name) {
+        Category category = categoryRepository.ofIdentity(name).orElseThrow(() ->
+                new IllegalArgumentException("Category not found: " + name));
+        categoryRepository.delete(category);
+    }
 
 
     public Iterable<Category> getAllCategories() {

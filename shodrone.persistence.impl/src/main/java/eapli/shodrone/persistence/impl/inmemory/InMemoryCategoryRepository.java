@@ -17,4 +17,9 @@ public class InMemoryCategoryRepository extends InMemoryDomainRepository<Categor
     public boolean existsByName(String name) {
         return findById(name).isPresent();
     }
+    @Override
+    public Iterable<Category> findInactiveCategories() {
+        return match(c -> !c.status());
+    }
+
 }
