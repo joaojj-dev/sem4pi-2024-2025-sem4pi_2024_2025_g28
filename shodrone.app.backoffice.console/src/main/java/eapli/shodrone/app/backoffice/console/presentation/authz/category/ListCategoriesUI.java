@@ -14,7 +14,8 @@ public class ListCategoriesUI extends AbstractUI {
 
         Iterable<Category> categories = controller.listAvailableCategories();
         for (Category category : categories) {
-            System.out.println(category);
+            String status = category.status() ? "active" : "inactive";
+            System.out.println(category.name() + " - " + status);
         }
 
         return false;
