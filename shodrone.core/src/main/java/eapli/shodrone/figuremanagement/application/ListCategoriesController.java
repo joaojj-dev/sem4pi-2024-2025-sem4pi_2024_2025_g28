@@ -11,4 +11,7 @@ public class ListCategoriesController {
     public Iterable<Category> listAvailableCategories() {
         return categoryRepository.findAll();
     }
+    public Iterable<Category> listInactiveCategories() {
+        return categoryRepository.findInactiveCategories();
+    }
 }

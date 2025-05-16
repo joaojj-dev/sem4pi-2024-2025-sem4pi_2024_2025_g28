@@ -33,8 +33,9 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.category.EditCat
 import eapli.shodrone.app.backoffice.console.presentation.authz.category.ListCategoriesAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.category.RegisterCategoryAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.AddFigureAction;
-import eapli.shodrone.app.backoffice.console.presentation.authz.showRequests.ListShowRequestsAction;
-import eapli.shodrone.app.backoffice.console.presentation.authz.showRequests.RegisterShowRequestAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.figure.DecomissionFigureAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.figure.ListActiveFiguresAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.figure.SearchFigureAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
@@ -51,7 +52,6 @@ import eapli.framework.presentation.console.menu.HorizontalMenuRenderer;
 import eapli.framework.presentation.console.menu.MenuItemRenderer;
 import eapli.framework.presentation.console.menu.MenuRenderer;
 import eapli.framework.presentation.console.menu.VerticalMenuRenderer;
-
 
 /**
  * TODO split this class in more specialized classes for each menu
@@ -86,9 +86,6 @@ public class MainMenu extends AbstractUI {
 	private static final int LIST_FIGURE_CATEGORY = 3;
 	private static final int DA_FIGURE_CATEGORY = 4;
 
-	//SHOW REQUESTS
-	private static final int REGISTER_SHOW_REQUEST = 1;
-	private static final int LIST_SHOW_REQUESTS = 2;
 
 	// MAIN MENU
 	private static final int MY_USER_OPTION = 1;
@@ -96,7 +93,6 @@ public class MainMenu extends AbstractUI {
 	private static final int CUSTOMER_OPTION = 3;
 	private static final int FIGURE_OPTION = 4;
 	private static final int CATEGORY_OPTION = 5;
-	private static final int SHOW_REQUESTS_OPTION = 6;
 
 	private static final String SEPARATOR_LABEL = "--------------";
 
@@ -162,11 +158,6 @@ public class MainMenu extends AbstractUI {
 			mainMenu.addSubMenu(CATEGORY_OPTION, categoryMenu);
 		}
 
-		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
-			final var showRequestsMenu = buildShowRequestsMenu();
-			mainMenu.addSubMenu(SHOW_REQUESTS_OPTION, showRequestsMenu);
-		}
-
 		if (!Application.settings().isMenuLayoutHorizontal()) {
 			mainMenu.addItem(MenuItem.separator(SEPARATOR_LABEL));
 		}
@@ -202,10 +193,10 @@ public class MainMenu extends AbstractUI {
 	private Menu buildFigureMenu() {
 		final var menu = new Menu("Figures >");
 
-		//menu.addItem(LIST_FIGURE_OPTION, "List Active Figures", new RegisterCustomerAction());
-		//menu.addItem(SEARCH_FIGURE_OPTION, "Search Figure Catalogue", new RegisterCustomerAction());
+		menu.addItem(LIST_FIGURE_OPTION, "List Active Figures", new ListActiveFiguresAction());
+		menu.addItem(SEARCH_FIGURE_OPTION, "Search Figure Catalogue", new SearchFigureAction());
 		menu.addItem(ADD_FIGURE_OPTION, "Add Figure to the Catalogue", new AddFigureAction());
-		//menu.addItem(DECOMISSION_FIGURE_OPTION, "Decomission Figure", new RegisterCustomerAction());
+		menu.addItem(DECOMISSION_FIGURE_OPTION, "Decommission Figure", new DecomissionFigureAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
 		return menu;
@@ -222,14 +213,5 @@ public class MainMenu extends AbstractUI {
 		return menu;
 	}
 
-	private Menu buildShowRequestsMenu() {
-		final var menu = new Menu("Show Requests >");
-
-		menu.addItem(REGISTER_SHOW_REQUEST, "Register Show Request", new RegisterShowRequestAction());
-		menu.addItem(LIST_SHOW_REQUESTS, "List Show Requests of a Client", new ListShowRequestsAction());
-		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
-
-		return menu;
-	}
 
 }

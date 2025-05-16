@@ -6,6 +6,6 @@ public class AddFigureAction implements Action {
 
     @Override
     public boolean execute() {
-        return new eapli.shodrone.app.backoffice.console.presentation.figure.AddFigureUI().show();
+        return new eapli.shodrone.app.backoffice.console.presentation.authz.figure.AddFigureUI().show();
     }
 }

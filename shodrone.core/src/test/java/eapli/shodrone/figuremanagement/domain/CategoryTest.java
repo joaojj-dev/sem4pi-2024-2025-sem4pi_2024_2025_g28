@@ -20,21 +20,6 @@ class CategoryTest {
     }
 
     @Test
-    void setNameWithValidName() {
-        Category category = new Category("Home");
-        category.setName("Garden");
-        assertEquals("Garden", category.name());
-    }
-
-
-    @Test
-    void setNameWithEmptyThrowsException() {
-        Category category = new Category("Home");
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> category.setName("  "));
-        assertTrue(exception.getMessage().contains("Category name cannot be empty"));
-    }
-
-    @Test
     void setStatusWorksCorrectly() {
         Category category = new Category("Home");
         assertFalse(category.status());

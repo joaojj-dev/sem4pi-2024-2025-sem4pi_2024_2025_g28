@@ -23,6 +23,12 @@ public class AddFigureController {
 
         final var figure = new Figure(category, new Description(description), new Code(code), version);
         figure.setPublic(isPublic);
-        return figureRepository.save(figure);
+        Figure savedFigure = figureRepository.save(figure);
+
+        // Atualiza o status da categoria para true e guarda
+        category.setStatus(true);
+        categoryRepository.save(category);
+
+        return savedFigure;
     }
 }
