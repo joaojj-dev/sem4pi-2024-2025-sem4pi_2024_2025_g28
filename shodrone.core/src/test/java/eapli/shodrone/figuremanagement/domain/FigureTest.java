@@ -1,39 +1,37 @@
 package eapli.shodrone.figuremanagement.domain;
 
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
 class FigureTest {
-
-  /*  @Test
-    void shouldCreateFigureWithValidData() {
-        Figure figure = new Figure("Category1", "Description1", List.of("keyword1"), true, "active");
-
-        assertEquals("Category1", figure.getCategory());
-        assertEquals("Description1", figure.getDescription());
-        assertEquals(List.of("keyword1"), figure.getKeywords());
-        assertTrue(figure.isPublic());
-        assertEquals("active", figure.getStatus());
+    @Test
+    void testValidFigureCreation() {
+        Category cat = new Category("cat");
+        Description desc = new Description("desc");
+        Code code = new Code("c1");
+        Figure f = new Figure(cat, desc, code, "v1");
+        assertEquals("cat", f.categoryName());
+        assertEquals(desc, f.description());
+        assertEquals(code, f.code());
+        assertEquals("v1", f.version());
     }
 
     @Test
-    void shouldUpdateCategory() {
-        Figure figure = new Figure("Category1", "Description1", List.of("keyword1"), true, "active");
-        figure.setCategory("UpdatedCategory");
-
-        assertEquals("UpdatedCategory", figure.getCategory());
+    void testSetAndIsPublic() {
+        Category cat = new Category("cat");
+        Figure f = new Figure(cat, new Description("desc"), new Code("c1"), "v1");
+        f.setPublic(true);
+        assertTrue(f.isPublic());
+        f.setPublic(false);
+        assertFalse(f.isPublic());
     }
 
     @Test
-    void shouldUpdateStatus() {
-        Figure figure = new Figure("Category1", "Description1", List.of("keyword1"), true, "active");
-        figure.setStatus("decommissioned");
-
-        assertEquals("decommissioned", figure.getStatus());
+    void testEqualsAndHashCode() {
+        Category cat = new Category("cat");
+        Figure f1 = new Figure(cat, new Description("desc"), new Code("c1"), "v1");
+        Figure f2 = f1;
+        assertEquals(f1, f2);
+        assertEquals(f1.hashCode(), f2.hashCode());
     }
-
-    /*@Test
-    void shouldTestEquality() {
-        Figure figure1 = new Figure("Category1", "Description1", List.of("keyword1"), true, "active");
-        Figure figure2 = new Figure("Category1", "Description1", List.of("keyword1"), true, "active");
-
-        assertNotEquals(figure1, figure2); // `code` é único
-    }*/
 }
