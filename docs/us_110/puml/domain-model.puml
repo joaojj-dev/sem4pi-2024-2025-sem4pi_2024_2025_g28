@@ -82,7 +82,7 @@ package "Figure Aggregate" {
     Figure "1" --> "1..*" Drone : composed by >
 }
 
-package "ShowRequest Aggregate" {
+package "Show Aggregate" {
 
     entity ShowRequest <<entity, root>>
     class Place <<value>>
