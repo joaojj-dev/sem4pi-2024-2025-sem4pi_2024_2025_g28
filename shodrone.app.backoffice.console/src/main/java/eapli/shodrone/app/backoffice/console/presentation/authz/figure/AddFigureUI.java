@@ -28,7 +28,7 @@ public class AddFigureUI extends AbstractUI {
 
         int categoryOption = -1;
         while (categoryOption < 1 || categoryOption > categories.size()) {
-            categoryOption = Console.readInteger("Select a Category (number)");
+            categoryOption = Console.readInteger("Select a Category (through the number)");
             if (categoryOption < 1 || categoryOption > categories.size()) {
                 System.out.println("Invalid option. Please select a valid category number.");
             }
@@ -38,18 +38,7 @@ public class AddFigureUI extends AbstractUI {
         final String code = Console.readLine("Code");
         final String description = Console.readLine("Description");
         final String version = Console.readLine("Version");
-
-        Boolean isPublic = null;
-        while (isPublic == null) {
-            String input = Console.readLine("Is the figure public? (yes/no)").trim().toLowerCase();
-            if (input.equals("y") || input.equals("yes")) {
-                isPublic = true;
-            } else if (input.equals("n") || input.equals("no")) {
-                isPublic = false;
-            } else {
-                System.out.println("Invalid input. Please enter 'y' for yes or 'n' for no.");
-            }
-        }
+        final boolean isPublic = true;
 
         try {
             controller.addFigure(code, description, categoryName, version, isPublic);

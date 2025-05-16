@@ -15,11 +15,11 @@ public class ListActiveFiguresUI extends AbstractUI {
         List<Figure> figures = service.listAllPublicFigures();
 
         if (figures.isEmpty()) {
-            System.out.println("Não existem figuras públicas no catálogo.");
+            System.out.println("There are no public figures in the Catalogue.");
         } else {
-            System.out.println("Figuras públicas no catálogo:");
+            System.out.println("Public figures in the Catalogue:");
             for (Figure f : figures) {
-                System.out.printf("Categoria: %s | Código: %s | Descrição: %s | Versão: %s\n",
+                System.out.printf("Category: %s | Code: %s | Description: %s | Version: %s\n",
                         f.categoryName(), f.code().toString(), f.description().toString(), f.version());
             }
         }
@@ -28,6 +28,6 @@ public class ListActiveFiguresUI extends AbstractUI {
 
     @Override
     public String headline() {
-        return "Listar Figuras Ativas do Catálogo";
+        return "List Active Figures in the Catalogue";
     }
 }

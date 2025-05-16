@@ -13,18 +13,18 @@ public class SearchFigureUI extends AbstractUI {
 
     @Override
     protected boolean doShow() {
-        System.out.println("Pode pesquisar por categoria, código, descrição ou versão (ignora acentos e maiúsculas/minúsculas).");
+        System.out.println("You can search by category, code, description or version of a Figure.Do your search below");
         String keyword = Console.readLine("");
 
         List<Figure> results = controller.searchFigures(null, keyword);
 
         if (results.isEmpty()) {
-            System.out.println("Nenhuma figura encontrada.");
+            System.out.println("No figures found.");
         } else {
-            System.out.println("Resultados da pesquisa:");
+            System.out.println("Search Results:");
             for (Figure f : results) {
                 String isPublicStr = f.isPublic() ? "Yes" : "No";
-                System.out.printf("Categoria: %s | Código: %s | Descrição: %s | Versão: %s | Pública: %s\n",
+                System.out.printf("Category: %s | Code: %s | Description: %s | Version %s | Public Figure: %s\n",
                         f.categoryName(), f.code().toString(), f.description().toString(), f.version(), isPublicStr);
             }
         }
@@ -33,6 +33,6 @@ public class SearchFigureUI extends AbstractUI {
 
     @Override
     public String headline() {
-        return "Pesquisar Catálogo de Figuras";
+        return "Search in the Figure Catalogue";
     }
 }

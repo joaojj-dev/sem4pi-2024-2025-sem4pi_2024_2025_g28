@@ -1,8 +1,4 @@
-package eapli.shodrone.utentemanagement.domain;
-
-import org.junit.jupiter.api.Test;
-
-import java.util.List;
+package eapli.shodrone.figuremanagement.domain;
 
 class FigureTest {
 
