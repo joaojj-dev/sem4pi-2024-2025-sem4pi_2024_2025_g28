@@ -3,9 +3,10 @@ package eapli.shodrone.persistence.impl.jpa;
 import eapli.shodrone.customermanagement.domain.ShowRequest;
 import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
 import eapli.framework.infrastructure.repositories.impl.jpa.JpaAutoTxRepository;
-
+import eapli.shodrone.customermanagement.domain.Customer;
 import jakarta.persistence.TypedQuery;
 import java.util.List;
+import java.util.Optional;
 
 public class JpaShowRequestRepository extends JpaAutoTxRepository<ShowRequest, Long, Long> implements ShowRequestRepository {
 
@@ -14,10 +15,18 @@ public class JpaShowRequestRepository extends JpaAutoTxRepository<ShowRequest, L
     }
 
     @Override
-    public List<ShowRequest> findByCustomerVatNumber(String vatNumber) {
+    public List<ShowRequest> findByCustomer(Customer customer) {
         final TypedQuery<ShowRequest> query = entityManager().createQuery(
-                "SELECT sr FROM ShowRequest sr WHERE sr.customer.vatNumber = :vatNumber", ShowRequest.class);
-        query.setParameter("vatNumber", vatNumber);
+                "SELECT sr FROM ShowRequest sr WHERE sr.customer = :customer", ShowRequest.class);
+        query.setParameter("customer", customer);
         return query.getResultList();
+    }
+
+    @Override
+    public Optional<ShowRequest> ofIdentity(Long id) {
+        final TypedQuery<ShowRequest> query = entityManager().createQuery(
+                "SELECT sr FROM ShowRequest sr WHERE sr.id = :id", ShowRequest.class);
+        query.setParameter("id", id);
+        return query.getResultStream().findFirst();
     }
 }
