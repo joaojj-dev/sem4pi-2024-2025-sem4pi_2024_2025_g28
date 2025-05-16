@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-public class InMemoryFigureRepository extends InMemoryDomainRepository<Figure, String> implements FigureRepository {
+public class InMemoryFigureRepository extends InMemoryDomainRepository<Figure, Long> implements FigureRepository {
 
     @Override
     public boolean existsByCategoryName(String categoryName) {

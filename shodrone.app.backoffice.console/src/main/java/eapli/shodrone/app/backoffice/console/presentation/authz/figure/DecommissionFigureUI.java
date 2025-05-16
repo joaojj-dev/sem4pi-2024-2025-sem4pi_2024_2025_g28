@@ -41,14 +41,14 @@ public class DecommissionFigureUI extends AbstractUI{
         }
 
         Figure selected = results.get(option - 1);
-        System.out.printf("Are you sure you want to decommission the figure from the catalogue? '%s'? (yes/no): ", selected.code());
+        System.out.print("Are you sure you want to decommission the figure from the catalogue? (yes/no): ");
         String confirm = Console.readLine("").trim().toLowerCase();
         if (!confirm.equals("yes") && !confirm.equals("y")) {
             System.out.println("Operation cancelled.");
             return false;
         }
 
-        controller.decommissionFigure(selected.categoryName());
+        controller.decommissionFigure(selected.id());
         System.out.println("Figure successfully decommissioned.");
         return false;
     }

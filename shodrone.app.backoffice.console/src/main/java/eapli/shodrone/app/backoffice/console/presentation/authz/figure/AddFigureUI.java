@@ -17,7 +17,7 @@ public class AddFigureUI extends AbstractUI {
     @Override
     protected boolean doShow() {
         System.out.println("Available Categories:");
-        Iterable<Category> categoriesIterable = listCategoriesController.listInactiveCategories();
+        Iterable<Category> categoriesIterable = listCategoriesController.listActiveCategories(); // Alterar aqui
         List<Category> categories = new ArrayList<>();
         int idx = 1;
         for (Category category : categoriesIterable) {

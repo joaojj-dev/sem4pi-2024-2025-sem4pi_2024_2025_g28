@@ -59,6 +59,9 @@ public class CategoryService {
         categoryRepository.delete(category);
     }
 
+    public Iterable<Category> getActiveCategories() {
+        return categoryRepository.findActiveCategories();
+    }
 
     public Iterable<Category> getAllCategories() {
         return categoryRepository.findAll();

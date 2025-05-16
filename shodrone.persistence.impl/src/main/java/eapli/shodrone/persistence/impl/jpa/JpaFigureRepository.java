@@ -8,10 +8,10 @@ import eapli.framework.infrastructure.repositories.impl.jpa.JpaAutoTxRepository;
 import jakarta.persistence.TypedQuery;
 import java.util.List;
 
-public class JpaFigureRepository extends JpaAutoTxRepository<Figure, String, String> implements FigureRepository {
+public class JpaFigureRepository extends JpaAutoTxRepository<Figure, Long, Long> implements FigureRepository {
 
     public JpaFigureRepository(String persistenceUnitName) {
-        super(persistenceUnitName, Application.settings().getExtendedPersistenceProperties(), "categoryName");
+        super(persistenceUnitName, Application.settings().getExtendedPersistenceProperties(), "id");
     }
 
     @Override

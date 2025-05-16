@@ -13,8 +13,8 @@ public class DecommissionFigureController {
         return figureRepository.searchFigures(null, keyword);
     }
 
-    public void decommissionFigure(String categoryName) {
-        Figure figure = figureRepository.ofIdentity(categoryName)
+    public void decommissionFigure(Long figureId) {
+        Figure figure = figureRepository.ofIdentity(figureId)
                 .orElseThrow(() -> new IllegalArgumentException("Figura não encontrada"));
         figure.setPublic(false);
         figureRepository.save(figure);

@@ -8,11 +8,15 @@ import eapli.framework.validations.Preconditions;
 import java.io.Serializable;
 
 @Entity
-public class Figure implements AggregateRoot<String>, Serializable {
+public class Figure implements AggregateRoot<Long>, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column
     private String categoryName;
 
     @Column
@@ -24,6 +28,9 @@ public class Figure implements AggregateRoot<String>, Serializable {
     @Column
     private Code code;
 
+    @Column
+    private boolean isPublic;
+
     public Figure(final Category category, final Description description, final Code code, final String version) {
         Preconditions.noneNull(category, description, code, version, "All fields must be filled.");
         this.categoryName = category.name();
@@ -34,6 +41,10 @@ public class Figure implements AggregateRoot<String>, Serializable {
 
     protected Figure() {
         // for ORM
+    }
+
+    public Long id() {
+        return id;
     }
 
     public String categoryName() {
@@ -51,9 +62,6 @@ public class Figure implements AggregateRoot<String>, Serializable {
     public String version() {
         return version;
     }
-
-    @Column
-    private boolean isPublic;
 
     public void setPublic(boolean isPublic) {
         this.isPublic = isPublic;
@@ -79,7 +87,7 @@ public class Figure implements AggregateRoot<String>, Serializable {
     }
 
     @Override
-    public String identity() {
-        return this.categoryName;
+    public Long identity() {
+        return this.id;
     }
 }
