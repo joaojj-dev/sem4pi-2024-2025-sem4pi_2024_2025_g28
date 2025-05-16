@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - USXXX - Register Category
+
+autonumber
+
+actor CRM_Colaborattor
+participant ":System" as System
+
+activate CRM_Colaborattor
+
+    User -> System : requests to register a new category
+    activate System
+
+        System --> User : requests category name
+
+    deactivate System
+    User -> System : provides category name
+    activate System
+
+        System --> User : confirms category registration success
+        deactivate System
+
+deactivate CRM_Colaborattor
+
+@enduml
