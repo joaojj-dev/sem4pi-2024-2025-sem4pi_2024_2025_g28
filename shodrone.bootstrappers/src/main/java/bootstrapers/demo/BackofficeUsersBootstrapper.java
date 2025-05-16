@@ -24,7 +24,6 @@ import bootstrapers.AbstractUserBootstrapper;
 import usermanagement.domain.ShodroneRoles;
 import eapli.framework.actions.Action;
 import eapli.framework.infrastructure.authz.domain.model.Role;
-
 import java.util.HashSet;
 import java.util.Set;
 

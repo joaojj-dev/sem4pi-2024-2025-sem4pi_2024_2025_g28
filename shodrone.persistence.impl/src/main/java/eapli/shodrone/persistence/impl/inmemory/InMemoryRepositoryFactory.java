@@ -21,6 +21,7 @@
 package eapli.shodrone.persistence.impl.inmemory;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import persistence.RepositoryFactory;
@@ -100,5 +101,10 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 	@Override
 	public FigureRepository figures() {
 		return new InMemoryFigureRepository();
+	}
+
+	@Override
+	public ShowRequestRepository showRequests() {
+		return null;
 	}
 }

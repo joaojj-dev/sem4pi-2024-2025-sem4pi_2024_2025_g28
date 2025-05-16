@@ -92,4 +92,8 @@ public class JpaRepositoryFactory implements RepositoryFactory {
         return new JpaFigureRepository(Application.settings().getPersistenceUnitName());
     }
 
+    @Override
+    public JpaShowRequestRepository showRequests() {
+        return new JpaShowRequestRepository(Application.settings().getPersistenceUnitName());
+    }
 }

@@ -27,6 +27,7 @@ import utentemanagement.repositories.SignupRequestRepository;
 import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.repositories.UserRepository;
+import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
 
 /**
  * @author Paulo Gandra Sousa
@@ -93,4 +94,6 @@ public interface RepositoryFactory {
     CategoryRepository categories();
 
     FigureRepository figures();
+
+    ShowRequestRepository showRequests();
 }
