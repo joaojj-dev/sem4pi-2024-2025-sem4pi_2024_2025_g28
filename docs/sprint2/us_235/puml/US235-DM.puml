@@ -1,0 +1,17 @@
+@startuml
+package "Figure Aggregate" {
+
+    entity Figure <<entity, root>>
+    class Code <<value>>
+    class Category <<value>>
+    class Version <<value>>
+    class Description <<value>>
+
+    Figure "1" --> "1" Code : has >
+    Figure "1" --> "1" Description : has >
+    Figure "1" --> "1" Category : has >
+    Figure "1" --> "1" Version : has >
+
+    Figure "1" --> "1..*" Drone : composed by >
+}
+@enduml
