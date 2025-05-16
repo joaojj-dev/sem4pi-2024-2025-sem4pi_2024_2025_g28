@@ -52,6 +52,8 @@ import eapli.framework.presentation.console.menu.HorizontalMenuRenderer;
 import eapli.framework.presentation.console.menu.MenuItemRenderer;
 import eapli.framework.presentation.console.menu.MenuRenderer;
 import eapli.framework.presentation.console.menu.VerticalMenuRenderer;
+import eapli.shodrone.app.backoffice.console.presentation.authz.showRequests.ListShowRequestsAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.showRequests.RegisterShowRequestAction;
 
 /**
  * TODO split this class in more specialized classes for each menu
@@ -86,6 +88,10 @@ public class MainMenu extends AbstractUI {
 	private static final int LIST_FIGURE_CATEGORY = 3;
 	private static final int DA_FIGURE_CATEGORY = 4;
 
+	// SHOW REQUEST
+	private static final int REGISTER_SHOW_REQUEST_OPTION = 1; // Nova opção no menu principal
+	private static final int LIST_SHOW_REQUESTS_OPTION = 2; // Opção para listar Show Requests
+
 
 	// MAIN MENU
 	private static final int MY_USER_OPTION = 1;
@@ -93,6 +99,8 @@ public class MainMenu extends AbstractUI {
 	private static final int CUSTOMER_OPTION = 3;
 	private static final int FIGURE_OPTION = 4;
 	private static final int CATEGORY_OPTION = 5;
+	private static final int SHOW_REQUEST_OPTION = 6; // Nova opção no menu principal
+
 
 	private static final String SEPARATOR_LABEL = "--------------";
 
@@ -158,6 +166,11 @@ public class MainMenu extends AbstractUI {
 			mainMenu.addSubMenu(CATEGORY_OPTION, categoryMenu);
 		}
 
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
+			final var showRequestsMenu = buildShowRequestsMenu();
+			mainMenu.addSubMenu(SHOW_REQUEST_OPTION, showRequestsMenu);
+		}
+
 		if (!Application.settings().isMenuLayoutHorizontal()) {
 			mainMenu.addItem(MenuItem.separator(SEPARATOR_LABEL));
 		}
@@ -213,5 +226,13 @@ public class MainMenu extends AbstractUI {
 		return menu;
 	}
 
+	private Menu buildShowRequestsMenu() {
+		final var menu = new Menu("Show Requests >");
 
+		menu.addItem(REGISTER_SHOW_REQUEST_OPTION, "Register Show Request", new RegisterShowRequestAction());
+		menu.addItem(LIST_SHOW_REQUESTS_OPTION, "List Show Requests of a Client", new ListShowRequestsAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
+	}
 }

@@ -7,6 +7,8 @@ import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.repositories.impl.jpa.JpaAutoTxRepository;
 import jakarta.persistence.TypedQuery;
+import java.util.List;
+
 
 public class JpaCustomerRepository extends JpaAutoTxRepository<Customer, VatNumber, VatNumber> implements CustomerRepository {
 
@@ -24,5 +26,12 @@ public class JpaCustomerRepository extends JpaAutoTxRepository<Customer, VatNumb
                 "SELECT COUNT(c) FROM Customer c WHERE c.vatNumber = :vatNumber", Long.class);
         query.setParameter("vatNumber", vatNumber);
         return query.getSingleResult() > 0;
+    }
+
+    @Override
+    public List<Customer> findAll() {
+        final TypedQuery<Customer> query = entityManager().createQuery(
+                "SELECT c FROM Customer c", Customer.class);
+        return query.getResultList();
     }
 }

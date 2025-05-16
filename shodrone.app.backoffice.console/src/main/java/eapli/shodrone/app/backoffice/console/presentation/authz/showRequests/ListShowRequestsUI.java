@@ -23,7 +23,7 @@ public class ListShowRequestsUI extends AbstractUI {
         System.out.println("Listing Show Requests for a Client...");
 
         // Listar clientes com IDs visuais
-        List<Customer> customers = (List<Customer>) customerRepository.findAll();
+        List<Customer> customers = customerRepository.findAll();
         if (customers.isEmpty()) {
             System.out.println("No customers available.");
             return false;
