@@ -19,13 +19,15 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package persistence;
-
+import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import utentemanagement.repositories.SignupRequestRepository;
 import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.repositories.UserRepository;
+import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
 
 /**
  * @author Paulo Gandra Sousa
@@ -89,4 +91,9 @@ public interface RepositoryFactory {
 
     CustomerRepository customers();
 
+    CategoryRepository categories();
+
+    FigureRepository figures();
+
+    ShowRequestRepository showRequests();
 }

@@ -40,7 +40,7 @@ public final class OtherApp {
 	 */
 	private OtherApp() {
 	}
-	// BD --> USERNAME: admin PASSWORD: senha123 ROLE: ADMIN
+	// BD --> USERNAME: admin PASSWORD: Password1 ROLE: ADMIN
 	public static void main(final String[] args) {
 		System.out.println("=====================================");
 		System.out.println("Other App");

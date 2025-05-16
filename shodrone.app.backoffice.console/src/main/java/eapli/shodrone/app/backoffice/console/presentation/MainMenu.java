@@ -28,10 +28,18 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.ActivateUserActi
 import eapli.shodrone.app.backoffice.console.presentation.authz.AddUserUI;
 import eapli.shodrone.app.backoffice.console.presentation.authz.DeactivateUserAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.ListUsersAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.category.EditCategoryAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.category.EditCategoryStatusAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.category.ListCategoriesAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.category.RegisterCategoryAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.figure.AddFigureAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.figure.DecomissionFigureAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.figure.ListActiveFiguresAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.figure.SearchFigureAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
-import eapli.shodrone.app.backoffice.console.presentation.authz.RegisterCustomerAction;
+import eapli.shodrone.app.backoffice.console.presentation.customermanagement.RegisterCustomerAction;
 import usermanagement.domain.ShodroneRoles;
 import eapli.framework.actions.Actions;
 import eapli.framework.actions.menu.Menu;
@@ -40,11 +48,12 @@ import eapli.framework.infrastructure.authz.application.AuthorizationService;
 import eapli.framework.infrastructure.authz.application.AuthzRegistry;
 import eapli.framework.presentation.console.AbstractUI;
 import eapli.framework.presentation.console.ExitWithMessageAction;
-import eapli.framework.presentation.console.ShowMessageAction;
 import eapli.framework.presentation.console.menu.HorizontalMenuRenderer;
 import eapli.framework.presentation.console.menu.MenuItemRenderer;
 import eapli.framework.presentation.console.menu.MenuRenderer;
 import eapli.framework.presentation.console.menu.VerticalMenuRenderer;
+import eapli.shodrone.app.backoffice.console.presentation.authz.showRequests.ListShowRequestsAction;
+import eapli.shodrone.app.backoffice.console.presentation.authz.showRequests.RegisterShowRequestAction;
 
 /**
  * TODO split this class in more specialized classes for each menu
@@ -67,11 +76,31 @@ public class MainMenu extends AbstractUI {
 	// CUSTOMER
 	private static final int REGISTER_CUSTOMER_OPTION = 1;
 
+	// FIGURE
+	private static final int LIST_FIGURE_OPTION = 1;
+	private static final int SEARCH_FIGURE_OPTION = 2;
+	private static final int ADD_FIGURE_OPTION = 3;
+	private static final int DECOMISSION_FIGURE_OPTION = 4;
+
+	//FIGURE CATEGORY
+	private static final int ADD_FIGURE_CATEGORY = 1;
+	private static final int EDIT_FIGURE_CATEGORY = 2;
+	private static final int LIST_FIGURE_CATEGORY = 3;
+	private static final int DA_FIGURE_CATEGORY = 4;
+
+	// SHOW REQUEST
+	private static final int REGISTER_SHOW_REQUEST_OPTION = 1; // Nova opção no menu principal
+	private static final int LIST_SHOW_REQUESTS_OPTION = 2; // Opção para listar Show Requests
+
 
 	// MAIN MENU
 	private static final int MY_USER_OPTION = 1;
 	private static final int USERS_OPTION = 2;
 	private static final int CUSTOMER_OPTION = 3;
+	private static final int FIGURE_OPTION = 4;
+	private static final int CATEGORY_OPTION = 5;
+	private static final int SHOW_REQUEST_OPTION = 6; // Nova opção no menu principal
+
 
 	private static final String SEPARATOR_LABEL = "--------------";
 
@@ -127,6 +156,21 @@ public class MainMenu extends AbstractUI {
 			mainMenu.addSubMenu(CUSTOMER_OPTION, customersMenu);
 		}
 
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
+			final var figuresMenu = buildFigureMenu();
+			mainMenu.addSubMenu(FIGURE_OPTION, figuresMenu);
+		}
+
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
+			final var categoryMenu = buildCategoryMenu();
+			mainMenu.addSubMenu(CATEGORY_OPTION, categoryMenu);
+		}
+
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
+			final var showRequestsMenu = buildShowRequestsMenu();
+			mainMenu.addSubMenu(SHOW_REQUEST_OPTION, showRequestsMenu);
+		}
+
 		if (!Application.settings().isMenuLayoutHorizontal()) {
 			mainMenu.addItem(MenuItem.separator(SEPARATOR_LABEL));
 		}
@@ -159,4 +203,36 @@ public class MainMenu extends AbstractUI {
 		return menu;
 	}
 
+	private Menu buildFigureMenu() {
+		final var menu = new Menu("Figures >");
+
+		menu.addItem(LIST_FIGURE_OPTION, "List Active Figures", new ListActiveFiguresAction());
+		menu.addItem(SEARCH_FIGURE_OPTION, "Search Figure Catalogue", new SearchFigureAction());
+		menu.addItem(ADD_FIGURE_OPTION, "Add Figure to the Catalogue", new AddFigureAction());
+		menu.addItem(DECOMISSION_FIGURE_OPTION, "Decommission Figure", new DecomissionFigureAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
+	}
+	private Menu buildCategoryMenu() {
+		final var menu = new Menu("Categories >");
+
+		menu.addItem(ADD_FIGURE_CATEGORY, "Add Figure Category", new RegisterCategoryAction());
+		menu.addItem(EDIT_FIGURE_CATEGORY, "Edit Figure Category", new EditCategoryAction());
+		menu.addItem(LIST_FIGURE_CATEGORY, "List Figure Category", new ListCategoriesAction());
+		menu.addItem(DA_FIGURE_CATEGORY, "D/A Figure Category Status", new EditCategoryStatusAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
+	}
+
+	private Menu buildShowRequestsMenu() {
+		final var menu = new Menu("Show Requests >");
+
+		menu.addItem(REGISTER_SHOW_REQUEST_OPTION, "Register Show Request", new RegisterShowRequestAction());
+		menu.addItem(LIST_SHOW_REQUESTS_OPTION, "List Show Requests of a Client", new ListShowRequestsAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
+	}
 }

@@ -9,7 +9,7 @@
 #include <time.h>
 #include <signal.h>
 
-#define MAX_DRONES 3
+#define MAX_DRONES 20
 #define MAX_STEPS 10   // simulation time
 
 typedef struct {
@@ -42,9 +42,9 @@ void simulate_drone(int id, SharedData *shared) {
             proposed.timestamp = t;
             shared->positions[id].timestamp = t;
         } else {
-            proposed.x = (rand() % 101) - 50;
-            proposed.y = (rand() % 101) - 50;
-            proposed.z = (rand() % 101) - 50;
+            proposed.x = (rand() % 10) - 50;
+            proposed.y = (rand() % 10) - 50;
+            proposed.z = (rand() % 10) - 50;
             proposed.timestamp = t;
         }
 
@@ -60,8 +60,7 @@ void simulate_drone(int id, SharedData *shared) {
             // if the position was approved, update the current position of the drone
             shared->positions[id] = shared->proposals[id];
         } else {
-            printf("Posição ocupada: Drone %d -> posição proposta (%d, %d, %d) rejeitada\n",
-                   id,
+            printf("Occupied position: Drone %d -> proposed position (%d, %d, %d) rejected\n", id,
                    shared->proposals[id].x,
                    shared->proposals[id].y,
                    shared->proposals[id].z);
@@ -146,13 +145,25 @@ int main() {
         // validate proposed positions
         for (int i = 0; i < MAX_DRONES; i++) {
             if (step == 0) {
-                shared->approvals[i] = 1;   // approve all positions in the first step
+                shared->approvals[i] = 1;       // approve all positions in the first step
             } else {
                 DronePosition proposed = shared->proposals[i];
-                if (is_position_occupied(proposed, shared, i)) {
-                    shared->approvals[i] = 0;
+                int collision_detected = 0;
 
-                    fprintf(stderr, "Erro: Colisão detectada! Drone %d tentou ocupar uma posição já ocupada.\n", i);
+                // check for collisions with other drones proposed positions
+                for (int j = 0; j < MAX_DRONES; j++) {
+                    if (i != j && shared->proposals[j].valid &&
+                        shared->proposals[j].x == proposed.x &&
+                        shared->proposals[j].y == proposed.y &&
+                        shared->proposals[j].z == proposed.z) {
+                        collision_detected = 1;
+                        break;
+                    }
+                }
+
+                if (collision_detected || is_position_occupied(proposed, shared, i)) {
+                    shared->approvals[i] = 0;
+                    fprintf(stderr, "Error: Collision detected! Drone %d attempted to occupy an already occupied position.\n", i);
 
                     // terminate all child processes
                     for (int j = 0; j < MAX_DRONES; j++) {

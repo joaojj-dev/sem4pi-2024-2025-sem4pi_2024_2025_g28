@@ -4,6 +4,8 @@ import eapli.framework.infrastructure.repositories.impl.inmemory.InMemoryDomainR
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.customermanagement.domain.VatNumber;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import java.util.*;
+
 
 public class InMemoryCustomerRepository extends InMemoryDomainRepository<Customer, VatNumber> implements CustomerRepository {
 
@@ -16,4 +18,8 @@ public class InMemoryCustomerRepository extends InMemoryDomainRepository<Custome
         return findById(vatNumber).isPresent();
     }
 
+    @Override
+    public List<Customer> findAll() {
+        return new ArrayList<>(data().values());
+    }
 }
