@@ -29,4 +29,16 @@ class CodeTest {
         Code code = new Code("abc");
         assertEquals("abc", code.toString());
     }
+
+    @Test
+    void testDifferentCodesNotEqual() {
+        Code c1 = new Code("abc");
+        Code c2 = new Code("def");
+        assertNotEquals(c1, c2);
+    }
+
+    @Test
+    void testCodeWithOnlySpacesThrows() {
+        assertThrows(IllegalArgumentException.class, () -> new Code("   "));
+    }
 }

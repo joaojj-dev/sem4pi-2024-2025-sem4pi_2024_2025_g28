@@ -34,4 +34,15 @@ class FigureTest {
         assertEquals(f1, f2);
         assertEquals(f1.hashCode(), f2.hashCode());
     }
+
+    @Test
+    void testFigureCreationWithNullArgumentsThrows() {
+        Category cat = new Category("cat");
+        Description desc = new Description("desc");
+        Code code = new Code("c1");
+        assertThrows(IllegalArgumentException.class, () -> new Figure(null, desc, code, "v1"));
+        assertThrows(IllegalArgumentException.class, () -> new Figure(cat, null, code, "v1"));
+        assertThrows(IllegalArgumentException.class, () -> new Figure(cat, desc, null, "v1"));
+        assertThrows(IllegalArgumentException.class, () -> new Figure(cat, desc, code, null));
+    }
 }

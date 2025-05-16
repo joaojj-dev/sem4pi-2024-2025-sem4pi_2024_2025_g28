@@ -29,4 +29,16 @@ class DescriptionTest {
         Description d = new Description("desc");
         assertEquals("desc", d.toString());
     }
+
+    @Test
+    void testDifferentDescriptionsNotEqual() {
+        Description d1 = new Description("desc1");
+        Description d2 = new Description("desc2");
+        assertNotEquals(d1, d2);
+    }
+
+    @Test
+    void testDescriptionWithOnlySpacesThrows() {
+        assertThrows(IllegalArgumentException.class, () -> new Description("   "));
+    }
 }

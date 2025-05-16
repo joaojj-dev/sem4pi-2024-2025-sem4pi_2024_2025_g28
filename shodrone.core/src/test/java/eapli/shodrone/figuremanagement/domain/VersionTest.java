@@ -30,4 +30,16 @@ class VersionTest {
         Version v = new Version("v1");
         assertEquals("v1", v.toString());
     }
+
+    @Test
+    void testDifferentVersionsNotEqual() {
+        Version v1 = new Version("v1");
+        Version v2 = new Version("v2");
+        assertNotEquals(v1, v2);
+    }
+
+    @Test
+    void testVersionWithOnlySpacesThrows() {
+        assertThrows(IllegalArgumentException.class, () -> new Version("   "));
+    }
 }
