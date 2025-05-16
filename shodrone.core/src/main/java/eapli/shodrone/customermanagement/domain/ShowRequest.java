@@ -68,6 +68,32 @@ public class ShowRequest implements AggregateRoot<Long> {
         return status;
     }
 
+    // Setters
+
+    public void updatePlace(String place) {
+        this.place = place;
+    }
+
+    public void updateDescription(String description) {
+        this.description = description;
+    }
+
+    public void updateNumberDrones(int numberDrones) {
+        this.numberDrones = numberDrones;
+    }
+
+    public void updateStatus(String status) {
+        this.status = status;
+    }
+
+    public void updateTime(String time) {
+        this.time = time;
+    }
+
+    public void updateDuration(String duration) {
+        this.duration = duration;
+    }
+
 
     @Override
     public String toString() {

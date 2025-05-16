@@ -2,28 +2,23 @@ package eapli.shodrone.app.backoffice.console.presentation.authz.showRequests;
 
 import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
+import eapli.shodrone.customermanagement.application.ListShowRequestsController;
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.customermanagement.domain.ShowRequest;
-import eapli.shodrone.customermanagement.repositories.CustomerRepository;
-import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import eapli.shodrone.customermanagement.domain.VatNumber;
 
 import java.util.List;
 
 public class ListShowRequestsUI extends AbstractUI {
 
-    @Autowired
-    private ShowRequestRepository showRequestRepository;
-
-    @Autowired
-    private CustomerRepository customerRepository;
+    private final ListShowRequestsController controller = new ListShowRequestsController();
 
     @Override
     protected boolean doShow() {
         System.out.println("Listing Show Requests for a Client...");
 
         // Listar clientes com IDs visuais
-        List<Customer> customers = customerRepository.findAll();
+        List<Customer> customers = controller.listAllCustomers();
         if (customers.isEmpty()) {
             System.out.println("No customers available.");
             return false;
@@ -44,8 +39,7 @@ public class ListShowRequestsUI extends AbstractUI {
 
         Customer selectedCustomer = customers.get(customerIndex);
 
-        // Buscar Show Requests do cliente selecionado
-        List<ShowRequest> showRequests = showRequestRepository.findByCustomerVatNumber(selectedCustomer.vatNumber().toString());
+        List<ShowRequest> showRequests = controller.listShowRequestsByCustomer(selectedCustomer);
 
         if (showRequests.isEmpty()) {
             System.out.println("No Show Requests found for the selected Customer.");
@@ -67,7 +61,9 @@ public class ListShowRequestsUI extends AbstractUI {
     }
 
     private void editShowRequest(Long showRequestId) {
-        System.out.printf("Editing Show Request with ID: %d...%n", showRequestId);
+        EditShowRequestUI ui = new EditShowRequestUI();
+        ui.setShowRequestId(showRequestId);
+        ui.show();
     }
 
     @Override
