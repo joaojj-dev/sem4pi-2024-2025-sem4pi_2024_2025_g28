@@ -1,0 +1,35 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US211 - Register User
+
+autonumber
+
+actor "Admin" as Admin
+participant ":System" as System
+
+activate Admin
+
+    Admin -> System : asks to add user
+    activate System
+
+        System --> Admin : requests data (username, password,\n firstName, lastName, email)
+    deactivate System
+
+    Admin->System: type data (username, password,\n firstName, lastName, email)
+    activate System
+
+    loop option != 0
+        System --> Admin : show list of roles types
+    deactivate System
+
+    Admin -> System : select role type
+    activate System
+    end loop
+
+        System --> Admin : displays user info
+    deactivate System
+
+@enduml
