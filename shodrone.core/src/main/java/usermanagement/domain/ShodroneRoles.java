@@ -100,6 +100,6 @@ public final class ShodroneRoles {
 	}
 
 	public boolean isCollaborator(final Role role) {
-		return role!=UTENTE;
+		return role!=UTENTE && role!= CUSTOMER && role!=REPRESENTATIVE;
 	}
 }

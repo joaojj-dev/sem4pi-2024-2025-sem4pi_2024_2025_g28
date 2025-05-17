@@ -63,11 +63,74 @@ US220 - As a CRM Collaborator, I want to register a customer, and that the syste
 
 ## 3.4. Tests
 
-_Based on the Framework given._
+**Test 1:** Test to verify if customer builder is working correctly with all fields.
+
+    @Test
+    void testBuildCustomerWithAllFields() {
+        Designation name = Designation.valueOf("John Doe");
+        VatNumber vatNumber = new VatNumber("123456789");
+        Address address = new Address("123 Main Streeet", "1234-123");
+        CustomerStatus status = CustomerStatus.valueOf("ACTIVE");
+        PhoneNumber phoneNumber = new PhoneNumber("919191919");
+
+        CustomerBuilder builder = new CustomerBuilder();
+
+        Customer customer = builder
+                .withName(name)
+                .withVatNumber(vatNumber)
+                .withAddress(address)
+                .withStatus(status)
+                .withPhoneNumber(phoneNumber)
+                .build();
+
+        assertNotNull(customer);
+        assertEquals(name, customer.name());
+        assertEquals(vatNumber, customer.vatNumber());
+        assertEquals(address, customer.address());
+        assertEquals(status, customer.status());
+        assertEquals(phoneNumber, customer.phoneNumber());
+    }
+
+**Test 2:** Test to verify if customer builder throws an exception when detects empty fields.
+
+    @Test
+    void testBuildCustomerWithMissingFields() {
+        Designation name = Designation.valueOf("John Doe");
+        VatNumber vatNumber = new VatNumber("123456789");
+
+        CustomerBuilder builder = new CustomerBuilder();
+
+        Exception exception = assertThrows(IllegalArgumentException.class, () ->
+                builder.withName(name)
+                        .withVatNumber(vatNumber)
+                        .build()
+        );
+
+        assertEquals("At least one of the required method parameters is null", exception.getMessage());
+    }
+
+Our group has developed more tests than the ones presented here, to check if fields have valid values.
 
 # 4. Implementation
 
-_Based on the Framework given._
+**Register Customer Service**
+
+    public Customer registerCustomer(final String name, final String vatNumber, final String street,
+                                     final String zipCode, final String phoneNumber) {
+
+        authz.ensureAuthenticatedUserHasAnyOf(ShodroneRoles.CRM_MANAGER, ShodroneRoles.CRM_COLLABORATOR);
+
+
+        System.out.println("Registering customer...");
+        System.out.println("Name: " + name);
+        System.out.println("Vat Number: " + vatNumber);
+        System.out.println("Street: " + street);
+        System.out.println("Zip Code: " + zipCode);
+        System.out.println("Phone Number: " + phoneNumber);
+
+        return customerRepository.save(new Customer(Designation.valueOf(name),VatNumber.valueOf(vatNumber),
+                Address.valueOf(street, zipCode), CustomerStatus.valueOf("CREATED"), PhoneNumber.valueOf(phoneNumber)));
+    }
 
 # 5. Integration/Demonstration
 
