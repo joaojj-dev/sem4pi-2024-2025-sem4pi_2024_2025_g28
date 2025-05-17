@@ -1,5 +1,6 @@
 package eapli.shodrone.figuremanagement.domain;
 
+import eapli.framework.infrastructure.authz.domain.model.SystemUser;
 import eapli.shodrone.customermanagement.domain.Customer;
 import jakarta.persistence.*;
 import eapli.framework.domain.model.AggregateRoot;
@@ -20,6 +21,9 @@ public class Figure implements AggregateRoot<Long>, Serializable {
 
     @ManyToOne
     private Customer customer;
+
+    @ManyToOne
+    private SystemUser createdBy;
 
     @Column
     private String categoryName;
@@ -42,18 +46,27 @@ public class Figure implements AggregateRoot<Long>, Serializable {
     @Column
     private LocalDate decommissionedDate;
 
-    public Figure(final Category category, final Description description, final Code code, final String version, final boolean isPublic, final Customer customer) {
-        Preconditions.noneNull(category, description, code, version, "All fields must be filled.");
+    public Figure(final Category category, final Description description, final Code code, final String version, final boolean isPublic, final Customer customer, final SystemUser createdBy) {
+        Preconditions.noneNull(category, description, code, version, createdBy, "All fields must be filled.");
+        if (isPublic && customer != null)
+            throw new IllegalArgumentException("Public Figure cannot have a customer assigned.");
+        if (!isPublic && customer == null)
+            throw new IllegalArgumentException("Private Figure needs to have a customer assigned.");
         this.categoryName = category.name();
         this.description = description;
         this.code = code;
         this.version = version;
         this.isPublic = isPublic;
         this.customer = customer;
+        this.createdBy = createdBy;
     }
 
     public Customer customer() {
         return customer;
+    }
+
+    public SystemUser createdBy() {
+        return createdBy;
     }
 
     protected Figure() {
