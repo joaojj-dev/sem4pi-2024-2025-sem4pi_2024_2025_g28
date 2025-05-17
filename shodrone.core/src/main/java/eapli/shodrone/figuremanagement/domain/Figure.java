@@ -1,5 +1,6 @@
 package eapli.shodrone.figuremanagement.domain;
 
+import eapli.shodrone.customermanagement.domain.Customer;
 import jakarta.persistence.*;
 import eapli.framework.domain.model.AggregateRoot;
 import eapli.framework.domain.model.DomainEntities;
@@ -16,6 +17,9 @@ public class Figure implements AggregateRoot<Long>, Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne
+    private Customer customer;
 
     @Column
     private String categoryName;
@@ -38,12 +42,18 @@ public class Figure implements AggregateRoot<Long>, Serializable {
     @Column
     private LocalDate decommissionedDate;
 
-    public Figure(final Category category, final Description description, final Code code, final String version) {
+    public Figure(final Category category, final Description description, final Code code, final String version, final boolean isPublic, final Customer customer) {
         Preconditions.noneNull(category, description, code, version, "All fields must be filled.");
         this.categoryName = category.name();
         this.description = description;
         this.code = code;
         this.version = version;
+        this.isPublic = isPublic;
+        this.customer = customer;
+    }
+
+    public Customer customer() {
+        return customer;
     }
 
     protected Figure() {

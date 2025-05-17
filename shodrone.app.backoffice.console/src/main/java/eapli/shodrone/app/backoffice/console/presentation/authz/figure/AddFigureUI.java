@@ -2,8 +2,10 @@ package eapli.shodrone.app.backoffice.console.presentation.authz.figure;
 
 import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
+import eapli.shodrone.figuremanagement.application.ListCustomersController;
 import eapli.shodrone.figuremanagement.application.AddFigureController;
 import eapli.shodrone.figuremanagement.application.ListCategoriesController;
+import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.figuremanagement.domain.Category;
 
 import java.util.ArrayList;
@@ -13,9 +15,44 @@ public class AddFigureUI extends AbstractUI {
 
     private final AddFigureController controller = new AddFigureController();
     private final ListCategoriesController listCategoriesController = new ListCategoriesController();
+    private final ListCustomersController listCustomersController = new ListCustomersController();
 
     @Override
     protected boolean doShow() {
+        String isForCustomer = Console.readLine("Is this figure for a specific customer? (yes/no)");
+        boolean isPublic;
+        Customer selectedCustomer = null;
+
+        if (isForCustomer.trim().equalsIgnoreCase("yes") || isForCustomer.trim().equalsIgnoreCase("y")) {
+            isPublic = false;
+
+            Iterable<Customer> customersIterable = listCustomersController.listActiveCustomers();
+            List<Customer> customers = new ArrayList<>();
+            int idx = 1;
+            System.out.println("Available Customers:");
+            for (Customer c : customersIterable) {
+                customers.add(c);
+                System.out.printf("%d - Name: %s (VAT Number: %s)%n", idx++, c.name(), c.vatNumber());
+            }
+            if (customers.isEmpty()) {
+                System.out.println("No active customers available.");
+                return false;
+            }
+            int customerOption = -1;
+            while (customerOption < 1 || customerOption > customers.size()) {
+                customerOption = Console.readInteger("Select a Customer (through the number)");
+                if (customerOption < 1 || customerOption > customers.size()) {
+                    System.out.println("Invalid option. Please select a valid customer number.");
+                }
+            }
+            selectedCustomer = customers.get(customerOption - 1);
+        } else if (isForCustomer.trim().equalsIgnoreCase("no") || isForCustomer.trim().equalsIgnoreCase("n")) {
+            isPublic = true;
+        } else {
+            System.out.println("Invalid option. Operation cancelled.");
+            return false;
+        }
+
         System.out.println("Available Categories:");
         Iterable<Category> categoriesIterable = listCategoriesController.listActiveCategories();
         List<Category> categories = new ArrayList<>();
@@ -38,11 +75,9 @@ public class AddFigureUI extends AbstractUI {
         final String code = Console.readLine("Code");
         final String description = Console.readLine("Description");
         final String version = Console.readLine("Version");
-        String publicInput = Console.readLine("Do you want to make this figure public? (yes/no)");
-        final boolean isPublic = publicInput.trim().equalsIgnoreCase("yes") || publicInput.trim().equalsIgnoreCase("y");
 
         try {
-            controller.addFigure(code, description, categoryName, version, isPublic);
+            controller.addFigure(code, description, categoryName, version, isPublic, selectedCustomer);
             System.out.println("Figure added successfully.");
         } catch (Exception e) {
             System.out.println("Error adding figure: " + e.getMessage());

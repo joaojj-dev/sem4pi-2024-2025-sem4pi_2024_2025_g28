@@ -3,6 +3,7 @@ package eapli.shodrone.figuremanagement.application;
 import eapli.shodrone.figuremanagement.domain.*;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
+import eapli.shodrone.customermanagement.domain.Customer;
 import persistence.PersistenceContext;
 
 public class AddFigureController {
@@ -10,7 +11,7 @@ public class AddFigureController {
     private final FigureRepository figureRepository = PersistenceContext.repositories().figures();
     private final CategoryRepository categoryRepository = PersistenceContext.repositories().categories();
 
-    public Figure addFigure(String code, String description, String categoryName, String version, boolean isPublic) {
+    public Figure addFigure(String code, String description, String categoryName, String version, boolean isPublic, Customer customer) {
         final var category = categoryRepository.ofIdentity(categoryName)
                 .orElseThrow(() -> new IllegalArgumentException("Category not found"));
 
@@ -22,8 +23,7 @@ public class AddFigureController {
             throw new IllegalArgumentException("There is already created a figure with those data in Figure Catalogue! Please try again.");
         }
 
-        final var figure = new Figure(category, new Description(description), new Code(code), version);
-        figure.setPublic(isPublic);
+        final var figure = new Figure(category, new Description(description), new Code(code), version, isPublic, customer);
         return figureRepository.save(figure);
     }
 }
