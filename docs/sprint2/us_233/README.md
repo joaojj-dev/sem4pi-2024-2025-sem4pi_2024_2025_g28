@@ -42,7 +42,11 @@ Best regards, Angelo Martins
 
 # 3. Design
 
-## 3.1 Tests
+## 3.1 Sequence Diagram
+
+![Sequence Diagram](svg/US233-SD.svg)
+
+## 3.2 Tests
 
 ```java
 class FigureTest {

@@ -1,0 +1,75 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US233 - Add Figure to the Catalogue
+
+autonumber
+
+actor "ShowDesigner" as SHD
+participant "<<presentation>>\nAddFigureUI" as UI
+participant "<<application>>\nAddFigureController" as CTRL
+participant "<<domain>>\nFigure" as Figure
+participant "<<domain>>\nCategory" as Category
+participant "<<domain>>\nCustomer" as Customer
+participant "<<persistence>>\nPersistenceContext" as Persistence
+participant "<<repository>>\nFigureRepository" as FigureRepo
+participant "<<repository>>\nCategoryRepository" as CategoryRepo
+
+activate SHD
+
+    SHD -> UI : asks to add figure to the catalogue
+    activate UI
+
+    UI -> UI : asks if figure is for a customer
+    alt Figure is Private (isPublic == false)
+        UI -> UI : lists active customers
+        UI -> SHD : requests customer selection
+        deactivate UI
+        SHD -> UI : selects customer
+        activate UI
+        UI -> UI : selectedCustomer = Customer
+    else Figure is Public (isPublic == true)
+        UI -> UI : selectedCustomer = null
+    end
+
+    UI -> UI : lists active categories
+    UI -> SHD : requests data (category, description, code, version)
+    deactivate UI
+    SHD -> UI : types figure data
+    activate UI
+
+    UI -> CTRL : addFigure(code, description, categoryName, version, isPublic, selectedCustomer)
+    activate CTRL
+
+        CTRL -> CategoryRepo : ofIdentity(categoryName)
+        activate CategoryRepo
+        CategoryRepo --> CTRL : category
+        deactivate CategoryRepo
+        CTRL -> FigureRepo : existsDuplicate(categoryName, code, description, version)
+        activate FigureRepo
+        FigureRepo --> CTRL : boolean
+        deactivate FigureRepo
+        CTRL -> Persistence : get current SystemUser
+        activate Persistence
+        Persistence --> CTRL : SystemUser
+        deactivate Persistence
+        CTRL -> Figure : new(category, description, code, version, isPublic, selectedCustomer, SystemUser)
+        activate Figure
+        Figure --> CTRL : Figure
+        deactivate Figure
+
+        CTRL -> FigureRepo : save(Figure)
+        activate FigureRepo
+        FigureRepo --> CTRL : Figure
+        deactivate FigureRepo
+    CTRL --> UI : Figure
+    deactivate CTRL
+
+    UI --> SHD : creates the new figure in the catalogue and display its details
+
+deactivate UI
+deactivate SHD
+
+@enduml
