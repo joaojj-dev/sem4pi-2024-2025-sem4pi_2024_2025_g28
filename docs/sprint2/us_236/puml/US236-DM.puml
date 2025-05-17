@@ -1,17 +1,31 @@
 @startuml
-package "Figure Aggregate" {
+package "Show Aggregate" {
 
-    entity Figure <<entity, root>>
-    class Code <<value>>
-    class Category <<value>>
-    class Version <<value>>
+    entity ShowRequest <<entity, root>>
+    class Place <<value>>
+    class Time <<value>>
+    class NumberDrones <<value>>
     class Description <<value>>
+    class Duration <<value>>
+    enum Status <<value>> {
+        concluded
+        pending
+        rejected
+        cancelled
+    }
 
-    Figure "1" --> "1" Code : has >
-    Figure "1" --> "1" Description : has >
-    Figure "1" --> "1" Category : has >
-    Figure "1" --> "1" Version : has >
-
-    Figure "1" --> "1..*" Drone : composed by >
+    ShowRequest "1" --> "1" Place : has >
+    ShowRequest "1" --> "1" Time : has >
+    ShowRequest "1" --> "1" NumberDrones : has >
+    ShowRequest "1" --> "1" Duration : has >
+    ShowRequest "1" --> "1" Description : has >
+    ShowRequest "1" --> "1" Status : has >
 }
+
+package "Customer Aggregate" {
+
+    entity Customer <<entity, root>>
+}
+
+Customer "1" --> "0..*" ShowRequest : requests >
 @enduml

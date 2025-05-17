@@ -1,90 +1,92 @@
-# US245 - Add figure category
+# US230 - Register ShowRequest
 
 \=======================================
 
 # 1. Requirements
 
-US245 Add figure category - As a Show Designer, I want to add a figure category to the figure category catalogue.
- The category name must be unique (not case sensitive).
-### 1.1 Specifications and feedback from client
+US230 Register ShowRequest - As a CRM Collaborator, I want to register a ShowRequest for a customer.
 
-> **Question:** "Um nome, uma descrição e um status são suficientes?"
+### 1.1 Specifications and client feedback
 
-> **Answer:** Quando se activa/desactiva qualquer coisa convém guardar a data da alteração. Isso permite fazer pesquisas no passado com os estados válidos à data. Claro que andar a ativar e desativar várias vezes obrigaria a manter uma lista de estados e complica um bocado. Mas guardar pelo menos a data de criação e a última alteração de estado parece-me essencial.
-> Cumprimentos,
-> Angelo Martins
+> **Question:** "What data is required to register a ShowRequest?"
+
+> **Answer:** The customer must be selected before starting the registration. The required data includes: description, number of drones, duration, location, and time. The initial status will be "pending".
 
 # 2. Analysis
 
 ## 2.1 Excerpt from Domain Model
 
-![Domain Model](svg/US246-DM.svg)
+![Domain Model](svg/US230-DM.svg)
 
 # 3. Design
 
 ## 3.1. Rationale
 
+The CRM Collaborator must select a customer before starting the registration of the ShowRequest. After the selection, the system requests the details of the ShowRequest. The initial status will be set to "pending".
+
 ## 3.1.1 System Sequence Diagram (SSD)
 
-![System Sequence Diagram](svg/US246-SSD.svg)
+![System Sequence Diagram](svg/US230-SSD.svg)
 
-## 3.2. Tests
+# 3.2. Tests
 
+### Tests for the `ShowRequest` class
 
 ```java
-class CategoryTest {
+class ShowRequestTest {
 
     @Test
-    void validCategoryCreation() {
-        Category category = new Category("Electronics");
-        assertEquals("Electronics", category.name());
-        assertFalse(category.status(), "Status should be false by default");
+    void validShowRequestCreation() {
+        Customer customer = new Customer("John Doe", "john.doe@example.com");
+        ShowRequest showRequest = new ShowRequest(customer, "Drone Show", 5, "2 hours", "Central Park", "2023-12-25 18:00");
+
+        assertEquals(customer, showRequest.customer());
+        assertEquals("Drone Show", showRequest.description());
+        assertEquals(5, showRequest.numberDrones());
+        assertEquals("2 hours", showRequest.duration());
+        assertEquals("Central Park", showRequest.place());
+        assertEquals("2023-12-25 18:00", showRequest.time());
+        assertNull(showRequest.status());
     }
 
     @Test
-    void emptyNameThrowsException() {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> new Category("   "));
-        assertTrue(exception.getMessage().contains("Category name cannot be empty"));
+    void updateShowRequestDetails() {
+        Customer customer = new Customer("John Doe", "john.doe@example.com");
+        ShowRequest showRequest = new ShowRequest(customer, "Drone Show", 5, "2 hours", "Central Park", "2023-12-25 18:00");
+
+        showRequest.updateDescription("Updated Show");
+        showRequest.updateNumberDrones(10);
+        showRequest.updateDuration("3 hours");
+        showRequest.updatePlace("Times Square");
+        showRequest.updateTime("2023-12-26 20:00");
+        showRequest.updateStatus("pending");
+
+        assertEquals("Updated Show", showRequest.description());
+        assertEquals(10, showRequest.numberDrones());
+        assertEquals("3 hours", showRequest.duration());
+        assertEquals("Times Square", showRequest.place());
+        assertEquals("2023-12-26 20:00", showRequest.time());
+        assertEquals("pending", showRequest.status());
     }
 
     @Test
-    void setStatusWorksCorrectly() {
-        Category category = new Category("Home");
-        assertFalse(category.status());
-        category.setStatus(true);
-        assertTrue(category.status());
+    void showRequestToString() {
+        Customer customer = new Customer("John Doe", "john.doe@example.com");
+        ShowRequest showRequest = new ShowRequest(customer, "Drone Show", 5, "2 hours", "Central Park", "2023-12-25 18:00");
+
+        String expected = "ShowRequest{id=null, place='Central Park', time='2023-12-25 18:00', numberDrones=5, duration='2 hours', description='Drone Show', status='null'}";
+        assertEquals(expected, showRequest.toString());
     }
 
     @Test
-    void identityReturnsName() {
-        Category category = new Category("Books");
-        assertEquals("Books", category.identity());
-    }
+    void showRequestsWithSameIdAreEqual() {
+        Customer customer = new Customer("John Doe", "john.doe@example.com");
+        ShowRequest showRequest1 = new ShowRequest(customer, "Drone Show", 5, "2 hours", "Central Park", "2023-12-25 18:00");
+        ShowRequest showRequest2 = new ShowRequest(customer, "Drone Show", 5, "2 hours", "Central Park", "2023-12-25 18:00");
 
-    @Test
-    void toStringIncludesNameAndStatus() {
-        Category category = new Category("Office");
-        String expected = "Category: " +
-                "\n  Name: 'Office'" +
-                "\n  Status: false";
-        assertEquals(expected, category.toString());
-    }
+        showRequest1.updateStatus("pending");
+        showRequest2.updateStatus("pending");
 
-    @Test
-    void categoriesWithSameNameAreEqual() {
-        Category cat1 = new Category("Games");
-        Category cat2 = new Category("Games");
-        assertEquals(cat1, cat2);
-        assertTrue(cat1.sameAs(cat2));
-    }
-
-    @Test
-    void categoriesWithDifferentNamesAreNotEqual() {
-        Category cat1 = new Category("A");
-        Category cat2 = new Category("B");
-        assertNotEquals(cat1, cat2);
-        assertFalse(cat1.sameAs(cat2));
+        assertNotEquals(showRequest1, showRequest2); // Different IDs
     }
 }
-```
-
