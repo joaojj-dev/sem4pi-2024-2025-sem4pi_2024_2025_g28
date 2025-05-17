@@ -6,6 +6,7 @@ import eapli.framework.domain.model.DomainEntities;
 import eapli.framework.validations.Preconditions;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 @Entity
 public class Figure implements AggregateRoot<Long>, Serializable {
@@ -30,6 +31,12 @@ public class Figure implements AggregateRoot<Long>, Serializable {
 
     @Column
     private boolean isPublic;
+
+    @Column
+    private boolean isDecommissioned = false;
+
+    @Column
+    private LocalDate decommissionedDate;
 
     public Figure(final Category category, final Description description, final Code code, final String version) {
         Preconditions.noneNull(category, description, code, version, "All fields must be filled.");
@@ -69,6 +76,19 @@ public class Figure implements AggregateRoot<Long>, Serializable {
 
     public boolean isPublic() {
         return isPublic;
+    }
+
+    public boolean isDecommissioned() {
+        return isDecommissioned;
+    }
+
+    public LocalDate decommissionedDate() {
+        return decommissionedDate;
+    }
+
+    public void decommission() {
+        this.isDecommissioned = true;
+        this.decommissionedDate = LocalDate.now();
     }
 
     @Override

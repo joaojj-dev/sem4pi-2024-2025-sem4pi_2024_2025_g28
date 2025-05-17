@@ -25,13 +25,13 @@ public class JpaFigureRepository extends JpaAutoTxRepository<Figure, Long, Long>
     @Override
     public List<Figure> findAllActive() {
         final TypedQuery<Figure> query = entityManager().createQuery(
-                "SELECT f FROM Figure f WHERE f.isPublic = true", Figure.class);
+                "SELECT f FROM Figure f WHERE f.isPublic = true AND f.isDecommissioned = false", Figure.class);
         return query.getResultList();
     }
 
     @Override
     public List<Figure> searchFigures(String category, String keyword) {
-        String jpql = "SELECT f FROM Figure f WHERE " +
+        String jpql = "SELECT f FROM Figure f WHERE f.isDecommissioned = false AND " +
                 "(:keyword IS NULL OR " +
                 "LOWER(f.categoryName) LIKE CONCAT('%', LOWER(:keyword), '%') OR " +
                 "LOWER(CAST(f.code AS string)) LIKE CONCAT('%', LOWER(:keyword), '%') OR " +
@@ -41,5 +41,21 @@ public class JpaFigureRepository extends JpaAutoTxRepository<Figure, Long, Long>
         return entityManager().createQuery(jpql, Figure.class)
                 .setParameter("keyword", keyword == null || keyword.isBlank() ? null : keyword)
                 .getResultList();
+    }
+
+    @Override
+    public boolean existsDuplicate(String categoryName, String code, String description, String version) {
+        final String jpql = "SELECT COUNT(f) FROM Figure f WHERE " +
+                "f.categoryName = :categoryName AND " +
+                "f.code.code = :code AND " +
+                "f.description.description = :description AND " +
+                "f.version = :version";
+        Long count = entityManager().createQuery(jpql, Long.class)
+                .setParameter("categoryName", categoryName)
+                .setParameter("code", code)
+                .setParameter("description", description)
+                .setParameter("version", version)
+                .getSingleResult();
+        return count > 0;
     }
 }

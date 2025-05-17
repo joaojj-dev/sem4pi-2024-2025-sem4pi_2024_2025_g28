@@ -30,7 +30,7 @@ US234 - As CRM Manager, I want to decommission a figure from the catalogue so th
 # 3. Design
 
 For this User Story, it was decided not to create any diagrams related to Design because they did not add relevant
-value beyond the implemented code, which was implemented to list a set of Figures.
+value beyond the implemented code, which was implemented to decommission a Figure.
 
 ## 3.1 Tests
 

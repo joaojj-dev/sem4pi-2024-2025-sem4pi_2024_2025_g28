@@ -17,7 +17,7 @@ public class AddFigureUI extends AbstractUI {
     @Override
     protected boolean doShow() {
         System.out.println("Available Categories:");
-        Iterable<Category> categoriesIterable = listCategoriesController.listActiveCategories(); // Alterar aqui
+        Iterable<Category> categoriesIterable = listCategoriesController.listActiveCategories();
         List<Category> categories = new ArrayList<>();
         int idx = 1;
         for (Category category : categoriesIterable) {
@@ -38,7 +38,8 @@ public class AddFigureUI extends AbstractUI {
         final String code = Console.readLine("Code");
         final String description = Console.readLine("Description");
         final String version = Console.readLine("Version");
-        final boolean isPublic = true;
+        String publicInput = Console.readLine("Do you want to make this figure public? (yes/no)");
+        final boolean isPublic = publicInput.trim().equalsIgnoreCase("yes") || publicInput.trim().equalsIgnoreCase("y");
 
         try {
             controller.addFigure(code, description, categoryName, version, isPublic);

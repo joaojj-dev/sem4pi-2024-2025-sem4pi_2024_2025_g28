@@ -21,13 +21,14 @@ public class InMemoryFigureRepository extends InMemoryDomainRepository<Figure, L
 
     @Override
     public List<Figure> findAllActive() {
-        return StreamSupport.stream(match(Figure::isPublic).spliterator(), false)
+        return StreamSupport.stream(match(f -> f.isPublic() && !f.isDecommissioned()).spliterator(), false)
                 .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
     public List<Figure> searchFigures(String category, String keyword) {
         return StreamSupport.stream(findAll().spliterator(), false)
+                .filter(f -> !f.isDecommissioned())
                 .filter(f -> {
                     String normalizedKeyword = normalize(keyword);
                     return (normalizedKeyword.isBlank() ||
@@ -37,6 +38,15 @@ public class InMemoryFigureRepository extends InMemoryDomainRepository<Figure, L
                             normalize(f.version()).contains(normalizedKeyword));
                 })
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public boolean existsDuplicate(String categoryName, String code, String description, String version) {
+        return StreamSupport.stream(findAll().spliterator(), false)
+                .anyMatch(f -> f.categoryName().equals(categoryName)
+                        && f.code().toString().equals(code)
+                        && f.description().toString().equals(description)
+                        && f.version().equals(version));
     }
 
     private String normalize(String input) {

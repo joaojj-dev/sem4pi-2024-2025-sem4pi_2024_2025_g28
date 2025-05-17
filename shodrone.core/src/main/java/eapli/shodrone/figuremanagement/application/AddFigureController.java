@@ -18,6 +18,10 @@ public class AddFigureController {
             throw new IllegalArgumentException("Category is not active");
         }
 
+        if (figureRepository.existsDuplicate(categoryName, code, description, version)) {
+            throw new IllegalArgumentException("There is already created a figure with those data in Figure Catalogue! Please try again.");
+        }
+
         final var figure = new Figure(category, new Description(description), new Code(code), version);
         figure.setPublic(isPublic);
         return figureRepository.save(figure);
