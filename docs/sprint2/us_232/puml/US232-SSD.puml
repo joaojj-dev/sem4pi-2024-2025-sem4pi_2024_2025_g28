@@ -4,41 +4,24 @@ skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-title System Sequence Diagram (SSD) - US09 - Buy Locomotive
+title System Sequence Diagram (SSD) - US232 Search in the Figure Catalogue
 
 autonumber
 
-actor Player
+actor CRMCollaborator as CRM
 
 participant ":System" as System
 
-activate Player
+activate CRM
 
-    Player -> System: asks to buy a locomotive
+    CRM -> System: asks to search in the figure catalogue
     activate System
 
-        System --> Player: shows a list of scenarios and requests to select one
+        System --> CRM: requests keywords/data for search
     deactivate System
 
-        Player -> System: selects the scenario
+        CRM -> System: types the data
     activate System
 
-    System --> Player: shows a list of available locomotives and requests to select one
-deactivate System
-
-    Player -> System: selects one locomotive
-
-activate System
-
-    System --> Player: shows all data and request confirmation
-        deactivate System
-
-    Player -> System: confirms the selected data
-    activate System
-
-    System --> Player: displays operation success
-    deactivate System
-
-deactivate Player
-
+    System --> CRM: display the search results
 @enduml

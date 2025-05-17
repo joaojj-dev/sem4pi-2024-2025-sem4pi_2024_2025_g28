@@ -12,14 +12,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class DummyPasswordPolicy implements PasswordPolicy {
+class TemplatePasswordPolicy implements PasswordPolicy {
     @Override
     public boolean isSatisfiedBy(String rawPassword) {
         return true;
     }
 }
 
-class DummyPasswordEncoder implements PasswordEncoder {
+class TemplatePasswordEncoder implements PasswordEncoder {
     @Override
     public String encode(CharSequence rawPassword) {
         return rawPassword.toString();
@@ -33,8 +33,8 @@ class DummyPasswordEncoder implements PasswordEncoder {
 
 class FigureTest {
     private SystemUser userTemplate() {
-        PasswordPolicy policy = new DummyPasswordPolicy();
-        PasswordEncoder encoder = new DummyPasswordEncoder();
+        PasswordPolicy policy = new TemplatePasswordPolicy();
+        PasswordEncoder encoder = new TemplatePasswordEncoder();
         return new SystemUserBuilder(policy, encoder)
                 .withUsername("user1")
                 .withPassword("Password1")
