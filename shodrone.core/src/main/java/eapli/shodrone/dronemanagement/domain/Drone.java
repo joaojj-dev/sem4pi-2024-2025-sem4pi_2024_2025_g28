@@ -1,18 +1,22 @@
 package eapli.shodrone.dronemanagement.domain;
 
 import eapli.framework.domain.model.AggregateRoot;
-import jakarta.persistence.Column;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 
-public class Drone implements AggregateRoot<SerialNumber>, Serializable {
+@Entity
+public class Drone implements AggregateRoot<Integer>, Serializable {
     @Id
+    @GeneratedValue (strategy = GenerationType.AUTO)
+    private int DroneId;
+
     private final SerialNumber serialNumber;
-    @Column
+
     private final Status status;
-    @JoinColumn
+
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn (name = "DroneModelId")
     private final DroneModel droneModel;
     
     Drone(SerialNumber serialNumber, Status status, DroneModel droneModel) {
@@ -20,6 +24,16 @@ public class Drone implements AggregateRoot<SerialNumber>, Serializable {
         this.status = status;
         this.droneModel = droneModel;
     }
+
+    public Drone() {
+        serialNumber = new SerialNumber();
+        status = null;
+        droneModel = new DroneModel();
+    }
+
+    public SerialNumber serialNumber() {
+        return serialNumber;
+    };
 
     @Override
     public String toString() {
@@ -40,7 +54,7 @@ public class Drone implements AggregateRoot<SerialNumber>, Serializable {
     }
 
     @Override
-    public SerialNumber identity() {
-        return this.serialNumber;
+    public Integer identity() {
+        return this.DroneId;
     }
 }

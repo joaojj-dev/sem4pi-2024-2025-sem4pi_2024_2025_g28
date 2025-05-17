@@ -22,6 +22,8 @@ package eapli.shodrone.persistence.impl.inmemory;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
+import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
+import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import persistence.RepositoryFactory;
@@ -101,6 +103,16 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 	@Override
 	public FigureRepository figures() {
 		return new InMemoryFigureRepository();
+	}
+
+	@Override
+	public DroneModelRepository droneModels() {
+		return null;
+	}
+
+	@Override
+	public DroneRepository drones() {
+		return new InMemoryDroneRepository();
 	}
 
 	@Override

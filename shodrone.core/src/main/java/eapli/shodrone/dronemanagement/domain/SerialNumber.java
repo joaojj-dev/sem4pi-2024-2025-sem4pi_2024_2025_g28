@@ -1,11 +1,18 @@
 package eapli.shodrone.dronemanagement.domain;
 
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class SerialNumber implements Comparable<SerialNumber> {
 
     private final String serialNumber;
 
     SerialNumber(String serialNumber) {
         this.serialNumber = serialNumber;
+    }
+
+    public SerialNumber() {
+        serialNumber = "";
     }
 
     @Override

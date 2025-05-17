@@ -13,6 +13,8 @@
     <class>eapli.shodrone.utentemanagement.domain.Utente</class>
     <class>eapli.shodrone.customermanagement.domain.Customer</class>
     <class>eapli.shodrone.figuremanagement.domain.Figure</class>
+    <class>eapli.shodrone.dronemanagement.domain.Drone</class>
+    <class>eapli.shodrone.dronemanagement.domain.DroneModel</class>
     <class>utentemanagement.domain.SignupRequest</class>
     <class>eapli.shodrone.figuremanagement.domain.Category</class>
     <class>eapli.shodrone.customermanagement.domain.ShowRequest</class>

@@ -1,11 +1,18 @@
 package eapli.shodrone.dronemanagement.domain;
 
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class ModelName implements Comparable<ModelName> {
 
     private final String modelName;
 
     ModelName(String modelName) {
         this.modelName = modelName;
+    }
+
+    public ModelName() {
+        modelName = "";
     }
 
     @Override

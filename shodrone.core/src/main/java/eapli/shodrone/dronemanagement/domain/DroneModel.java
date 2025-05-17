@@ -1,21 +1,22 @@
 package eapli.shodrone.dronemanagement.domain;
 
 import eapli.framework.domain.model.AggregateRoot;
-import jakarta.persistence.Column;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 
-public class DroneModel implements AggregateRoot<ModelName>, Serializable {
+@Entity
+public class DroneModel implements AggregateRoot<Integer>, Serializable {
 
     @Id
-    private int id;
-    @Column
-    private final Manufacturer manufacturer;
-    @Column
-    private final ModelName modelName;
-    @Column
-    private final ProgrammingLanguage programmingLanguage;
+    @GeneratedValue (strategy = GenerationType.AUTO)
+    private int DroneModelId;
+
+    private ModelName modelName;
+
+    private Manufacturer manufacturer;
+
+    private ProgrammingLanguage programmingLanguage;
 
     DroneModel(Manufacturer manufacturer, ModelName modelName, ProgrammingLanguage language) {
         this.manufacturer = manufacturer;
@@ -23,13 +24,24 @@ public class DroneModel implements AggregateRoot<ModelName>, Serializable {
         this.programmingLanguage = language;
     }
 
-    @Override
-    public boolean sameAs(Object other) {
-        return false;
+    public DroneModel() {
+        this.modelName = new ModelName();
+        this.manufacturer = new Manufacturer();
+        this.programmingLanguage = new ProgrammingLanguage();
     }
 
     @Override
-    public ModelName identity() {
-        return null;
+    public boolean sameAs(Object other) {
+
+        return false;
+    }
+
+    public ModelName Name() {
+        return modelName;
+    }
+
+    @Override
+    public Integer identity() {
+        return this.DroneModelId;
     }
 }
