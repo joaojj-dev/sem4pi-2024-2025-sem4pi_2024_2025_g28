@@ -4,41 +4,36 @@ skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-title System Sequence Diagram (SSD) - US09 - Buy Locomotive
+title System Sequence Diagram (SSD) - US233 - Add Figure to the Catalogue
 
 autonumber
 
-actor Player
+actor ShowDesigner as SHD
 
 participant ":System" as System
 
-activate Player
+activate SHD
 
-    Player -> System: asks to buy a locomotive
+    SHD -> System : asks to add figure to the catalogue
     activate System
 
-        System --> Player: shows a list of scenarios and requests to select one
+        System --> SHD : requests data (category, description, code, version)
     deactivate System
 
-        Player -> System: selects the scenario
+    SHD -> System : types figure data
+
     activate System
 
-    System --> Player: shows a list of available locomotives and requests to select one
-deactivate System
+        alt Figure is Public (isPublic == true)
+            System -> System : create Figure without customer assigned
+            System -> System : add the active figure to the catalogue
+        else Figure is Private (isPublic == false)
+            System -> System : create a picture including details of the customer who ordered the Figure
+            System -> System : add the private figure to the catalogue
+        end
 
-    Player -> System: selects one locomotive
-
-activate System
-
-    System --> Player: shows all data and request confirmation
-        deactivate System
-
-    Player -> System: confirms the selected data
-    activate System
-
-    System --> Player: displays operation success
+        System --> SHD : creates the new figure in the catalogue and display its details
     deactivate System
 
-deactivate Player
 
 @enduml
