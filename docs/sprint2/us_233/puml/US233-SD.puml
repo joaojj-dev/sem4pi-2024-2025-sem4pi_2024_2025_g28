@@ -11,8 +11,6 @@ actor "ShowDesigner" as SHD
 participant "<<presentation>>\nAddFigureUI" as UI
 participant "<<application>>\nAddFigureController" as CTRL
 participant "<<domain>>\nFigure" as Figure
-participant "<<domain>>\nCategory" as Category
-participant "<<domain>>\nCustomer" as Customer
 participant "<<persistence>>\nPersistenceContext" as Persistence
 participant "<<repository>>\nFigureRepository" as FigureRepo
 participant "<<repository>>\nCategoryRepository" as CategoryRepo

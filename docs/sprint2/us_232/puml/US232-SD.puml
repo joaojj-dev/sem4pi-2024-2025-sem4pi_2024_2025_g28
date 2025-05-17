@@ -1,0 +1,42 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US232 - Search in the Figure Catalogue
+
+autonumber
+
+actor "CRMCollaborator" as CRM
+participant "<<presentation>>\nSearchFigureUI" as UI
+participant "<<application>>\nSearchFigureController" as CTRL
+participant "<<repository>>\nFigureRepository" as FigureRepo
+
+activate CRM
+
+    CRM -> UI : asks to search in the figure catalogue
+    activate UI
+
+    UI -> CRM : requests keywords/data for search
+    deactivate UI
+    CRM -> UI : types the data
+    activate UI
+    UI -> CTRL : searchFigures(data)
+    activate CTRL
+
+        CTRL -> FigureRepo : searchFigures(data)
+        activate FigureRepo
+
+        FigureRepo --> CTRL : list of Figures
+        deactivate FigureRepo
+
+    CTRL --> UI : list of Figures
+    deactivate CTRL
+
+    UI -> UI : filter decommissioned figures (isDecommissioned == false)
+    UI --> CRM : display the search results
+
+deactivate UI
+deactivate CRM
+
+@enduml

@@ -29,7 +29,11 @@ Diogo Pereira
 
 # 3. Design
 
-## 3.1 Tests
+## 3.1 Sequence Diagram (SD)
+
+![Sequence Diagram](svg/US232-SD.svg)
+
+## 3.2 Tests
 
 ```java
 class FigureTest {
