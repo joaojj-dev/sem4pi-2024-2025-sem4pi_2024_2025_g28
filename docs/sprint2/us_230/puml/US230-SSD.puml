@@ -1,0 +1,61 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US230 - Register ShowRequest
+
+autonumber
+
+actor CRM_Colaborattor
+participant ":System" as System
+
+activate CRM_Colaborattor
+    CRM_Colaborattor -> System : requests to register a new ShowRequest
+    activate System
+
+        System --> CRM_Colaborattor : requests customer selection
+        CRM_Colaborattor -> System : selects a customer
+
+        System --> CRM_Colaborattor : requests ShowRequest details
+
+    deactivate System
+    CRM_Colaborattor -> System : provides ShowRequest details
+    activate System
+
+        System --> CRM_Colaborattor : confirms ShowRequest registration success
+        deactivate System
+
+deactivate CRM_Colaborattor
+
+@enduml@startuml
+       skinparam monochrome true
+       skinparam packageStyle rectangle
+       skinparam shadowing false
+
+       title System Sequence Diagram (SSD) - US230 - Register ShowRequest
+
+       autonumber
+
+       actor CRM_Colaborattor
+       participant ":System" as System
+
+       activate CRM_Colaborattor
+           CRM_Colaborattor -> System : requests to register a new ShowRequest
+           activate System
+
+               System --> CRM_Colaborattor : requests customer selection
+               CRM_Colaborattor -> System : selects a customer
+
+               System --> CRM_Colaborattor : requests ShowRequest details
+
+           deactivate System
+           CRM_Colaborattor -> System : provides ShowRequest details
+           activate System
+
+               System --> CRM_Colaborattor : confirms ShowRequest registration success
+               deactivate System
+
+       deactivate CRM_Colaborattor
+
+       @enduml

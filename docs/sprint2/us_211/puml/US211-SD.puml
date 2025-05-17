@@ -1,0 +1,81 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US211 - Register User
+
+autonumber
+
+actor "Admin" as Admin
+participant "<<presentation>>\nAddUserUI" as UI
+participant "<<application>>\nAddUserController" as CTRL
+participant "<<builder>>\nUserBuilder" as Builder
+participant "<<domain>>\nUser" as User
+participant "<<persistence>>\nPersistenceContext" as Persistence
+participant "<<factory>>\nRepositoryFactory" as Factory
+database "<<repository>>\nUserRepository" as UserRepository
+
+
+activate Admin
+
+    Admin -> UI : asks to add user
+    activate UI
+
+    UI -> CTRL : create
+
+        UI --> Admin : requests data (username, password,\n firstName, lastName, email)
+    deactivate UI
+
+    Admin->UI: type data (username, password,\n firstName, lastName, email)
+    activate UI
+
+    loop option != 0
+        UI --> Admin : show list of roles types
+    deactivate UI
+
+    Admin -> UI : select role type
+    activate UI
+    end loop
+
+        UI -> CTRL : addUser(username, password,\n firstName, lastName, email)
+        activate CTRL
+
+        CTRL -> Builder : create
+        CTRL -> Builder : setUsername(username)
+
+        CTRL -> Builder : createUser()
+        activate Builder
+
+            Builder -> User : create(username, password,\n firstName, lastName, email)
+            activate User
+
+            User -> Builder : user
+            deactivate User
+
+        Builder -> CTRL : user
+        deactivate Builder
+
+    CTRL -> Persistence : repositories()
+    activate Persistence
+
+        Persistence -> Factory : create
+        Persistence -> CTRL : factory
+        deactivate Persistence
+
+    CTRL -> Factory : users()
+    activate Factory
+
+        Factory -> UserRepository : create
+        Factory -> CTRL : repository
+        deactivate Factory
+
+    CTRL -> UserRepository : save(user)
+
+    CTRL -> UI : user
+    deactivate CTRL
+
+    UI --> Admin : displays user info
+    deactivate UI
+
+@enduml

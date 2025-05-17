@@ -5,18 +5,22 @@ import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import persistence.PersistenceContext;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class DecommissionFigureController {
     private final FigureRepository figureRepository = PersistenceContext.repositories().figures();
 
     public List<Figure> searchFigures(String keyword) {
-        return figureRepository.searchFigures(null, keyword);
+        return figureRepository.searchFigures(null, keyword)
+                .stream()
+                .filter(f -> !f.isDecommissioned())
+                .collect(Collectors.toList());
     }
 
-    public void decommissionFigure(String categoryName) {
-        Figure figure = figureRepository.ofIdentity(categoryName)
-                .orElseThrow(() -> new IllegalArgumentException("Figura não encontrada"));
-        figure.setPublic(false);
+    public void decommissionFigure(Long figureId) {
+        Figure figure = figureRepository.ofIdentity(figureId)
+                .orElseThrow(() -> new IllegalArgumentException("Figure not found."));
+        figure.decommission();
         figureRepository.save(figure);
     }
 }

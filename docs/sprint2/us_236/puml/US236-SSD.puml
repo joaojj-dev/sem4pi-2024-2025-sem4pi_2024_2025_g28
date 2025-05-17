@@ -1,0 +1,34 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US236 - Edit Show Requests
+
+autonumber
+
+actor CRM_Colaborattor
+participant ":System" as System
+
+activate CRM_Colaborattor
+    CRM_Colaborattor -> System : requests to list all ShowRequests of a client
+    activate System
+
+        System --> CRM_Colaborattor : requests customer selection
+        CRM_Colaborattor -> System : selects a customer
+
+        System --> CRM_Colaborattor : provides list of ShowRequests with status
+
+    deactivate System
+    CRM_Colaborattor -> System : selects a ShowRequest to edit
+    activate System
+
+        System --> CRM_Colaborattor : checks if ShowRequest has no proposal
+        CRM_Colaborattor -> System : provides updated ShowRequest details
+
+        System --> CRM_Colaborattor : confirms ShowRequest update success
+        deactivate System
+
+deactivate CRM_Colaborattor
+
+@enduml

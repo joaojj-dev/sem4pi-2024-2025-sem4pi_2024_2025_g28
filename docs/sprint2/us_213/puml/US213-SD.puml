@@ -1,0 +1,61 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US213 - List Users
+
+autonumber
+
+actor "Admin" as Admin
+participant "ListUsersUI" as UI
+participant "ListUsersController" as CTRL
+participant "PersistenceContext" as Persistence
+participant "AppSettings" as AppSettings
+participant "RepositoryFactory" as Factory
+database "UserRepository" as UserRepository
+
+activate Admin
+Admin -> UI : asks to list all users\nshow()
+    activate UI
+    UI -> UI : doShow()
+
+        UI -> CTRL : listUsers()
+        activate CTRL
+
+            CTRL -> Persistence : repositories()
+            activate Persistence
+
+                Persistence -> AppSettings : instance()
+                Persistence -> AppSettings : getRepositoryFactory()
+                deactivate Persistence
+                activate AppSettings
+
+                    AppSettings -> Factory : create()
+                    activate Factory
+
+                    Factory --> AppSettings
+                    deactivate Factory
+
+                AppSettings --> CTRL : repositoryFactory
+                deactivate AppSettings
+
+                    CTRL -> Factory : users()
+                    activate Factory
+
+                    Factory -> UserRepository : create()
+
+                    Factory --> CTRL : userRepository
+                    deactivate Factory
+
+                CTRL -> UserRepository : list = all()
+                activate UserRepository
+
+                UserRepository --> CTRL : listUsers
+                deactivate UserRepository
+
+        CTRL --> UI : listUsers
+    UI --> Admin : display users list
+    deactivate UI
+
+@enduml

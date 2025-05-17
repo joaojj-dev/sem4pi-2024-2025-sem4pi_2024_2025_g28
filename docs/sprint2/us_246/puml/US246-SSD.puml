@@ -1,0 +1,36 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US246 - Edit Figure Category
+
+autonumber
+
+actor CRMColaborattor
+participant ":System" as System
+
+activate CRMColaborattor
+
+    CRMColaborattor -> System: requests to edit a category
+    activate System
+
+        System --> CRMColaborattor: shows list of inactive categories
+    deactivate System
+
+    CRMColaborattor -> System: selects category to edit
+    activate System
+
+        System --> CRMColaborattor: requests new name for category
+    deactivate System
+
+    CRMColaborattor -> System: inputs new name
+    activate System
+
+        System --> CRMColaborattor: confirms successful edit
+    deactivate System
+
+deactivate CRMColaborattor
+
+@enduml

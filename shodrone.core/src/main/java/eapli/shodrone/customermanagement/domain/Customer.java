@@ -41,6 +41,15 @@ public class Customer implements AggregateRoot<VatNumber>, Serializable {
         this.phoneNumber = phoneNumber;
     }
 
+    // Constructor created for testing purposes
+    public Customer(final String name, final String email) {
+        Preconditions.noneNull(name, email, "Name and email must not be null");
+        this.name = Designation.valueOf(name);
+        this.vatNumber = new VatNumber("000000000"); // Valor padrão ou ajuste conforme necessário
+        this.address = new Address("Default Street", "0000-000"); // Valor padrão ou ajuste conforme necessário
+        this.status = CustomerStatus.valueOf("ACTIVE"); // Status padrão
+        this.phoneNumber = new PhoneNumber("913223309"); // Valor padrão ou ajuste conforme necessário
+    }
 
     protected Customer() {}
 
