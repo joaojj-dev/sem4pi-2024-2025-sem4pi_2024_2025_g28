@@ -7,7 +7,7 @@ public class ProgrammingLanguage {
 
     private final String programmingLanguage;
 
-    ProgrammingLanguage(String programmingLanguage) {
+    public ProgrammingLanguage(String programmingLanguage) {
         this.programmingLanguage = programmingLanguage;
     }
 

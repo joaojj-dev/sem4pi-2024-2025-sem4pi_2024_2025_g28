@@ -7,7 +7,7 @@ public class SerialNumber implements Comparable<SerialNumber> {
 
     private final String serialNumber;
 
-    SerialNumber(String serialNumber) {
+    public SerialNumber(String serialNumber) {
         this.serialNumber = serialNumber;
     }
 

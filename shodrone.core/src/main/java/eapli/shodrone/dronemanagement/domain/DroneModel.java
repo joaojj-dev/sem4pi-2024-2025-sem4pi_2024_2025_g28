@@ -18,7 +18,7 @@ public class DroneModel implements AggregateRoot<Integer>, Serializable {
 
     private ProgrammingLanguage programmingLanguage;
 
-    DroneModel(Manufacturer manufacturer, ModelName modelName, ProgrammingLanguage language) {
+    public DroneModel(Manufacturer manufacturer, ModelName modelName, ProgrammingLanguage language) {
         this.manufacturer = manufacturer;
         this.modelName = modelName;
         this.programmingLanguage = language;

@@ -19,7 +19,7 @@ public class Drone implements AggregateRoot<Integer>, Serializable {
     @JoinColumn (name = "DroneModelId")
     private final DroneModel droneModel;
     
-    Drone(SerialNumber serialNumber, Status status, DroneModel droneModel) {
+    public Drone(SerialNumber serialNumber, Status status, DroneModel droneModel) {
         this.serialNumber = serialNumber;
         this.status = status;
         this.droneModel = droneModel;

@@ -6,7 +6,7 @@ import jakarta.persistence.Embeddable;
 public class Manufacturer {
     private final String manufacturerName;
 
-    Manufacturer(String manufacturerName) {
+    public Manufacturer(String manufacturerName) {
         this.manufacturerName = manufacturerName;
     }
 

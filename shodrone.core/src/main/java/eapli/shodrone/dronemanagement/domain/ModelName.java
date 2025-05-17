@@ -7,7 +7,7 @@ public class ModelName implements Comparable<ModelName> {
 
     private final String modelName;
 
-    ModelName(String modelName) {
+    public ModelName(String modelName) {
         this.modelName = modelName;
     }
 
