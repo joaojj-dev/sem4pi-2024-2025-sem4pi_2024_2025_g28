@@ -19,6 +19,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package persistence;
+import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
+import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
@@ -94,6 +96,10 @@ public interface RepositoryFactory {
     CategoryRepository categories();
 
     FigureRepository figures();
+
+    public DroneModelRepository droneModels();
+
+    public DroneRepository drones();
 
     ShowRequestRepository showRequests();
 }

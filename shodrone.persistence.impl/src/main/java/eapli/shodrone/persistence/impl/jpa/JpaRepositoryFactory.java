@@ -19,6 +19,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package eapli.shodrone.persistence.impl.jpa;
+import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
+import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import eapli.shodrone.persistence.impl.jpa.JpaCategoryRepository;
@@ -90,6 +92,16 @@ public class JpaRepositoryFactory implements RepositoryFactory {
     @Override
     public FigureRepository figures() {
         return new JpaFigureRepository(Application.settings().getPersistenceUnitName());
+    }
+
+    @Override
+    public DroneModelRepository droneModels() {
+        return null;
+    }
+
+    @Override
+    public DroneRepository drones() {
+        return new JpaDroneRepository(Application.settings().getPersistenceUnitName());
     }
 
     @Override

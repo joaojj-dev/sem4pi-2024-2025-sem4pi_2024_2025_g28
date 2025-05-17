@@ -1,4 +1,4 @@
 package eapli.shodrone.dronemanagement.application;
 
-public class DroneModelService {
+public class AddDroneController {
 }
