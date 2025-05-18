@@ -3,122 +3,40 @@ skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-title Sequence Diagram (SD) - US09 - Buy Locomotive
+title Sequence Diagram (SD) - US232 - Search in the Figure Catalogue
 
 autonumber
 
-actor "Player" as Player
-participant ":BuyLocomotiveUI" as UI
-participant ":BuyLocomotiveController" as CTRL
-participant ":Repositories" as RepositorySingleton
-participant "repositories\n:Repositories" as PLAT
-participant "locomotiveRepository\n:LocomotiveRepository" as LCTR
-participant "scenarioRepository\n:ScenarioRepository" as SR
-participant "locomotive\n:Locomotive" as LCT
+actor "CRMCollaborator" as CRM
+participant "<<presentation>>\nSearchFigureUI" as UI
+participant "<<application>>\nSearchFigureController" as CTRL
+participant "<<repository>>\nFigureRepository" as FigureRepo
 
-activate Player
+activate CRM
 
-    Player -> UI : asks to buy a locomotive
+    CRM -> UI : asks to search in the figure catalogue
     activate UI
 
-        UI -> CTRL : getScenariosList()
-        activate CTRL
-
-            CTRL -> RepositorySingleton : getInstance()
-            activate RepositorySingleton
-
-            RepositorySingleton --> CTRL : repositories
-            deactivate RepositorySingleton
-
-            CTRL -> PLAT : getScenarioRepository()
-            activate PLAT
-
-            PLAT --> CTRL : scenarioRepository
-            deactivate PLAT
-
-            CTRL -> SR : getScenariosList()
-            activate SR
-
-            SR --> CTRL : scenariosList
-            deactivate SR
-
-        CTRL --> UI : scenariosList
-        deactivate CTRL
-
-    UI --> Player : shows a list of scenarios and requests to select one
+    UI -> CRM : requests keywords/data for search
     deactivate UI
-
-    Player -> UI : selects the scenario
+    CRM -> UI : types the data
     activate UI
+    UI -> CTRL : searchFigures(data)
+    activate CTRL
 
-        UI -> CTRL : getLocomotivesList()
-        activate CTRL
+        CTRL -> FigureRepo : searchFigures(data)
+        activate FigureRepo
 
-            CTRL -> RepositorySingleton : getInstance()
-            activate RepositorySingleton
+        FigureRepo --> CTRL : list of Figures
+        deactivate FigureRepo
 
-            RepositorySingleton --> CTRL : repositories
-            deactivate RepositorySingleton
+    CTRL --> UI : list of Figures
+    deactivate CTRL
 
-            CTRL -> PLAT : getLocomotiveRepository()
-            activate PLAT
+    UI -> UI : filter decommissioned figures (isDecommissioned == false)
+    UI --> CRM : display the search results
 
-            PLAT --> CTRL : stationRepository
-            deactivate PLAT
+deactivate UI
+deactivate CRM
 
-            CTRL -> LCTR : getLocomotivesList()
-            activate LCTR
-
-            LCTR --> CTRL : locomotivesList
-            deactivate LCTR
-
-        CTRL --> UI : locomotivesList
-        deactivate CTRL
-
-    UI --> Player : shows a list of available locomotives and requests to select one
-    deactivate UI
-
-    Player -> UI : selects one locomotive
-    activate UI
-
-        UI -> CTRL : validateLocomotive(locomotive)
-        activate CTRL
-
-            CTRL -> RepositorySingleton : getInstance()
-            activate RepositorySingleton
-
-            RepositorySingleton --> CTRL : repositories
-            deactivate RepositorySingleton
-
-            CTRL -> PLAT : getLocomotiveRepository()
-            activate PLAT
-
-            PLAT --> CTRL : locomotiveRepository
-            deactivate PLAT
-
-            CTRL -> LCTR : getLocomotive(locomotive)
-            activate LCTR
-
-                LCTR -> LCT ** : validateLocomotive(locomotive)
-                activate LCT
-
-                    LCT -> LCT : validateLocomotive(locomotive)
-
-                LCT --> LCTR : locomotive
-                deactivate LCT
-
-            LCTR --> CTRL : locomotive
-            deactivate LCTR
-
-        CTRL --> UI : locomotive
-        deactivate CTRL
-
-    UI --> Player : shows all data and request confirmation
-
-    Player -> UI : confirms the selected data
-
-    UI --> Player : displays operation success
-    deactivate UI
-
-deactivate Player
 @enduml

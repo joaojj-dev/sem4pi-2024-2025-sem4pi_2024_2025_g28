@@ -1,5 +1,7 @@
 package eapli.shodrone.figuremanagement.application;
 
+import eapli.framework.infrastructure.authz.application.AuthzRegistry;
+import eapli.framework.infrastructure.authz.domain.model.SystemUser;
 import eapli.shodrone.figuremanagement.domain.*;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
@@ -23,7 +25,11 @@ public class AddFigureController {
             throw new IllegalArgumentException("There is already created a figure with those data in Figure Catalogue! Please try again.");
         }
 
-        final var figure = new Figure(category, new Description(description), new Code(code), version, isPublic, customer);
+        SystemUser currentUser = AuthzRegistry.authorizationService().session()
+                .orElseThrow(() -> new IllegalStateException("No authenticated user"))
+                .authenticatedUser();
+
+        final var figure = new Figure(category, new Description(description), new Code(code), version, isPublic, customer, currentUser);
         return figureRepository.save(figure);
     }
 }

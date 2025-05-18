@@ -23,6 +23,7 @@ _Any specifications for now._
 
 ## 3.1.1 Sequence Diagram (SD)
 
+![US212-SD](svg/US212-SD.svg)
 
 ## 3.2. Class Diagram
 

@@ -5,7 +5,6 @@
 
 US232 - As CRM Collaborator, I want to search the figure catalogue by category and/or keyword. The search should ignore accents and shouldn’t be case sensitive.
 
-
 ### 1.1 Specifications and feedback from client
 
 > **Question:** Boa noite cliente, "US 232 Search Figure catalogue As CRM Collaborator, I want to search the figure catalogue by category and/or keyword."- Podemos considerar que o conceito "Category" existem em um "catalogo", podendo assim ser selecionadas?- No que toca a "Keyword", estas podem ser livres, ou seja, é um valor introduzido pelo utilizador?
@@ -13,111 +12,120 @@ Cumprimentos, Grupo 41
 >
 > **Answer:** Boa tarde, 1. Sim 2. Sim. A comparação não deve ser case sensitive e deve ignorar acentos. Cumprimentos, Angelo Martins
 
+> **Question:** Boa tarde, Na US232, é pedido a pesquisa no catálogo de figuras. A minha pergunta é se o cliente apenas quer que sejam apresentadas as figuras públicas ou também as exclusivas, por exemplo com o nome do customer nesse caso. Obrigado,
+Diogo Pereira
+>
+> **Answer:** Bom dia, Pode mostrar todas, claro que assinalando as que são exclusivas. Cumprimentos, Angelo Martins
+
 # 2. Analysis
 
 ## 2.1 Excerpt from Domain Model
 
-<!-- ![DM_Show_Open_Client_Open_Orders.svg](DM_Show_Client_Open_Orders.svg) -->
+![Domain Model](svg/US232-DM.svg)
 
 ## 2.2 System Sequence Diagram (SSD)
 
-<!-- ![SSD_Show_Open_Client_Open_Orders.svg](SSD_Show_Client_Open_Orders.svg) -->
+![System Sequence Diagram](svg/US232-SSD.svg)
 
 # 3. Design
 
-Nesta secção a equipa deve descrever o design adotado para satisfazer a funcionalidade. Entre outros, a equipa deve apresentar diagrama(s) de realização da funcionalidade, diagrama(s) de classes, identificação de padrões aplicados e quais foram os principais testes especificados para validar a funcionalidade.
+## 3.1 Sequence Diagram (SD)
 
-Para além das secções sugeridas, podem ser incluídas outras.
+![Sequence Diagram](svg/US232-SD.svg)
 
-## 3.1. Rationale
+## 3.2 Tests
 
-## 3.1.1 Sequence Diagram (SD)
+```java
+class FigureTest {
+    private SystemUser userTemplate() {
+        PasswordPolicy policy = new TemplatePasswordPolicy();
+        PasswordEncoder encoder = new TemplatePasswordEncoder();
+        return new SystemUserBuilder(policy, encoder)
+                .withUsername("user1")
+                .withPassword("Password1")
+                .withName("User", "Test")
+                .withEmail("user@test.com")
+                .build();
+    }
 
-<!-- ![SD_Show_Open_Client_Open_Orders.svg](SD_Show_Client_Open_Orders.svg) -->
-
-## 3.2. Class Diagram
-
-<!-- ![CD_Show_Open_Client_Open_Orders.svg](CD_Show_Client_Open_Orders.svg) -->
-
-## 3.3. Applied Patterns
-Nesta secção deve apresentar e explicar quais e como foram os padrões de design aplicados e as melhores práticas.
-### Creator
-
-### Repository
-
-### Factory
-
-### Information Expert
-
-## 3.4. Tests
-Nesta secção deve sistematizar como os testes foram concebidos para permitir uma correta aferição da satisfação dos requisitos.
-
-**Test 1:** getter of agvID
+    private Customer customerTemplate() {
+        return new Customer(
+                Designation.valueOf("customer n1"),
+                new VatNumber("123456789"),
+                new Address("Test Street", "4000-000"),
+                CustomerStatus.valueOf("CREATED"),
+                new PhoneNumber("962345678")
+        );
+    }
 
     @Test
-    public void getAgvID() {
-        Assert.assertEquals(Long.valueOf(1234), agv.getAgvID());
+    void testValidFigureCreationPublic() {
+        Category cat = new Category("cat");
+        Description desc = new Description("desc");
+        Code code = new Code("c1");
+        SystemUser user = userTemplate();
+        Figure f = new Figure(cat, desc, code, "v1", true, null, user);
+        assertEquals("cat", f.categoryName());
+        assertEquals(desc, f.description());
+        assertEquals(code, f.code());
+        assertEquals("v1", f.version());
+        assertTrue(f.isPublic());
+        assertNull(f.customer());
+        assertEquals(user, f.createdBy());
     }
-
-**Test 2:** getter of autonomyStatus
 
     @Test
-    public void getAutonomyStatus() {
-        Assert.assertEquals(new AutonomyStatus("2h"), agv.getAutonomyStatus());
+    void testValidFigureCreationPrivate() {
+        Category cat = new Category("cat");
+        Description desc = new Description("desc");
+        Code code = new Code("c1");
+        SystemUser user = userTemplate();
+        Customer customer = customerTemplate();
+        Figure f = new Figure(cat, desc, code, "v1", false, customer, user);
+        assertEquals("cat", f.categoryName());
+        assertEquals(desc, f.description());
+        assertEquals(code, f.code());
+        assertEquals("v1", f.version());
+        assertFalse(f.isPublic());
+        assertEquals(customer, f.customer());
+        assertEquals(user, f.createdBy());
     }
-
-**Test 3:** getter of taskStatus
 
     @Test
-    public void getTaskStatus() {
-        Assert.assertEquals(new TaskStatus("free"), agv.getTaskStatus());
+    void testSetAndIsPublic() {
+        Category cat = new Category("cat");
+        SystemUser user = userTemplate();
+        Customer customer = customerTemplate();
+        Figure f = new Figure(cat, new Description("desc"), new Code("c1"), "v1", false, customer, user);
+        f.setPublic(true);
+        assertTrue(f.isPublic());
+        f.setPublic(false);
+        assertFalse(f.isPublic());
     }
-
-**Test 4:** getter of agvDock
 
     @Test
-    public void getAgvDock() {
-        Assert.assertEquals(new AgvDock("165", beginSquare, endSquare, depthSquare, accessibility), agv.getAgvDock());
+    void testEqualsAndHashCode() {
+        Category cat = new Category("cat");
+        SystemUser user = userTemplate();
+        Customer customer = customerTemplate();
+        Figure f1 = new Figure(cat, new Description("desc"), new Code("c1"), "v1", false, customer, user);
+        Figure f2 = f1;
+        assertEquals(f1, f2);
+        assertEquals(f1.hashCode(), f2.hashCode());
     }
 
-# 4. Implementação
-Nesta secção a equipa deve providenciar, se necessário, algumas evidências de que a implementação está em conformidade com o design efetuado. Para além disso, deve mencionar/descrever a existência de outros ficheiros (e.g. de configuração) relevantes e destacar commits relevantes;
-
-## Classe ViewClientOpenOrdersController
-
-```
-    public Iterable<OrderDTO> allOpenOrders(){
-        return service.allOpenOrders(authz.session().get().authenticatedUser().email().toString());
+    @Test
+    void testFigureCreationWithNullArgumentsThrows() {
+        Category cat = new Category("cat");
+        Description desc = new Description("desc");
+        Code code = new Code("c1");
+        SystemUser user = userTemplate();
+        assertThrows(IllegalArgumentException.class, () -> new Figure(null, desc, code, "v1", true, null, user));
+        assertThrows(IllegalArgumentException.class, () -> new Figure(cat, null, code, "v1", true, null, user));
+        assertThrows(IllegalArgumentException.class, () -> new Figure(cat, desc, null, "v1", true, null, user));
+        assertThrows(IllegalArgumentException.class, () -> new Figure(cat, desc, code, null, true, null, user));
+        assertThrows(IllegalArgumentException.class, () -> new Figure(cat, desc, code, "v1", true, null, null));
+        assertThrows(IllegalArgumentException.class, () -> new Figure(cat, desc, code, "v1", false, null, user));
     }
+}
 ```
-
-## Classe ViewClientOpenOrdersUI
-
-```
-    protected boolean doShow() {
-        Iterable<OrderDTO> openOrders = controller.allOpenOrders();
-
-        System.out.println("These are your open orders: \n");
-
-        for(OrderDTO openOrder : openOrders){
-            System.out.printf("Order: %d \nStatus: %s\n\n", openOrder.orderId(), openOrder.status());
-        }
-
-        return false;
-    }
-```
-
-
-
-
-# 5. Integração/Demonstração
-
-Nesta secção a equipa deve descrever os esforços realizados no sentido de integrar a funcionalidade desenvolvida com as restantes funcionalidades do sistema.
-
-A US foi implementada na sua totalidade, reutilizando métodos da Framework na UI de forma a tornar o código mais compacto, assim como a reutilizar métodos já anteriormente utilizados em US's de Sprints anterios, tal como o findOrdersByStatus(status) de forma a evitar duplicação de código.
-
-# 6. Observações
-
-Nesta secção sugere-se que a equipa apresente uma perspetiva critica sobre o trabalho desenvolvido apontando, por exemplo, outras alternativas e ou trabalhos futuros relacionados.
-
-Fez-se uso de DTO, de forma a que objetos de domínio não contactem diretamente com a UI, respeitando as boas práticas OO.
