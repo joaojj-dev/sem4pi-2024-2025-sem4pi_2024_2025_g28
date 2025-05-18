@@ -1,6 +1,6 @@
 package eapli.shodrone.drones.domain;
 
-import eapli.shodrone.dronemanagement.domain.ProgrammingLanguage;
+import eapli.shodrone.dronemanagement.domain.Manufacturer;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -8,14 +8,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ManufacturerTest {
     @Test
-    void ensureValidProgrammingLanguageIsAccepted() {
-        ProgrammingLanguage serialNumber = new ProgrammingLanguage("Shodrone");
+    void ensureValidManufacturerTestIsAccepted() {
+        Manufacturer serialNumber = new Manufacturer("Shodrone");
         assertEquals("Shodrone", serialNumber.toString());
     }
 
     @Test
-    void ensureInvalidProgrammingLanguageThrowsException() {
-        assertThrows(IllegalArgumentException.class, () -> new ProgrammingLanguage(""));
-        assertThrows(IllegalArgumentException.class, () -> new ProgrammingLanguage(null));
+    void ensureInvalidManufacturerTestThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> new Manufacturer(""));
+        assertThrows(IllegalArgumentException.class, () -> new Manufacturer(null));
     }
 }
