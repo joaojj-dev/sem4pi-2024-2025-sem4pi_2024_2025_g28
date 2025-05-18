@@ -1,0 +1,30 @@
+@startuml
+package "Drone Model Aggregate" {
+    entity Model <<entity, root>>
+    class Name <<value>>
+    class Manufacturer <<value>>
+    class ProgrammingLanguage <<value>>
+
+    Model "1" --> "1" Name : has >
+    Model "1" --> "1" Manufacturer : has >
+    Model "1" --> "1" ProgrammingLanguage : has >
+}
+
+package "Drone Aggregate" {
+
+    entity Drone <<entity, root>>
+    class SerialNumber <<value>>
+    enum Status <<value>> {
+        active
+        underMaintenance
+        broken
+        removed
+    }
+
+    Drone "1" --> "1" SerialNumber : has >
+    Drone "1" --> "1" Status : has >
+
+    Drone "1..*" --> "1" Model : has
+
+}
+@enduml

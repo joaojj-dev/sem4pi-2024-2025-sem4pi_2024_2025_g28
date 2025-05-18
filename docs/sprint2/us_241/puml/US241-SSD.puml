@@ -1,0 +1,39 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US241 - Add Drone To Inventory
+
+autonumber
+
+actor DroneTech
+participant ":AddDroneUI" as AddDroneUI
+
+activate DroneTech
+
+    DroneTech -> AddDroneUI: requests to Add Drone
+    activate AddDroneUI
+
+        AddDroneUI --> DroneTech: requests drone serial number
+    deactivate AddDroneUI
+
+    DroneTech -> AddDroneUI: inputs serial number
+    activate AddDroneUI
+
+        AddDroneUI --> DroneTech: requests drone Status
+    deactivate AddDroneUI
+
+    DroneTech -> AddDroneUI: Lists and Requests a drone model to use
+    activate AddDroneUI
+
+        AddDroneUI --> DroneTech: chooses drone model
+    deactivate AddDroneUI
+
+    DroneTech -> AddDroneUI: Creates Drone and adds it to the Inventory
+        activate AddDroneUI
+
+deactivate DroneTech
+
+@enduml
