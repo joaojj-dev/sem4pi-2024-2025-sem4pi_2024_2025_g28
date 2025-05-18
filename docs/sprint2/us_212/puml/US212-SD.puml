@@ -3,10 +3,9 @@ skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-title SD – Disable/Enable User
+title Sequence Diagram (SD) - US212 - Disable/enable Users
 
 actor Admin
-
 participant "UserManagementUI" as UI
 participant "UserManagementController" as CTRL
 participant "UserManagementService" as Service

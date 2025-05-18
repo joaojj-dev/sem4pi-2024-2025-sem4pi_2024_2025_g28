@@ -1,0 +1,19 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US210 - Authentication and Authorization
+
+actor "User" as USER
+participant ":System" as System
+
+activate USER
+
+USER -> System : showLogin()
+activate System
+
+System --> USER : displayResult()
+deactivate System
+
+@enduml

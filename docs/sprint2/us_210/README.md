@@ -11,31 +11,15 @@ _Any specifications for now._
 
 # 2. Analysis
 
-## 2.1 Excerpt from Domain Model
+## 2.1 System Sequence Diagram (SSD)
 
-
-## 2.2 System Sequence Diagram (SSD)
+![US210-SSD](svg/US210-SSD.svg)
 
 # 3. Design
 
-## 3.1. Rationale
-
-## 3.1.1 Sequence Diagram (SD)
+## 3.1 Sequence Diagram (SD)
 
 ![US210-SD](svg/US210-SD.svg)
-
-## 3.2. Class Diagram
-
-
-## 3.3. Applied Patterns
-
-### Creator
-
-### Repository
-
-### Factory
-
-### Information Expert
 
 ## 3.4. Tests
 

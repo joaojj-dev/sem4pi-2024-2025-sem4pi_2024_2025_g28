@@ -42,24 +42,9 @@ US220 - As a CRM Collaborator, I want to register a customer, and that the syste
 
 # 3. Design
 
-## 3.1. Rationale
-
-## 3.1.1 Sequence Diagram (SD)
+## 3.1 Sequence Diagram (SD)
 
 ![US220-SD](svg/US220-SD.svg)
-
-## 3.2. Class Diagram
-
-
-## 3.3. Applied Patterns
-
-### Creator
-
-### Repository
-
-### Factory
-
-### Information Expert
 
 ## 3.4. Tests
 
