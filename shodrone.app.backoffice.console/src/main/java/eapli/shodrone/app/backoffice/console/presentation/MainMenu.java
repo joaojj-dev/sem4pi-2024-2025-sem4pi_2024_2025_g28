@@ -86,10 +86,13 @@ public class MainMenu extends AbstractUI {
 	private static final int LIST_DRONES_OPTION = 4;
 
 	// FIGURE
+	//crm collaborator
 	private static final int LIST_FIGURE_OPTION = 1;
 	private static final int SEARCH_FIGURE_OPTION = 2;
-	private static final int ADD_FIGURE_OPTION = 3;
-	private static final int DECOMISSION_FIGURE_OPTION = 4;
+	//show designer
+	private static final int ADD_FIGURE_OPTION = 1;
+	//crm manager
+	private static final int DECOMMISSION_FIGURE_OPTION = 1;
 
 	//FIGURE CATEGORY
 	private static final int ADD_FIGURE_CATEGORY = 1;
@@ -98,8 +101,8 @@ public class MainMenu extends AbstractUI {
 	private static final int DA_FIGURE_CATEGORY = 4;
 
 	// SHOW REQUEST
-	private static final int REGISTER_SHOW_REQUEST_OPTION = 1; // Nova opção no menu principal
-	private static final int LIST_SHOW_REQUESTS_OPTION = 2; // Opção para listar Show Requests
+	private static final int REGISTER_SHOW_REQUEST_OPTION = 1;
+	private static final int LIST_SHOW_REQUESTS_OPTION = 2;
 
 	//EDIT SHOW REQUEST
 
@@ -110,7 +113,7 @@ public class MainMenu extends AbstractUI {
 	private static final int CUSTOMER_OPTION = 3;
 	private static final int FIGURE_OPTION = 4;
 	private static final int CATEGORY_OPTION = 5;
-	private static final int SHOW_REQUEST_OPTION = 6; // Nova opção no menu principal
+	private static final int SHOW_REQUEST_OPTION = 6;
 	private static final int DRONES_REQUEST_OPTION = 7;
 
 
@@ -174,8 +177,18 @@ public class MainMenu extends AbstractUI {
 		}
 
 		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
-			final var figuresMenu = buildFigureMenu();
-			mainMenu.addSubMenu(FIGURE_OPTION, figuresMenu);
+			final var figuresCRMcolMenu = buildFigureMenuCRMcol();
+			mainMenu.addSubMenu(FIGURE_OPTION, figuresCRMcolMenu);
+		}
+
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.SHOW_DESIGNER)) {
+			final var figuresShowDesMenu = buildFigureMenuShowDesigner();
+			mainMenu.addSubMenu(FIGURE_OPTION, figuresShowDesMenu);
+		}
+
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_MANAGER)) {
+			final var figuresCRMmanMenu = buildFigureMenuCRMMan();
+			mainMenu.addSubMenu(FIGURE_OPTION, figuresCRMmanMenu);
 		}
 
 		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
@@ -220,17 +233,30 @@ public class MainMenu extends AbstractUI {
 		return menu;
 	}
 
-	private Menu buildFigureMenu() {
+	private Menu buildFigureMenuCRMcol() {
 		final var menu = new Menu("Figures >");
 
 		menu.addItem(LIST_FIGURE_OPTION, "List Active Figures", new ListActiveFiguresAction());
 		menu.addItem(SEARCH_FIGURE_OPTION, "Search Figure Catalogue", new SearchFigureAction());
-		menu.addItem(ADD_FIGURE_OPTION, "Add Figure to the Catalogue", new AddFigureAction());
-		menu.addItem(DECOMISSION_FIGURE_OPTION, "Decommission Figure", new DecomissionFigureAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
 		return menu;
 	}
+
+	private Menu buildFigureMenuShowDesigner() {
+		final var menu = new Menu("Figures >");
+		menu.addItem(ADD_FIGURE_OPTION, "Add Figure to the Catalogue", new AddFigureAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+		return menu;
+	}
+
+	private Menu buildFigureMenuCRMMan() {
+		final var menu = new Menu("Figures >");
+		menu.addItem(DECOMMISSION_FIGURE_OPTION, "Decommission Figure", new DecomissionFigureAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+		return menu;
+	}
+
 	private Menu buildCategoryMenu() {
 		final var menu = new Menu("Categories >");
 
