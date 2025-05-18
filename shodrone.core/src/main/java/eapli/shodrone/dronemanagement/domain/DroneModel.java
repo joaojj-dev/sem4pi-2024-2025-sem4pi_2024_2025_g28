@@ -30,10 +30,42 @@ public class DroneModel implements AggregateRoot<Integer>, Serializable {
         this.programmingLanguage = new ProgrammingLanguage();
     }
 
+    public Manufacturer Manufacturer() {
+        return manufacturer;
+    }
+
+    public ModelName ModelName() {
+        return modelName;
+    }
+
+    public ProgrammingLanguage ProgrammingLanguage() {
+        return programmingLanguage;
+    }
+
     @Override
     public boolean sameAs(Object other) {
+        if (other.getClass() != this.getClass()) {
+            return false;
+        }
+        DroneModel o = (DroneModel) other;
+        return this.DroneModelId == o.DroneModelId
+                &&this.modelName.equals(o.modelName)
+                && this.manufacturer.equals(o.manufacturer)
+                && this.programmingLanguage.equals(o.programmingLanguage);
+    }
 
-        return false;
+    @Override
+    public boolean equals (Object other) {
+        if (other == this) {
+            return true;
+        }
+        if (!(other instanceof DroneModel)) {
+            return false;
+        }
+        DroneModel o = (DroneModel) other;
+        return this.modelName.equals(o.modelName)
+                && this.manufacturer.equals(o.manufacturer)
+                && this.programmingLanguage.equals(o.programmingLanguage);
     }
 
     public ModelName Name() {
@@ -44,4 +76,6 @@ public class DroneModel implements AggregateRoot<Integer>, Serializable {
     public Integer identity() {
         return this.DroneModelId;
     }
+
+
 }

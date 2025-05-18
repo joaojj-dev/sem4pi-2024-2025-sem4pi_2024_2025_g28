@@ -16,7 +16,7 @@ public class Drone implements AggregateRoot<Integer>, Serializable {
     private final Status status;
 
     @ManyToOne (fetch = FetchType.LAZY)
-    @JoinColumn (name = "DroneModelId")
+    @JoinColumn (name = "DRONEMODELID")
     private final DroneModel droneModel;
     
     public Drone(SerialNumber serialNumber, Status status, DroneModel droneModel) {
@@ -34,6 +34,14 @@ public class Drone implements AggregateRoot<Integer>, Serializable {
     public SerialNumber serialNumber() {
         return serialNumber;
     };
+
+    public Status status() {
+        return status;
+    }
+
+    public DroneModel droneModel() {
+        return droneModel;
+    }
 
     @Override
     public String toString() {

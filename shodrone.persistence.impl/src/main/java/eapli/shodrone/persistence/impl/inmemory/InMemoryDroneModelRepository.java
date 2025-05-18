@@ -13,11 +13,6 @@ import java.util.Optional;
 import java.util.stream.StreamSupport;
 
 public class InMemoryDroneModelRepository extends InMemoryDomainRepository<DroneModel, Integer> implements DroneModelRepository {
-    @Override
-    public Optional<DroneModel> findById(Integer id) {
-        return StreamSupport.stream(match(e -> e.identity().equals(id)).spliterator(), false)
-                .findFirst();
-    }
 
     @Override
     public Optional<DroneModel> findByName(String Name) {
@@ -28,5 +23,11 @@ public class InMemoryDroneModelRepository extends InMemoryDomainRepository<Drone
     @Override
     public Iterable<DroneModel> findAll() {
         return new ArrayList<>(data().values());
+    }
+
+    @Override
+    public Optional<DroneModel> exists(DroneModel droneModel) {
+        return StreamSupport.stream(match(e -> e.equals(droneModel)).spliterator(), false)
+                .findFirst();
     }
 }
