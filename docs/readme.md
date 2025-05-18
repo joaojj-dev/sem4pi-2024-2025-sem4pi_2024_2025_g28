@@ -14,7 +14,8 @@ The members of the group:
 
 ## Distribution
 
-All group members are responsible for the entire project for this sprint.
+![Distribution.png](Distribution.png)
+![Distribution.png](Distribution2.png)
 
 ## Self Assessment
 
