@@ -1,0 +1,76 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US220 - Register Customer
+
+autonumber
+
+actor "CRM_Collaborator\n or \nCRM_Manager" as CRM
+participant "«presentation»\nRegisterCustomerUI"       as UI
+participant "«application»\nRegisterCustomerController" as CTRL
+participant "«builder»\nCustomerBuilder"               as Builder
+participant "«domain»\nCustomer"                       as Customer
+participant "«persistence»\nPersistenceContext"        as PC
+participant "«factory»\nRepositoryFactory"             as Factory
+database   "«repository»\nCustomerRepository"           as Repo
+
+activate CRM
+
+   CRM -> UI : aks to register a customer \ndoShow()
+    activate UI
+
+    UI -> UI : askCustomerInfo(name, vatNumber,\n street, zipCode, phoneNumber)
+    UI --> CRM : asks to fill the data
+    deactivate UI
+
+    CRM -> UI : fill the data
+    activate UI
+
+    UI -> CTRL : registerCustomer(name, vatNumber,\n street, zipCode, phoneNumber)
+    activate CTRL
+
+    CTRL -> Builder : create()
+    activate Builder
+    Builder -> Builder : withName(name)
+    Builder -> Builder : withAddress(address)
+    Builder -> Builder : withVatNumber(vatNumber)
+    Builder -> Builder : withPhoneNumber(phoneNumber)
+    Builder -> Builder : withStatus(status)
+    Builder -> Builder : build()
+    Builder -> Customer : new(name, address, vatNumber, phoneNumber, status)
+    activate Customer
+
+    Customer --> Builder : customer
+    deactivate Customer
+
+    Builder --> CTRL : customer
+    deactivate Builder
+
+    CTRL -> PC : repositories()
+    activate PC
+
+    PC -> Factory : create()
+    activate Factory
+
+    Factory -> Repo : create()
+    Factory --> PC : customerRepository
+    deactivate Factory
+
+    PC --> CTRL : customerRepository
+    deactivate PC
+
+    CTRL -> Repo : save(customer)
+    activate Repo
+
+    Repo --> CTRL : savedCustomer
+    deactivate Repo
+
+    CTRL --> UI : showSuccess(savedCustomer)
+    deactivate CTRL
+
+    UI --> CRM : displays the registered Customer\n displayResult()
+    deactivate UI
+
+@enduml

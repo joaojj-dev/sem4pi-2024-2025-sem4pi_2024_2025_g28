@@ -1,0 +1,26 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US212 - Disable/enable Users
+
+actor "User" as USER
+participant ":System" as System
+
+activate USER
+
+USER -> System : showUsers()
+activate System
+
+System --> USER : displays users list with status
+deactivate System
+
+USER -> System : select [Disable User] / [Enable User]
+activate System
+
+System --> USER : displayResult()
+deactivate System
+
+
+@enduml

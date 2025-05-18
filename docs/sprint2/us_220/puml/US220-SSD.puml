@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence System Diagram (SSD) - US220 - Register Customer
+
+autonumber
+
+actor "CRM_Collaborator\n or \nCRM_Manager" as CRM
+participant ":System" as System
+
+activate CRM
+
+    CRM -> System : aks to register a customer \ndoShow()
+    activate System
+
+    System --> CRM : asks to fill the data
+    deactivate System
+    
+    CRM -> System : fill the data
+    activate System
+
+    System --> CRM : displays the registered Customer\n displayResult()
+    deactivate System
+
+@enduml

@@ -10,7 +10,7 @@
 
 #define MAX_DRONES 10
 #define MAX_TIME_STEPS 100
-#define GRID_SIZE 50    // Smaller grid for more collisions
+#define GRID_SIZE 50    // Grid spans from -GRID_SIZE/2 to GRID_SIZE/2
 #define SAFE_RADIUS 15  // Starting spread
 
 typedef struct {
@@ -43,22 +43,27 @@ int clamp(int value, int min, int max) {
     return value;
 }
 
-void process_movement(int drone_id, int x, int y, int z) {
-    // Ensure position is within bounds
-    x = clamp(x, 0, GRID_SIZE-1);
-    y = clamp(y, 0, GRID_SIZE-1);
-    z = clamp(z, 0, GRID_SIZE-1);
+void process_movement(int drone_id, int new_x, int new_y, int new_z) {
+    // Ensure new position is within bounds
+    new_x = clamp(new_x, -GRID_SIZE/2, GRID_SIZE/2 - 1);
+    new_y = clamp(new_y, -GRID_SIZE/2, GRID_SIZE/2 - 1);
+    new_z = clamp(new_z, -GRID_SIZE/2, GRID_SIZE/2 - 1);
 
-    // Check for collision
-    if (position_matrix.drone_id[x][y][z] != -1 &&
-        position_matrix.drone_id[x][y][z] != drone_id) {
+    // Map negative coordinates to array indices (e.g., -25 -> 0, 0 -> 25, 24 -> 49)
+    int mapped_x = new_x + GRID_SIZE/2;
+    int mapped_y = new_y + GRID_SIZE/2;
+    int mapped_z = new_z + GRID_SIZE/2;
+
+    // Check for collision at the new position
+    if (position_matrix.drone_id[mapped_x][mapped_y][mapped_z] != -1 &&
+        position_matrix.drone_id[mapped_x][mapped_y][mapped_z] != drone_id) {
         printf("Collision: Drone %d and %d at (%d,%d,%d) t=%d\n",
-               drone_id, position_matrix.drone_id[x][y][z],
-               x, y, z, simulation_time);
+               drone_id, position_matrix.drone_id[mapped_x][mapped_y][mapped_z],
+               new_x, new_y, new_z, simulation_time);
     }
 
     // Update position
-    position_matrix.drone_id[x][y][z] = drone_id;
+    position_matrix.drone_id[mapped_x][mapped_y][mapped_z] = drone_id;
 }
 
 void drone_simulation(int drone_id, int start_x, int start_y, int start_z) {
@@ -67,10 +72,22 @@ void drone_simulation(int drone_id, int start_x, int start_y, int start_z) {
     int x = start_x, y = start_y, z = start_z;
 
     for (int t = 0; t < MAX_TIME_STEPS; t++) {
-        // Small, controlled movements (-1 to +1)
-        x += rand() % 3 - 1;
-        y += rand() % 3 - 1;
-        z += rand() % 3 - 1;
+        // Generate a small movement (-1, 0, or +1 in each axis)
+        int dx = rand() % 3 - 1; // -1, 0, or +1
+        int dy = rand() % 3 - 1;
+        int dz = rand() % 3 - 1;
+
+        // Calculate new position (clamped to grid)
+        int new_x = clamp(x + dx, -GRID_SIZE/2, GRID_SIZE/2 - 1);
+        int new_y = clamp(y + dy, -GRID_SIZE/2, GRID_SIZE/2 - 1);
+        int new_z = clamp(z + dz, -GRID_SIZE/2, GRID_SIZE/2 - 1);
+
+        // Only move if the new position is different
+        if (new_x != x || new_y != y || new_z != z) {
+            x = new_x;
+            y = new_y;
+            z = new_z;
+        }
 
         DronePosition pos = {
             .x = x, .y = y, .z = z,
@@ -90,18 +107,18 @@ int main() {
     srand(time(NULL));
     init_position_matrix();
 
-    // Arrange drones in a sphere pattern
+    // Arrange drones in a sphere pattern (can include negative coordinates)
     for (int i = 0; i < MAX_DRONES; i++) {
         double angle1 = 2 * M_PI * i / MAX_DRONES;
         double angle2 = M_PI * i / MAX_DRONES;
-        int start_x = GRID_SIZE/2 + SAFE_RADIUS * cos(angle1) * sin(angle2);
-        int start_y = GRID_SIZE/2 + SAFE_RADIUS * sin(angle1) * sin(angle2);
-        int start_z = GRID_SIZE/2 + SAFE_RADIUS * cos(angle2);
+        int start_x = SAFE_RADIUS * cos(angle1) * sin(angle2); // Can be negative
+        int start_y = SAFE_RADIUS * sin(angle1) * sin(angle2); // Can be negative
+        int start_z = SAFE_RADIUS * cos(angle2);               // Can be negative
 
         // Ensure starting positions are valid
-        start_x = clamp(start_x, 0, GRID_SIZE-1);
-        start_y = clamp(start_y, 0, GRID_SIZE-1);
-        start_z = clamp(start_z, 0, GRID_SIZE-1);
+        start_x = clamp(start_x, -GRID_SIZE/2, GRID_SIZE/2 - 1);
+        start_y = clamp(start_y, -GRID_SIZE/2, GRID_SIZE/2 - 1);
+        start_z = clamp(start_z, -GRID_SIZE/2, GRID_SIZE/2 - 1);
 
         pipe(drones[i].pipe_fd);
         drones[i].pid = fork();
