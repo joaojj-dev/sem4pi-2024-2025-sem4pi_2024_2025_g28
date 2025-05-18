@@ -75,11 +75,8 @@ public class LoginUI extends AbstractUI {
 			final int currentAttempt = attempt;
 			final String currentUserName = userName;
 
-			LOGGER.info(() -> "Attempt " + currentAttempt + " for username: " + currentUserName);
-
 			if (credentialHandler.authenticated(userName, password, onlyWithThis)) {
-				LOGGER.info(() -> "User " + currentUserName + " authenticated successfully.");
-				System.out.println("Autenticado com sucesso!");
+				System.out.println("Authenticated successfully!");
 				return true;
 			}
 

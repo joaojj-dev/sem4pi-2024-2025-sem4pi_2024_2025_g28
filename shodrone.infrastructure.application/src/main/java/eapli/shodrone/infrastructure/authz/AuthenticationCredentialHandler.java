@@ -38,9 +38,7 @@ public class AuthenticationCredentialHandler implements CredentialHandler {
 
 	@Override
 	public boolean authenticated(String username, String password, Role onlyWithThis) {
-		LOGGER.info(() -> "Authenticating user: " + username + " with role: " + onlyWithThis);
 		boolean isAuthenticated = authenticationService.authenticate(username, password, onlyWithThis).isPresent();
-		LOGGER.info(() -> "Authentication result for user " + username + ": " + isAuthenticated);
 		return isAuthenticated;
 	}
 
