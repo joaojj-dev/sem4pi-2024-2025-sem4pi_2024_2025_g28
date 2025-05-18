@@ -1,0 +1,74 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US210 - Authentication and Authorization
+
+actor "User" as USER
+
+participant "LoginUI" as UI
+participant "LoginController" as CTRL
+participant "AuthenticationService" as AuthSvc
+participant "AuthzRegistry" as Registry
+participant "PersistenceContext" as Persistence
+participant "RepositoryFactory" as Factory
+database "UserRepository" as Repo
+
+activate USER
+
+USER -> UI : showLogin()
+activate UI
+
+    UI -> CTRL : doLogin(username, password)
+    activate CTRL
+
+        CTRL -> AuthSvc : authenticate(username, password)
+        activate AuthSvc
+
+            AuthSvc -> Registry : userRepository()
+            activate Registry
+
+                Registry -> Persistence : repositories()
+                activate Persistence
+
+                    Persistence -> Factory : create()
+                    activate Factory
+
+                        Factory -> Repo : create()
+
+                    Factory --> Persistence : userRepository
+                    deactivate Factory
+
+                Persistence --> Registry : userRepository
+                deactivate Persistence
+
+            Registry --> AuthSvc : userRepository
+            deactivate Registry
+
+            AuthSvc -> Repo : findByUsername(username)
+            activate Repo
+
+            Repo --> AuthSvc : Optional<User>
+            deactivate Repo
+
+        AuthSvc -> AuthSvc : passwordEncoder.matches(raw, user.password)
+        alt valid credentials
+            AuthSvc -> AuthSvc : setAuthenticatedUser(user)
+            AuthSvc --> CTRL : user
+        else invalid credenciais
+            AuthSvc --> CTRL : throwsAuthenticationException
+        end
+        deactivate AuthSvc
+
+    alt login success
+        CTRL --> UI : showSuccess(user)
+    else login fail
+        CTRL --> UI : showError(message)
+    end
+    deactivate CTRL
+
+UI --> USER : displayResult()
+deactivate UI
+
+@enduml

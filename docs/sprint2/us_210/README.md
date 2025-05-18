@@ -1,4 +1,4 @@
-# US210 - Authentication and authorization
+# US210 - Authentication and Authorization
 =======================================
 
 # 1. Requirements
@@ -15,8 +15,6 @@ _Any specifications for now._
 
 
 ## 2.2 System Sequence Diagram (SSD)
-
-![US210-SSD](svg/US210-SSD.svg)
 
 # 3. Design
 

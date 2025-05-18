@@ -1,0 +1,88 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title SD – Disable/Enable User
+
+actor Admin
+
+participant "UserManagementUI" as UI
+participant "UserManagementController" as CTRL
+participant "UserManagementService" as Service
+participant "AuthzRegistry" as Registry
+participant "PersistenceContext" as Persistence
+participant "RepositoryFactory" as Factory
+database "UserRepository" as Repo
+
+activate Admin
+
+Admin -> UI : showUsers()
+activate UI
+
+UI --> Admin : displays users list with status
+deactivate UI
+
+Admin -> UI : select [Disable User] / [Enable User]
+activate UI
+
+    UI -> CTRL : changeUserStatus(userId, action)
+    activate CTRL
+
+        CTRL -> Service : changeUserStatus(userId, action)
+        activate Service
+
+            Service -> Registry : userRepository()
+            activate Registry
+
+                Registry -> Persistence : repositories()
+                activate Persistence
+
+                    Persistence -> Factory : create()
+                    activate Factory
+
+                        Factory -> Repo : create()
+                        deactivate Factory
+
+                Persistence --> Registry : userRepository
+                deactivate Persistence
+
+            Registry --> Service : userRepository
+            deactivate Registry
+
+        Service -> Repo : findById(userId)
+        activate Repo
+
+        Repo --> Service : Optional<User>
+        deactivate Repo
+
+        alt user found
+
+            alt action == DISABLE
+                Service -> Service : user.disable
+            else action == ENABLE
+                Service -> Service : user.enable
+            end
+            Service -> Repo : save(user)
+            activate Repo
+
+            Repo --> Service : savedUser
+            deactivate Repo
+
+            Service --> CTRL : user
+        else user not found
+            Service --> CTRL : ThrowsUserNotFoundException
+        end
+        deactivate Service
+
+    alt success
+        CTRL --> UI : showSuccess(user)
+    else fail
+        CTRL --> UI : showError(message)
+    end
+    deactivate CTRL
+
+UI --> Admin : displayResult()
+deactivate UI
+
+@enduml
