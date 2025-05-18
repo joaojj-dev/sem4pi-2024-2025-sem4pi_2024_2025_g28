@@ -96,7 +96,7 @@ public class JpaRepositoryFactory implements RepositoryFactory {
 
     @Override
     public DroneModelRepository droneModels() {
-        return null;
+        return new JpaDroneModelRepository(Application.settings().getPersistenceUnitName());
     }
 
     @Override

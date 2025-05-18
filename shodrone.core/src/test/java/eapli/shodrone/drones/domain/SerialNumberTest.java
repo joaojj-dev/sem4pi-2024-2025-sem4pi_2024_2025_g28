@@ -1,6 +1,5 @@
 package eapli.shodrone.drones.domain;
 
-import eapli.shodrone.customermanagement.domain.VatNumber;
 import eapli.shodrone.dronemanagement.domain.SerialNumber;
 import org.junit.jupiter.api.Test;
 

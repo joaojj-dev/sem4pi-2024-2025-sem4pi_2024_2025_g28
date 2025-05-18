@@ -36,6 +36,8 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.figure.AddFigure
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.DecomissionFigureAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.ListActiveFiguresAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.SearchFigureAction;
+import eapli.shodrone.app.backoffice.console.presentation.drone.AddDroneModelAction;
+import eapli.shodrone.app.backoffice.console.presentation.drone.ListDroneModelAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
@@ -76,6 +78,13 @@ public class MainMenu extends AbstractUI {
 	// CUSTOMER
 	private static final int REGISTER_CUSTOMER_OPTION = 1;
 
+	//DRONES
+	private static final int ADD_DRONE_MODEL_OPTION = 1;
+	private static final int REMOVE_DRONE_MODEL_OPTION = 2;
+	private static final int ADD_DRONE_OPTION = 3;
+	private static final int REMOVE_DRONE_OPTION = 3;
+	private static final int LIST_DRONES_OPTION = 4;
+
 	// FIGURE
 	private static final int LIST_FIGURE_OPTION = 1;
 	private static final int SEARCH_FIGURE_OPTION = 2;
@@ -102,6 +111,7 @@ public class MainMenu extends AbstractUI {
 	private static final int FIGURE_OPTION = 4;
 	private static final int CATEGORY_OPTION = 5;
 	private static final int SHOW_REQUEST_OPTION = 6; // Nova opção no menu principal
+	private static final int DRONES_REQUEST_OPTION = 7;
 
 
 	private static final String SEPARATOR_LABEL = "--------------";
@@ -146,6 +156,11 @@ public class MainMenu extends AbstractUI {
 
 		if (!Application.settings().isMenuLayoutHorizontal()) {
 			mainMenu.addItem(MenuItem.separator(SEPARATOR_LABEL));
+		}
+
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.DRONE_TECH)) {
+			final var dronesMenu = buildDronesMenu();
+			mainMenu.addSubMenu(DRONES_REQUEST_OPTION, dronesMenu);
 		}
 
 		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.POWER_USER, ShodroneRoles.ADMIN)) {
@@ -233,6 +248,16 @@ public class MainMenu extends AbstractUI {
 
 		menu.addItem(REGISTER_SHOW_REQUEST_OPTION, "Register Show Request", new RegisterShowRequestAction());
 		menu.addItem(LIST_SHOW_REQUESTS_OPTION, "List Show Requests of a Client", new ListShowRequestsAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+
+		return menu;
+	}
+
+	private Menu buildDronesMenu() {
+		final var menu = new Menu("Drones >");
+
+		menu.addItem(ADD_DRONE_MODEL_OPTION, "Add Drone Model", new AddDroneModelAction());
+		menu.addItem(LIST_DRONES_OPTION, "List Drones", new ListDroneModelAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
 		return menu;

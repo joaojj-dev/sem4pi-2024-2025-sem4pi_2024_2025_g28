@@ -14,16 +14,8 @@ import java.util.Optional;
 
 public class JpaDroneModelRepository extends JpaAutoTxRepository<DroneModel, Integer, Integer> implements DroneModelRepository {
 
-    public JpaDroneModelRepository(String persistenceUnitName, String identityFieldName) {
-        super(persistenceUnitName, identityFieldName);
-    }
-
-    @Override
-    public Optional<DroneModel> findById(Integer id) {
-        final TypedQuery<DroneModel> query = entityManager().createQuery(
-                "SELECT m FROM DroneModel m WHERE m.DroneModelId = :id", DroneModel.class);
-        query.setParameter("id", id);
-        return query.getResultList().stream().findFirst();
+    public JpaDroneModelRepository(String persistenceUnitName) {
+        super(persistenceUnitName, Application.settings().getExtendedPersistenceProperties(), "DRONEMODELID");
     }
 
     @Override
@@ -39,5 +31,23 @@ public class JpaDroneModelRepository extends JpaAutoTxRepository<DroneModel, Int
         final TypedQuery<DroneModel> query = entityManager().createQuery(
                 "SELECT m FROM DroneModel m", DroneModel.class);
         return query.getResultList();
+    }
+
+    @Override
+    public Optional<DroneModel> exists(DroneModel droneModel) {
+        final TypedQuery<DroneModel> query = entityManager().createQuery(
+                "SELECT m FROM DroneModel m WHERE m.modelName.modelName = :modelName AND m.manufacturer.manufacturerName = :manufacturer AND m.programmingLanguage.programmingLanguage = :programmingLanguage", DroneModel.class);
+        query.setParameter("modelName", droneModel.ModelName().toString());
+        query.setParameter("manufacturer", droneModel.Manufacturer().toString());
+        query.setParameter("programmingLanguage", droneModel.ProgrammingLanguage().toString());
+        return query.getResultList().stream().findFirst();
+    }
+
+    @Override
+    public Optional<DroneModel> findById(Integer id) {
+        final TypedQuery<DroneModel> query = entityManager().createQuery(
+                "SELECT m FROM DroneModel m WHERE m.DroneModelId = :id", DroneModel.class);
+        query.setParameter("id", id);
+        return query.getResultList().stream().findFirst();
     }
 }

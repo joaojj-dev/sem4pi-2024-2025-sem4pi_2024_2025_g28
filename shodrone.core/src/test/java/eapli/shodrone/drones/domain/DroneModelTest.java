@@ -5,7 +5,6 @@ import eapli.shodrone.dronemanagement.domain.Manufacturer;
 import eapli.shodrone.dronemanagement.domain.ModelName;
 import eapli.shodrone.dronemanagement.domain.ProgrammingLanguage;
 import org.junit.Test;
-import org.junit.jupiter.api.function.Executable;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

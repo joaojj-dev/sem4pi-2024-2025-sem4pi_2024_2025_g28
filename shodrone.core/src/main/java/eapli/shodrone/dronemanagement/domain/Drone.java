@@ -20,6 +20,15 @@ public class Drone implements AggregateRoot<Integer>, Serializable {
     private final DroneModel droneModel;
     
     public Drone(SerialNumber serialNumber, Status status, DroneModel droneModel) {
+        if (serialNumber == null) {
+            throw new IllegalArgumentException("Serial number cannot be null");
+        }
+        if (status == null) {
+            throw new IllegalArgumentException("Status cannot be null");
+        }
+        if (droneModel == null) {
+            throw new IllegalArgumentException("DroneModel cannot be null");
+        }
         this.serialNumber = serialNumber;
         this.status = status;
         this.droneModel = droneModel;

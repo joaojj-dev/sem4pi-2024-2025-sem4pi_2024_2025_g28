@@ -30,4 +30,10 @@ public class InMemoryDroneModelRepository extends InMemoryDomainRepository<Drone
         return StreamSupport.stream(match(e -> e.equals(droneModel)).spliterator(), false)
                 .findFirst();
     }
+
+    @Override
+    public Optional<DroneModel> findById(Integer id) {
+        return StreamSupport.stream(match(e -> e.identity().equals(id)).spliterator(), false)
+                .findFirst();
+    }
 }

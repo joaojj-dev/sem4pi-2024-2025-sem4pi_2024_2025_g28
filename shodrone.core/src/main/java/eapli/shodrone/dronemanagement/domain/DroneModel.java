@@ -86,5 +86,14 @@ public class DroneModel implements AggregateRoot<Integer>, Serializable {
         return this.DroneModelId;
     }
 
+    @Override
+    public String toString() {
+        return "DroneModel{" + "\n\tDroneModelId=" + DroneModelId
+                + ",\n\tmodelName=" + modelName
+                + ",\n\tmanufacturer=" + manufacturer
+                + ",\n\tprogrammingLanguage=" + programmingLanguage
+                + "\n}";
+    }
+
 
 }

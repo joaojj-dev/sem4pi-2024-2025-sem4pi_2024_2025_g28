@@ -107,7 +107,7 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 
 	@Override
 	public DroneModelRepository droneModels() {
-		return null;
+		return new InMemoryDroneModelRepository();
 	}
 
 	@Override
