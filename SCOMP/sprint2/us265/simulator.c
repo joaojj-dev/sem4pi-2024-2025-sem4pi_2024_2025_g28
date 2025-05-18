@@ -74,8 +74,11 @@ int main() {
         close(pipes[i][1]);
     }
 
+    fprintf(reportFile, "Total number of Drones:%d\n", MAX_DRONES);
+
     int collisions = 0;
     int terminate = 0;
+    int failed = 0;
 
     for (int t = 0; t < MAX_TIME && !terminate; t++) {
         for (int i = 0; i < MAX_DRONES; i++) {
@@ -109,10 +112,15 @@ int main() {
                     kill(drone_pids[j], SIGTERM);
                 }
                 terminate = 1;
+                failed = 1;
                 break;
             }
         }
         sleep(1);
+    }
+
+    if(!failed) {
+        fprintf(reportFile, "Simulação Terminou Com Sucesso");
     }
 
     for (int i = 0; i < MAX_DRONES; i++) wait(NULL);
