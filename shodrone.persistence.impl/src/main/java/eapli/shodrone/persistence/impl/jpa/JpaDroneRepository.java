@@ -27,7 +27,7 @@ public class JpaDroneRepository extends JpaAutoTxRepository<Drone, Integer, Inte
     @Override
     public boolean existsBySerialNumber(SerialNumber Number) {
         final TypedQuery<Long> query = entityManager().createQuery(
-                "select COUNT(f) FROM Drone f WHERE f.serialNumber.serialNumber = :Number ", Long.class);
+                "select COUNT(f) FROM Drone f WHERE f.serialNumber = :Number ", Long.class);
         query.setParameter("Number", Number);
         return query.getSingleResult() > 0;
     };
