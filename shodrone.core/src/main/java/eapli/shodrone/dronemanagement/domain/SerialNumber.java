@@ -8,11 +8,18 @@ public class SerialNumber implements Comparable<SerialNumber> {
     private final String serialNumber;
 
     public SerialNumber(String serialNumber) {
+        if (serialNumber == null) {
+            throw new IllegalArgumentException("Serial number cannot be null");
+        }
+        if (serialNumber.isEmpty()) {
+            throw new IllegalArgumentException("Serial number cannot be empty");
+        }
+
         this.serialNumber = serialNumber;
     }
 
     public SerialNumber() {
-        serialNumber = "";
+        serialNumber = "Empty";
     }
 
     @Override

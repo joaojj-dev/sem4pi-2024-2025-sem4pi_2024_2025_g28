@@ -8,11 +8,17 @@ public class ModelName implements Comparable<ModelName> {
     private final String modelName;
 
     public ModelName(String modelName) {
+        if (modelName == null) {
+            throw new IllegalArgumentException("ModelName cannot be null");
+        }
+        if (modelName.isEmpty()) {
+            throw new IllegalArgumentException("ModelName cannot be empty");
+        }
         this.modelName = modelName;
     }
 
     public ModelName() {
-        modelName = "";
+        modelName = "Empty";
     }
 
     @Override

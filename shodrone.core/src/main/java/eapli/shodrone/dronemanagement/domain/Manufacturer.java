@@ -7,11 +7,17 @@ public class Manufacturer {
     private final String manufacturerName;
 
     public Manufacturer(String manufacturerName) {
+        if (manufacturerName == null) {
+            throw new IllegalArgumentException("Manufacturer name cannot be null");
+        }
+        if (manufacturerName.isEmpty()) {
+            throw new IllegalArgumentException("Manufacturer name cannot be empty");
+        }
         this.manufacturerName = manufacturerName;
     }
 
     public Manufacturer() {
-        this.manufacturerName = "";
+        this.manufacturerName = "Empty";
     }
 
     @Override

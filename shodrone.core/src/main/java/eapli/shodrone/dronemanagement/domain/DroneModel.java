@@ -18,10 +18,19 @@ public class DroneModel implements AggregateRoot<Integer>, Serializable {
 
     private ProgrammingLanguage programmingLanguage;
 
-    public DroneModel(Manufacturer manufacturer, ModelName modelName, ProgrammingLanguage language) {
+    public DroneModel(Manufacturer manufacturer, ModelName modelName, ProgrammingLanguage programmingLanguage) {
+        if (manufacturer == null) {
+            throw new IllegalArgumentException("Manufacturer cannot be null");
+        }
+        if (modelName == null) {
+            throw new IllegalArgumentException("ModelName cannot be null");
+        }
+        if (programmingLanguage == null) {
+            throw new IllegalArgumentException("ProgrammingLanguage cannot be null");
+        }
         this.manufacturer = manufacturer;
         this.modelName = modelName;
-        this.programmingLanguage = language;
+        this.programmingLanguage = programmingLanguage;
     }
 
     public DroneModel() {
