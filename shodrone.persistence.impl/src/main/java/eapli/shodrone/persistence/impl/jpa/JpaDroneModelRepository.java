@@ -15,7 +15,7 @@ import java.util.Optional;
 public class JpaDroneModelRepository extends JpaAutoTxRepository<DroneModel, Integer, Integer> implements DroneModelRepository {
 
     public JpaDroneModelRepository(String persistenceUnitName) {
-        super(persistenceUnitName, Application.settings().getExtendedPersistenceProperties(), "DRONEMODELID");
+        super(persistenceUnitName, Application.settings().getExtendedPersistenceProperties(), "DroneModelId");
     }
 
     @Override
