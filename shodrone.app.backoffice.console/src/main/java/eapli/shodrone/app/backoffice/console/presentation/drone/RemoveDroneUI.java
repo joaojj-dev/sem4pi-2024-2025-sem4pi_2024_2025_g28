@@ -2,24 +2,27 @@ package eapli.shodrone.app.backoffice.console.presentation.drone;
 
 import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
+import eapli.shodrone.dronemanagement.application.ListDroneController;
 import eapli.shodrone.dronemanagement.application.ListDroneModelController;
+import eapli.shodrone.dronemanagement.application.RemoveDroneController;
 import eapli.shodrone.dronemanagement.application.RemoveDroneModelController;
+import eapli.shodrone.dronemanagement.domain.Drone;
 import eapli.shodrone.dronemanagement.domain.DroneModel;
 
 public class RemoveDroneUI extends AbstractUI {
-    private final ListDroneModelController controller = new ListDroneModelController();
-    private final RemoveDroneModelController removeDroneModelController = new RemoveDroneModelController();
+    private final ListDroneController controller = new ListDroneController();
+    private final RemoveDroneController removeDroneController = new RemoveDroneController();
 
     @Override
     protected boolean doShow() {
 
-        for (DroneModel d: controller.ListDroneModel()) {
+        for (Drone d: controller.ListDrone()) {
             System.out.println(d);
         }
 
-        Integer id = Console.readInteger("Choose Drone Model ID to remove: ");
+        Integer id = Console.readInteger("Choose Drone ID to remove: ");
 
-        removeDroneModelController.RemoveDroneModel(id);
+        removeDroneController.RemoveDrone(id);
 
         return false;
     }

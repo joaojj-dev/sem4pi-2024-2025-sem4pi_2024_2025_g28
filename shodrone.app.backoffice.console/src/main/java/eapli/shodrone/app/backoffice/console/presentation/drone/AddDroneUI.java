@@ -26,7 +26,11 @@ public class AddDroneUI extends AbstractUI {
         Status status = Status.valueOf(Console.readLine("Enter status: "));
 
         System.out.println("Drone Models:");
-        for(DroneModel droneModel : listController.ListDroneModel()){
+        Iterable<DroneModel> droneModels = listController.ListDroneModel();
+        if (!droneModels.iterator().hasNext()) {
+            throw new IllegalArgumentException("There is no drone model to select");
+        }
+        for(DroneModel droneModel : droneModels){
             System.out.println(droneModel);
         }
 

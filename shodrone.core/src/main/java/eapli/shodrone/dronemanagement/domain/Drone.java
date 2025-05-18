@@ -55,9 +55,11 @@ public class Drone implements AggregateRoot<Integer>, Serializable {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("SerialNumber: ").append(serialNumber);
-        sb.append(", Status: ").append(status);
-        sb.append(", DroneModel: ").append(droneModel);
+        sb.append("Drone{").append("\n");
+        sb.append("Drone ID: ").append(this.DroneId).append(",\n");
+        sb.append("SerialNumber: ").append(serialNumber).append(",\n");
+        sb.append("Status: ").append(status).append(",\n");
+        sb.append("DroneModel: ").append(droneModel).append("}");
         return sb.toString();
     }
 

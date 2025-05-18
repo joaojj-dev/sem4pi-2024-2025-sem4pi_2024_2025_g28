@@ -81,9 +81,9 @@ public class MainMenu extends AbstractUI {
 	private static final int ADD_DRONE_MODEL_OPTION = 1;
 	private static final int REMOVE_DRONE_MODEL_OPTION = 2;
 	private static final int ADD_DRONE_OPTION = 3;
-	private static final int REMOVE_DRONE_OPTION = 3;
-	private static final int LIST_DRONES_OPTION = 4;
-	private static final int LIST_DRONE_MODELS_OPTION = 5;
+	private static final int REMOVE_DRONE_OPTION = 4;
+	private static final int LIST_DRONES_OPTION = 5;
+	private static final int LIST_DRONE_MODELS_OPTION = 6;
 
 	// FIGURE
 	//crm collaborator
@@ -285,6 +285,7 @@ public class MainMenu extends AbstractUI {
 		menu.addItem(ADD_DRONE_MODEL_OPTION, "Add Drone Model", new AddDroneModelAction());
 		menu.addItem(REMOVE_DRONE_MODEL_OPTION, "Remove Drone Model", new RemoveDroneModelAction());
 		menu.addItem(ADD_DRONE_OPTION, "Add Drone", new AddDroneAction());
+		menu.addItem(REMOVE_DRONE_OPTION, "Remove Drone", new RemoveDroneAction());
 		menu.addItem(LIST_DRONES_OPTION, "List Drones", new ListDroneAction());
 		menu.addItem(LIST_DRONE_MODELS_OPTION, "List Drone Models", new ListDroneModelAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
