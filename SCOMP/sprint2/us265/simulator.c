@@ -74,6 +74,8 @@ int main() {
         close(pipes[i][1]);
     }
 
+    fprintf(reportFile, "Total number of Drones:%d\n", MAX_DRONES);
+
     int collisions = 0;
     int terminate = 0;
     int failed = 0;
