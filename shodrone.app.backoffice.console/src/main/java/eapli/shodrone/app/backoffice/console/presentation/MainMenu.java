@@ -38,6 +38,7 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.figure.ListActiv
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.SearchFigureAction;
 import eapli.shodrone.app.backoffice.console.presentation.drone.AddDroneModelAction;
 import eapli.shodrone.app.backoffice.console.presentation.drone.ListDroneModelAction;
+import eapli.shodrone.app.backoffice.console.presentation.drone.RemoveDroneModelAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
@@ -283,6 +284,8 @@ public class MainMenu extends AbstractUI {
 		final var menu = new Menu("Drones >");
 
 		menu.addItem(ADD_DRONE_MODEL_OPTION, "Add Drone Model", new AddDroneModelAction());
+		menu.addItem(REMOVE_DRONE_MODEL_OPTION, "Remove Drone Model", new RemoveDroneModelAction());
+		menu.addItem(ADD_DRONE_OPTION, "Add Drone", new AddDroneModelAction());
 		menu.addItem(LIST_DRONES_OPTION, "List Drones", new ListDroneModelAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
