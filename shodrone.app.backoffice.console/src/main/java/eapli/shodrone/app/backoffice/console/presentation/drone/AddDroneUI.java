@@ -49,6 +49,6 @@ public class AddDroneUI extends AbstractUI {
 
     @Override
     public String headline() {
-        return "Add DroneModel";
+        return "Add Drone";
     }
 }

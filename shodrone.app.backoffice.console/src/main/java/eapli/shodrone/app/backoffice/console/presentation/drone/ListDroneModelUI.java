@@ -19,6 +19,6 @@ public class ListDroneModelUI extends AbstractUI {
 
     @Override
     public String headline() {
-        return "DroneModels:";
+        return "Drones:";
     }
 }

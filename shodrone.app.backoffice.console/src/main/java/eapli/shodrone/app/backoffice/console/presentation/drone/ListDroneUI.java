@@ -1,16 +1,18 @@
 package eapli.shodrone.app.backoffice.console.presentation.drone;
 
 import eapli.framework.presentation.console.AbstractUI;
+import eapli.shodrone.dronemanagement.application.ListDroneController;
 import eapli.shodrone.dronemanagement.application.ListDroneModelController;
+import eapli.shodrone.dronemanagement.domain.Drone;
 import eapli.shodrone.dronemanagement.domain.DroneModel;
 
 public class ListDroneUI extends AbstractUI {
-    private final ListDroneModelController controller = new ListDroneModelController();
+    private final ListDroneController controller = new ListDroneController();
 
     @Override
     protected boolean doShow() {
 
-        for (DroneModel d: controller.ListDroneModel()) {
+        for (Drone d: controller.ListDrone()) {
             System.out.println(d);
         }
 
@@ -19,6 +21,6 @@ public class ListDroneUI extends AbstractUI {
 
     @Override
     public String headline() {
-        return "DroneModels:";
+        return "Drones:";
     }
 }

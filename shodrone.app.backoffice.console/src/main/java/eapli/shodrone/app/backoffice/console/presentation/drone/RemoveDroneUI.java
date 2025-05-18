@@ -26,6 +26,6 @@ public class RemoveDroneUI extends AbstractUI {
 
     @Override
     public String headline() {
-        return "DroneModels:";
+        return "Drones:";
     }
 }
