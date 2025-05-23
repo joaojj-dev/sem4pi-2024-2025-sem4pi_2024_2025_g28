@@ -1,6 +1,7 @@
-package eapli.shodrone.customermanagement.domain;
+package eapli.shodrone.showmanagement.domain.entities;
 
 import eapli.framework.domain.model.AggregateRoot;
+import eapli.shodrone.customermanagement.domain.Customer;
 import jakarta.persistence.*;
 
 @Entity

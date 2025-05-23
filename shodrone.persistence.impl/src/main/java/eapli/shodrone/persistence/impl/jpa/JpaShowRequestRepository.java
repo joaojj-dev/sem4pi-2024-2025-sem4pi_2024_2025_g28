@@ -1,7 +1,7 @@
 package eapli.shodrone.persistence.impl.jpa;
 
-import eapli.shodrone.customermanagement.domain.ShowRequest;
-import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
+import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
+import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
 import eapli.framework.infrastructure.repositories.impl.jpa.JpaAutoTxRepository;
 import eapli.shodrone.customermanagement.domain.Customer;
 import jakarta.persistence.TypedQuery;

@@ -2,9 +2,8 @@ package eapli.shodrone.app.backoffice.console.presentation.authz.showRequests;
 
 import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
-import eapli.shodrone.customermanagement.application.EditShowRequestController;
-import eapli.shodrone.customermanagement.domain.ShowRequest;
-import lombok.Setter;
+import eapli.shodrone.showmanagement.application.EditShowRequestController;
+import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 
 public class EditShowRequestUI extends AbstractUI {
 

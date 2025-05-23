@@ -21,7 +21,7 @@
 package eapli.shodrone.persistence.impl.inmemory;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
-import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
+import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
 import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
 import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
@@ -34,7 +34,6 @@ import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.repositories.UserRepository;
 import eapli.framework.infrastructure.authz.repositories.impl.inmemory.InMemoryUserRepository;
-import eapli.shodrone.persistence.impl.inmemory.InMemoryFigureRepository;
 
 /**
  *

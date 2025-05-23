@@ -17,7 +17,7 @@
     <class>eapli.shodrone.dronemanagement.domain.DroneModel</class>
     <class>utentemanagement.domain.SignupRequest</class>
     <class>eapli.shodrone.figuremanagement.domain.Category</class>
-    <class>eapli.shodrone.customermanagement.domain.ShowRequest</class>
+    <class>eapli.shodrone.showmanagement.domain.entities.ShowRequest</class>
 
 
     <properties>

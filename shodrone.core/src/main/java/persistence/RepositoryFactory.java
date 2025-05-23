@@ -22,14 +22,13 @@ package persistence;
 import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
 import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
-import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import utentemanagement.repositories.SignupRequestRepository;
 import utentemanagement.repositories.UtenteRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
 import eapli.framework.infrastructure.authz.domain.repositories.UserRepository;
-import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
+import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
 
 /**
  * @author Paulo Gandra Sousa

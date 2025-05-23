@@ -1,9 +1,8 @@
-package eapli.shodrone.customermanagement.repositories;
+package eapli.shodrone.showmanagement.repositories;
 
 import eapli.framework.domain.repositories.DomainRepository;
 import eapli.shodrone.customermanagement.domain.Customer;
-import eapli.shodrone.customermanagement.domain.ShowRequest;
-import eapli.shodrone.customermanagement.domain.VatNumber;
+import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 
 import java.util.List;
 

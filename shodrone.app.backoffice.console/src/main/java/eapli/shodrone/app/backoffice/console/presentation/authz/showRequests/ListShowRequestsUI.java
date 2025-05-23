@@ -2,10 +2,9 @@ package eapli.shodrone.app.backoffice.console.presentation.authz.showRequests;
 
 import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
-import eapli.shodrone.customermanagement.application.ListShowRequestsController;
+import eapli.shodrone.showmanagement.application.ListShowRequestsController;
 import eapli.shodrone.customermanagement.domain.Customer;
-import eapli.shodrone.customermanagement.domain.ShowRequest;
-import eapli.shodrone.customermanagement.domain.VatNumber;
+import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 
 import java.util.List;
 

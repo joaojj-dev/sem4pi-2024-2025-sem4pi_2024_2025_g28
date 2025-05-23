@@ -1,7 +1,7 @@
-package eapli.shodrone.customermanagement.application;
+package eapli.shodrone.showmanagement.application;
 
-import eapli.shodrone.customermanagement.domain.ShowRequest;
-import eapli.shodrone.customermanagement.repositories.ShowRequestRepository;
+import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
+import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
 import persistence.PersistenceContext;
 
 public class EditShowRequestController {

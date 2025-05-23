@@ -1,5 +1,6 @@
-package eapli.shodrone.customermanagement.domain;
+package eapli.shodrone.showmanagement.domain.entities;
 
+import eapli.shodrone.customermanagement.domain.Customer;
 import org.junit.jupiter.api.Test;
 import java.util.List;
 
