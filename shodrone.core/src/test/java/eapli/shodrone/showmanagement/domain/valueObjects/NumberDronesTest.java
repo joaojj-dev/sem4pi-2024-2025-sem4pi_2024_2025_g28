@@ -7,7 +7,7 @@ public class NumberDronesTest {
     @Test
     public void testValidNumber() {
         NumberDrones number = new NumberDrones(5);
-        assertEquals(5, number.value());
+        assertEquals(5, number.numberDrones());
     }
 
     @Test

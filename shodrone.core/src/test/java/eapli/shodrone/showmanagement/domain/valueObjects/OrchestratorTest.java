@@ -7,7 +7,7 @@ public class OrchestratorTest {
     @Test
     public void testValidOrchestrator() {
         Orchestrator orch = new Orchestrator("Main Orchestrator");
-        assertEquals("Main Orchestrator", orch.value());
+        assertEquals("Main Orchestrator", orch.name());
     }
 
     @Test

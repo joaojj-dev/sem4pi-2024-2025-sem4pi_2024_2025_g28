@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.*;
 public class PlaceTest {
     @Test
     public void testValidPlace() {
-        Place place = new Place("ISEP");
-        assertEquals("ISEP", place.value());
+        Place p = new Place("ISEP");
+        assertEquals("ISEP", p.place());
     }
 
     @Test

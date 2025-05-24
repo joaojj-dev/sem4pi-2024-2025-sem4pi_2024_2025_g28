@@ -1,4 +1,43 @@
 package eapli.shodrone.showmanagement.domain.valueObjects;
 
+import jakarta.persistence.Embeddable;
+import java.util.Objects;
+
+@Embeddable
 public class Time {
+    private int hour;
+    private int minute;
+
+    protected Time() {
+    }
+
+    public Time(int hour, int minute) {
+        if (!isValidTime(hour, minute)) {
+            throw new IllegalArgumentException("Invalid hour.");
+        }
+        this.hour = hour;
+        this.minute = minute;
+    }
+
+    private boolean isValidTime(int hour, int minute) {
+        return hour >= 0 && hour < 24 && minute >= 0 && minute < 60;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%02dh:%02dmin", hour, minute);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Time time = (Time) o;
+        return hour == time.hour && minute == time.minute;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(hour, minute);
+    }
 }

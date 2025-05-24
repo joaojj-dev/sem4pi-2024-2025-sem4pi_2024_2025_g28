@@ -7,7 +7,7 @@ public class SequenceTest {
     @Test
     public void testValidSequence() {
         Sequence seq = new Sequence("Sequence-001");
-        assertEquals("Sequence-001", seq.value());
+        assertEquals("Sequence-001", seq.sequence());
     }
 
     @Test
