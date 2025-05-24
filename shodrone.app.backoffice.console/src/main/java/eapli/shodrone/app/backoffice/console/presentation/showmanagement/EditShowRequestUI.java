@@ -1,4 +1,4 @@
-package eapli.shodrone.app.backoffice.console.presentation.authz.showRequests;
+package eapli.shodrone.app.backoffice.console.presentation.showmanagement;
 
 import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;

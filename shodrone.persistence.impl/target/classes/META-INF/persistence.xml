@@ -18,6 +18,8 @@
     <class>utentemanagement.domain.SignupRequest</class>
     <class>eapli.shodrone.figuremanagement.domain.Category</class>
     <class>eapli.shodrone.showmanagement.domain.entities.ShowRequest</class>
+    <class>eapli.shodrone.showmanagement.domain.entities.SequenceOfFigures</class>
+    <class>eapli.shodrone.showmanagement.domain.entities.ShowProposal</class>
 
 
     <properties>

@@ -21,6 +21,7 @@
 package eapli.shodrone.persistence.impl.inmemory;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
 import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
 import eapli.shodrone.dronemanagement.repositories.DroneRepository;
@@ -75,7 +76,7 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 	}
 
 	@Override
-	public CustomerRepository customers(TransactionalContext autoTx) {
+	public CustomerRepository customers(final TransactionalContext autoTx) {
 		return null;
 	}
 
@@ -116,6 +117,16 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 
 	@Override
 	public ShowRequestRepository showRequests() {
+		return null;
+	}
+
+	@Override
+	public ShowProposalRepository showProposals() {
+		return showProposals(null);
+	}
+
+	@Override
+	public ShowProposalRepository showProposals(final TransactionalContext autoTx) {
 		return null;
 	}
 }

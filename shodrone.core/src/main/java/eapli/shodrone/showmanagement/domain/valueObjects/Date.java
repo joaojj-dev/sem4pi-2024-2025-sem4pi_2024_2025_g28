@@ -2,6 +2,7 @@ package eapli.shodrone.showmanagement.domain.valueObjects;
 
 import jakarta.persistence.Embeddable;
 import java.util.Objects;
+import java.time.LocalDate;
 
 @Embeddable
 public class Date {
@@ -15,6 +16,11 @@ public class Date {
     public Date(int day, int month, int year) {
         if (!isValidDate(day, month, year)) {
             throw new IllegalArgumentException("Invalid date.");
+        }
+        LocalDate inputDate = LocalDate.of(year, month, day);
+        LocalDate today = LocalDate.now();
+        if (!inputDate.isAfter(today)) {
+            throw new IllegalArgumentException("The proposal must be scheduled for a future date.");
         }
         this.day = day;
         this.month = month;

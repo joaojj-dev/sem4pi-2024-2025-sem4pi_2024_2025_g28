@@ -108,4 +108,14 @@ public class JpaRepositoryFactory implements RepositoryFactory {
     public JpaShowRequestRepository showRequests() {
         return new JpaShowRequestRepository(Application.settings().getPersistenceUnitName());
     }
+
+    @Override
+    public JpaShowProposalRepository showProposals(final TransactionalContext autoTx) {
+        return new JpaShowProposalRepository(autoTx);
+    }
+
+    @Override
+    public JpaShowProposalRepository showProposals() {
+        return new JpaShowProposalRepository(Application.settings().getPersistenceUnitName());
+    }
 }

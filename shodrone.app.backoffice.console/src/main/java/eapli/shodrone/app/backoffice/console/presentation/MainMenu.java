@@ -53,8 +53,9 @@ import eapli.framework.presentation.console.menu.HorizontalMenuRenderer;
 import eapli.framework.presentation.console.menu.MenuItemRenderer;
 import eapli.framework.presentation.console.menu.MenuRenderer;
 import eapli.framework.presentation.console.menu.VerticalMenuRenderer;
-import eapli.shodrone.app.backoffice.console.presentation.authz.showRequests.ListShowRequestsAction;
-import eapli.shodrone.app.backoffice.console.presentation.authz.showRequests.RegisterShowRequestAction;
+import eapli.shodrone.app.backoffice.console.presentation.showmanagement.ListShowRequestsAction;
+import eapli.shodrone.app.backoffice.console.presentation.showmanagement.RegisterShowRequestAction;
+import eapli.shodrone.app.backoffice.console.presentation.showmanagement.RegisterShowProposalAction;
 
 /**
  * TODO split this class in more specialized classes for each menu
@@ -104,6 +105,9 @@ public class MainMenu extends AbstractUI {
 	private static final int REGISTER_SHOW_REQUEST_OPTION = 1;
 	private static final int LIST_SHOW_REQUESTS_OPTION = 2;
 
+	// SHOW PROPOSAL
+	private static final int REGISTER_SHOW_PROPOSAL_OPTION = 1;
+
 	//EDIT SHOW REQUEST
 
 
@@ -115,6 +119,7 @@ public class MainMenu extends AbstractUI {
 	private static final int CATEGORY_OPTION = 5;
 	private static final int SHOW_REQUEST_OPTION = 6;
 	private static final int DRONES_REQUEST_OPTION = 7;
+	private static final int SHOW_PROPOSAL_OPTION = 8;
 
 
 	private static final String SEPARATOR_LABEL = "--------------";
@@ -205,6 +210,11 @@ public class MainMenu extends AbstractUI {
 			mainMenu.addItem(MenuItem.separator(SEPARATOR_LABEL));
 		}
 
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
+			final var showProposalMenu = buildShowProposalMenu();
+			mainMenu.addSubMenu(SHOW_PROPOSAL_OPTION, showProposalMenu);
+		}
+
 		mainMenu.addItem(EXIT_OPTION, "Exit", new ExitWithMessageAction("Bye, Bye"));
 
 		return mainMenu;
@@ -290,6 +300,13 @@ public class MainMenu extends AbstractUI {
 		menu.addItem(LIST_DRONE_MODELS_OPTION, "List Drone Models", new ListDroneModelAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 
+		return menu;
+	}
+
+	private Menu buildShowProposalMenu() {
+		final var menu = new Menu("Show Proposals >");
+		menu.addItem(REGISTER_SHOW_PROPOSAL_OPTION, "Register Show Proposal", new RegisterShowProposalAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 		return menu;
 	}
 }
