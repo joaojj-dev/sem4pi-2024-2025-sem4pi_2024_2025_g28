@@ -1,12 +1,14 @@
 package eapli.shodrone.showmanagement.domain.entities;
 
 import eapli.framework.domain.model.AggregateRoot;
-import eapli.shodrone.showmanagement.domain.valueObjects.Date;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
-import eapli.shodrone.showmanagement.domain.valueObjects.Time;
 import jakarta.persistence.*;
 
-import java.util.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 @Entity
 public class ShowProposal implements AggregateRoot<Long> {
@@ -15,20 +17,11 @@ public class ShowProposal implements AggregateRoot<Long> {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @AttributeOverrides({
-            @AttributeOverride(name = "day", column = @Column(name = "proposal_day")),
-            @AttributeOverride(name = "month", column = @Column(name = "proposal_month")),
-            @AttributeOverride(name = "year", column = @Column(name = "proposal_year"))
-    })
-    @Embedded
-    private Date date;
+    @Column(name = "date_proposal", nullable = false)
+    private LocalDate date;
 
-    @AttributeOverrides({
-            @AttributeOverride(name = "hour", column = @Column(name = "proposal_hour")),
-            @AttributeOverride(name = "minute", column = @Column(name = "proposal_minute"))
-    })
-    @Embedded
-    private Time time;
+    @Column(name = "proposal_time", nullable = false)
+    private LocalTime time;
 
     @Enumerated(EnumType.STRING)
     private ShowProposalStatus status;
@@ -45,7 +38,7 @@ public class ShowProposal implements AggregateRoot<Long> {
     protected ShowProposal() {
     }
 
-    public ShowProposal(Date date, Time time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones) {
+    public ShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones) {
         if (date == null) throw new IllegalArgumentException("Date cannot be null");
         if (time == null) throw new IllegalArgumentException("Time cannot be null");
         if (status == null) throw new IllegalArgumentException("Status cannot be null");
@@ -59,16 +52,11 @@ public class ShowProposal implements AggregateRoot<Long> {
         this.totalDrones = totalDrones;
     }
 
-    public void addSequenceOfFigures(SequenceOfFigures sequence) {
-        if (sequence == null) throw new IllegalArgumentException("SequenceOfFigures cannot be null");
-        sequencesOfFigures.add(sequence);
-    }
-
-    public Date date() {
+    public LocalDate date() {
         return date;
     }
 
-    public Time time() {
+    public LocalTime time() {
         return time;
     }
 

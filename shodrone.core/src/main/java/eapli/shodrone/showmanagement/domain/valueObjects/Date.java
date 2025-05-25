@@ -1,6 +1,7 @@
 package eapli.shodrone.showmanagement.domain.valueObjects;
 
 import jakarta.persistence.Embeddable;
+import java.time.LocalDate;
 import java.util.Objects;
 
 @Embeddable
@@ -10,6 +11,18 @@ public class Date {
     private int year;
 
     protected Date() {
+    }
+
+    public int year() {
+        return year;
+    }
+
+    public int month() {
+        return month;
+    }
+
+    public int day() {
+        return day;
     }
 
     public Date(int day, int month, int year) {
@@ -47,6 +60,10 @@ public class Date {
 
     private boolean isLeapYear(int year) {
         return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+    }
+
+    public LocalDate toLocalDate() {
+        return LocalDate.of(year, month, day);
     }
 
     @Override

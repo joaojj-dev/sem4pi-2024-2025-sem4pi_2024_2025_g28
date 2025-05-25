@@ -9,6 +9,8 @@ import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
 import persistence.PersistenceContext;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,7 +25,7 @@ public class RegisterShowProposalController {
         return showRequests;
     }
 
-    public void registerShowProposal(Date date, Time time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones) {
+    public void registerShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones) {
         ShowProposal showProposal = new ShowProposal(date, time, status, showRequest, totalDrones);
         showProposalRepository.save(showProposal);
     }

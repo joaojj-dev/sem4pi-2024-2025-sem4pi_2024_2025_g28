@@ -1,6 +1,7 @@
 package eapli.shodrone.showmanagement.domain.valueObjects;
 
 import jakarta.persistence.Embeddable;
+import java.time.LocalTime;
 import java.util.Objects;
 
 @Embeddable
@@ -9,6 +10,14 @@ public class Time {
     private int minute;
 
     protected Time() {
+    }
+
+    public int hour() {
+        return hour;
+    }
+
+    public int minute() {
+        return minute;
     }
 
     public Time(int hour, int minute) {
@@ -21,6 +30,10 @@ public class Time {
 
     private boolean isValidTime(int hour, int minute) {
         return hour >= 0 && hour < 24 && minute >= 0 && minute < 60;
+    }
+
+    public LocalTime toLocalTime() {
+        return LocalTime.of(hour, minute);
     }
 
     @Override

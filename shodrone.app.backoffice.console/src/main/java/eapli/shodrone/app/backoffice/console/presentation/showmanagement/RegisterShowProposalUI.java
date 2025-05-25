@@ -68,7 +68,11 @@ public class RegisterShowProposalUI extends AbstractUI {
             int minute = Integer.parseInt(timeParts[1]);
             Time time = new Time(hour, minute);
 
-            controller.registerShowProposal(date, time, status, selectedRequest, totalDrones);
+            java.time.LocalDate localDate = java.time.LocalDate.of(date.year(), date.month(), date.day());
+
+            java.time.LocalTime localTime = java.time.LocalTime.of(time.hour(), time.minute());
+
+            controller.registerShowProposal(localDate, localTime, status, selectedRequest, totalDrones);
             System.out.println("Show Proposal registered successfully!");
         } catch (Exception e) {
             System.out.println("Error registering Show Proposal: " + e.getMessage());

@@ -24,7 +24,7 @@ public class SequenceOfFiguresTest {
         Date date = new Date(23, 5, 2025);
         Time time = new Time(14, 30);
         ShowRequest showRequest = new ShowRequest(null, "Test TDD", 100, "1h", "Test Place", "14:00");
-        return new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, 5);
+        return new ShowProposal(date.toLocalDate(), time.toLocalTime(), ShowProposalStatus.PENDING, showRequest, 5);
     }
 
     private List<Figure> createFigures() {
