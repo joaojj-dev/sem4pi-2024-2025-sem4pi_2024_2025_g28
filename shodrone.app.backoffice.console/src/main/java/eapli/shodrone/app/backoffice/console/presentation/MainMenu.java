@@ -37,6 +37,7 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.figure.Decomissi
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.ListActiveFiguresAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.SearchFigureAction;
 import eapli.shodrone.app.backoffice.console.presentation.drone.*;
+import eapli.shodrone.app.backoffice.console.presentation.showmanagement.ConfigureTemplateAction;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
@@ -107,6 +108,8 @@ public class MainMenu extends AbstractUI {
 
 	// SHOW PROPOSAL
 	private static final int REGISTER_SHOW_PROPOSAL_OPTION = 1;
+	private static final int SEND_SHOW_PROPOSAL_OPTION = 2;
+	private static final int CONFIGURE_TEMPLATE_OPTION = 3;
 
 	//EDIT SHOW REQUEST
 
@@ -306,6 +309,8 @@ public class MainMenu extends AbstractUI {
 	private Menu buildShowProposalMenu() {
 		final var menu = new Menu("Show Proposals >");
 		menu.addItem(REGISTER_SHOW_PROPOSAL_OPTION, "Register Show Proposal", new RegisterShowProposalAction());
+		//menu.addItem(SEND_SHOW_PROPOSAL_OPTION, "Send Show Proposal", new SendShowProposalAction());
+		menu.addItem(CONFIGURE_TEMPLATE_OPTION, "Configure Proposal Template", new ConfigureTemplateAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 		return menu;
 	}

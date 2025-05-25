@@ -21,6 +21,7 @@
 package eapli.shodrone.persistence.impl.inmemory;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
 import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
@@ -128,5 +129,10 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 	@Override
 	public ShowProposalRepository showProposals(final TransactionalContext autoTx) {
 		return null;
+	}
+
+	@Override
+	public ProposalTemplateRepository proposalTemplates() {
+		return new InMemoryProposalTemplateRepository();
 	}
 }

@@ -25,6 +25,7 @@ import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import eapli.shodrone.persistence.impl.jpa.JpaCategoryRepository;
 import eapli.shodrone.Application;
+import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 import persistence.RepositoryFactory;
 import utentemanagement.repositories.SignupRequestRepository;
 import eapli.framework.domain.repositories.TransactionalContext;
@@ -117,5 +118,15 @@ public class JpaRepositoryFactory implements RepositoryFactory {
     @Override
     public JpaShowProposalRepository showProposals() {
         return new JpaShowProposalRepository(Application.settings().getPersistenceUnitName());
+    }
+
+    @Override
+    public ProposalTemplateRepository proposalTemplates() {
+        return new JpaProposalTemplateRepository("shodronePU");
+    }
+
+
+    public ProposalTemplateRepository proposalTemplates(TransactionalContext autoTx) {
+        return new JpaProposalTemplateRepository(autoTx);
     }
 }

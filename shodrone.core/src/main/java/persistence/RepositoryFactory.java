@@ -24,6 +24,7 @@ import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
+import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import utentemanagement.repositories.SignupRequestRepository;
 import utentemanagement.repositories.UtenteRepository;
@@ -106,4 +107,6 @@ public interface RepositoryFactory {
     ShowProposalRepository showProposals(TransactionalContext autoTx);
 
     ShowProposalRepository showProposals();
+
+    ProposalTemplateRepository proposalTemplates();
 }
