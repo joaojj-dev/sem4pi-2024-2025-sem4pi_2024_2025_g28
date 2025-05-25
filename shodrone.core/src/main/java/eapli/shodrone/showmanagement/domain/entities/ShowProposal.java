@@ -15,9 +15,18 @@ public class ShowProposal implements AggregateRoot<Long> {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @AttributeOverrides({
+            @AttributeOverride(name = "day", column = @Column(name = "proposal_day")),
+            @AttributeOverride(name = "month", column = @Column(name = "proposal_month")),
+            @AttributeOverride(name = "year", column = @Column(name = "proposal_year"))
+    })
     @Embedded
     private Date date;
 
+    @AttributeOverrides({
+            @AttributeOverride(name = "hour", column = @Column(name = "proposal_hour")),
+            @AttributeOverride(name = "minute", column = @Column(name = "proposal_minute"))
+    })
     @Embedded
     private Time time;
 
@@ -27,13 +36,13 @@ public class ShowProposal implements AggregateRoot<Long> {
     @ManyToOne(optional = false)
     private ShowRequest showRequest;
 
+    @Column(name = "total_drones")
     private int totalDrones;
 
     @OneToMany(mappedBy = "showProposal", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SequenceOfFigures> sequencesOfFigures = new ArrayList<>();
 
     protected ShowProposal() {
-
     }
 
     public ShowProposal(Date date, Time time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones) {
