@@ -37,7 +37,7 @@ import eapli.shodrone.app.backoffice.console.presentation.authz.figure.Decomissi
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.ListActiveFiguresAction;
 import eapli.shodrone.app.backoffice.console.presentation.authz.figure.SearchFigureAction;
 import eapli.shodrone.app.backoffice.console.presentation.drone.*;
-import eapli.shodrone.app.backoffice.console.presentation.showmanagement.ConfigureTemplateAction;
+import eapli.shodrone.app.backoffice.console.presentation.showmanagement.*;
 import eapli.shodrone.app.backoffice.console.presentation.utente.AcceptRefuseSignupRequestAction;
 import eapli.shodrone.app.common.console.presentation.authz.MyUserMenu;
 import eapli.shodrone.customermanagement.application.CustomerService;
@@ -54,9 +54,6 @@ import eapli.framework.presentation.console.menu.HorizontalMenuRenderer;
 import eapli.framework.presentation.console.menu.MenuItemRenderer;
 import eapli.framework.presentation.console.menu.MenuRenderer;
 import eapli.framework.presentation.console.menu.VerticalMenuRenderer;
-import eapli.shodrone.app.backoffice.console.presentation.showmanagement.ListShowRequestsAction;
-import eapli.shodrone.app.backoffice.console.presentation.showmanagement.RegisterShowRequestAction;
-import eapli.shodrone.app.backoffice.console.presentation.showmanagement.RegisterShowProposalAction;
 
 /**
  * TODO split this class in more specialized classes for each menu
@@ -309,7 +306,7 @@ public class MainMenu extends AbstractUI {
 	private Menu buildShowProposalMenu() {
 		final var menu = new Menu("Show Proposals >");
 		menu.addItem(REGISTER_SHOW_PROPOSAL_OPTION, "Register Show Proposal", new RegisterShowProposalAction());
-		//menu.addItem(SEND_SHOW_PROPOSAL_OPTION, "Send Show Proposal", new SendShowProposalAction());
+		menu.addItem(SEND_SHOW_PROPOSAL_OPTION, "Send Show Proposal", new SendShowProposalAction());
 		menu.addItem(CONFIGURE_TEMPLATE_OPTION, "Configure Proposal Template", new ConfigureTemplateAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 		return menu;
