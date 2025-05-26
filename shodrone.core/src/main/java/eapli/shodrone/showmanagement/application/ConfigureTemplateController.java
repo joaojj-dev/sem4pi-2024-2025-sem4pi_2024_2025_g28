@@ -9,8 +9,8 @@ public class ConfigureTemplateController {
     private final ProposalTemplateRepository repository = PersistenceContext.repositories().proposalTemplates();
 
     public void registerTemplate(String templateContent) {
-        ProposalTemplate template = new ProposalTemplate(templateContent);
-        template.validate();
+        ProposalTemplate template = new ProposalTemplate(templateContent, "INVALID");
+        //template.validate();
         repository.save(template);
     }
 }

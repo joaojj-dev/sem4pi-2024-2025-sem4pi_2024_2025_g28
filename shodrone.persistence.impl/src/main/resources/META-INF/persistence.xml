@@ -20,6 +20,7 @@
     <class>eapli.shodrone.showmanagement.domain.entities.ShowRequest</class>
     <class>eapli.shodrone.showmanagement.domain.entities.SequenceOfFigures</class>
     <class>eapli.shodrone.showmanagement.domain.entities.ShowProposal</class>
+    <class>eapli.shodrone.showmanagement.domain.ProposalTemplate</class>
 
 
     <properties>

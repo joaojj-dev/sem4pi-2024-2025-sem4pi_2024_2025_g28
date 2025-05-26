@@ -15,18 +15,35 @@ public class ProposalTemplate implements AggregateRoot<Long> {
 
     private String content;
 
+    private String state;
+
     protected ProposalTemplate() {
     }
 
-    public ProposalTemplate(String content) {
+    public ProposalTemplate(String content, String state) {
         if (content == null || content.isBlank()) {
             throw new IllegalArgumentException("Template content cannot be null or blank.");
         }
+        if (state == null || state.isBlank()) {
+            throw new IllegalArgumentException("State cannot be null or blank.");
+        }
         this.content = content;
+        this.state = state;
     }
 
     public String content() {
         return content;
+    }
+
+    public String state() {
+        return state;
+    }
+
+    public void setState(String state) {
+        if (state == null || state.isBlank()) {
+            throw new IllegalArgumentException("State cannot be null or blank.");
+        }
+        this.state = state;
     }
 
     public void validate() {
@@ -45,6 +62,6 @@ public class ProposalTemplate implements AggregateRoot<Long> {
         if (this == other) return true;
         if (!(other instanceof ProposalTemplate)) return false;
         ProposalTemplate that = (ProposalTemplate) other;
-        return content.equals(that.content);
+        return content.equals(that.content) && state.equals(that.state);
     }
 }
