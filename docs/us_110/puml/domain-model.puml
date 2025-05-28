@@ -37,6 +37,13 @@ package "Customer Aggregate" {
     Representative "1..*" --> "1" Customer : represents >
 }
 
+package "Maintenance Type Aggregate" {
+    entity "Maintenance Type" <<entity, root>>
+    entity "Maintenance Records" <<value>>
+
+    "Maintenance Type" "1" --> "*" "Maintenance Records" : has >
+}
+
 package "Drone Model Aggregate" {
     entity Model <<entity, root>>
     class Name <<value>>
@@ -46,6 +53,7 @@ package "Drone Model Aggregate" {
     Model "1" --> "1" Name : has >
     Model "1" --> "1" Manufacturer : has >
     Model "1" --> "1" ProgrammingLanguage : has >
+    Model "1" --> "1" "Maintenance Type" : has >
 }
 
 package "Drone Aggregate" {
