@@ -18,6 +18,7 @@
         <module name="shodrone.app.backoffice.console" />
         <module name="shodrone.core" />
         <module name="shodrone.infrastructure.application" />
+        <module name="CustomerApp" />
         <module name="shodrone.app.bootstrap" />
         <module name="shodrone.persistence.impl" />
         <module name="shodrone.app.user.console" />

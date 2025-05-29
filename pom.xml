@@ -18,7 +18,9 @@
 		<module>shodrone.app.backoffice.console</module>
 		<module>shodrone.app.user.console</module>
 		<module>shodrone.app.bootstrap</module>
-    </modules>
+		<module>CustomerApp</module>
+		<module>CustomerAppServer</module>
+	</modules>
 	<version>0.1.0</version>
 
 
