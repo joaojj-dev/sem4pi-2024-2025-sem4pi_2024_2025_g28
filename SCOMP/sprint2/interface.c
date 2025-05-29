@@ -14,9 +14,9 @@ void show_menu() {
     printf("Option: ");
 }
 
-void run_make(const char *dir) {
+void run_make(const char *dir, int numDrones, int simulationTime) {
     char cmd[256];
-    snprintf(cmd, sizeof(cmd), "make -C %s run", dir);
+    snprintf(cmd, sizeof(cmd), "make -C %s run ARGS=\"%d %d\"", dir, numDrones, simulationTime);
     int status = system(cmd);
     if (status == -1) {
         perror("Failed to execute make");
@@ -24,15 +24,22 @@ void run_make(const char *dir) {
 }
 
 int main() {
-    int choice;
+    int choice, numDrones, simulationTime;
+
+    printf("How many drones do you want for the simulation? ");
+    scanf("%d", &numDrones);
+
+    printf("For how long (in seconds) do you want the simulation? ");
+    scanf("%d", &simulationTime);
+
     do {
         show_menu();
         scanf("%d", &choice);
 
         switch(choice) {
             case 1:
-                run_make("us261");
-                break;
+                run_make("us261", numDrones, simulationTime);
+                break;/*
             case 2:
                 run_make("us262");
                 break;
@@ -47,7 +54,7 @@ int main() {
                 break;
             case 6:
                 run_make("us266");
-                break;
+                break;*/
             case 0:
                 printf("Exiting program.\n");
                 break;

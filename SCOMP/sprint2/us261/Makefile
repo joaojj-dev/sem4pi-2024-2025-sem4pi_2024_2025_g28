@@ -8,4 +8,4 @@ clean:
 	rm -f simulation.o simulation
 
 run: simulation
-	./simulation
+	./simulation $(ARGS)
