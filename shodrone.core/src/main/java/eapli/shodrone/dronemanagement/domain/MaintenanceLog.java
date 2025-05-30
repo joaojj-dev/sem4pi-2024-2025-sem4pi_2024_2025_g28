@@ -1,6 +1,7 @@
 package eapli.shodrone.dronemanagement.domain;
 
 import eapli.framework.domain.model.AggregateRoot;
+import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
@@ -15,6 +16,9 @@ public class MaintenanceLog implements AggregateRoot<Integer>, Serializable {
 
     @Column
     private Date maintenanceDate;
+
+    @ManyToOne(optional = false)
+    private MaintenanceType maintenanceType;
 
     @Column
     private String maintenanceDescription;

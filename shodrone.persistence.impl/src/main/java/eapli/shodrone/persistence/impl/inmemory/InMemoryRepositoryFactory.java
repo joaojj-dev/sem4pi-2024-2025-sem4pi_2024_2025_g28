@@ -21,6 +21,8 @@
 package eapli.shodrone.persistence.impl.inmemory;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import eapli.shodrone.dronemanagement.repositories.MaintenanceTypeRepository;
+import eapli.shodrone.persistence.impl.jpa.JpaMaintenanceTypeRepository;
 import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
@@ -114,6 +116,11 @@ public class InMemoryRepositoryFactory implements RepositoryFactory {
 	@Override
 	public DroneRepository drones() {
 		return new InMemoryDroneRepository();
+	}
+
+	@Override
+	public MaintenanceTypeRepository maintenanceTypes() {
+		return new InMemoryMaintenanceTypeRepository();
 	}
 
 	@Override

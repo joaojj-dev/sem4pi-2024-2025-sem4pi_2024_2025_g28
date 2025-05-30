@@ -12,7 +12,7 @@ import java.util.Objects;
 public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
     @Id
     @GeneratedValue (strategy = GenerationType.AUTO)
-    private int id;
+    private int MaintenanceTypeId;
 
     @Column
     private boolean isEditable = true;
@@ -20,38 +20,34 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
     @Column
     private String maintenanceTypeDescription;
 
-    @OneToMany(mappedBy = "MaintenanceType", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "maintenanceType", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MaintenanceLog> records = new ArrayList<>();
 
     public MaintenanceType(){
-
     }
 
     public MaintenanceType(String description){
+        this.maintenanceTypeDescription = description;
     }
 
     public void addLog(MaintenanceLog log) {
-
+        this.records.add(log);
+        this.isEditable = false;
     };
 
     public void removeLog(int index) {
-
+        this.records.remove(index);
     }
 
     public Iterable<MaintenanceLog> ListLogs() {
-        return null;
+        return this.records;
     }
 
     public int numLogs() {
-        return 0;
+        return this.records.size();
     }
-
-    public MaintenanceLog latestLog() {
-        return null;
-    }
-
     public boolean isEditable(){
-        return false;
+        return this.isEditable;
     }
 
     @Override
@@ -61,6 +57,6 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
 
     @Override
     public Integer identity() {
-        return id;
+        return this.MaintenanceTypeId;
     }
 }
