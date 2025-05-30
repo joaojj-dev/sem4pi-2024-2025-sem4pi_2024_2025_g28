@@ -21,6 +21,7 @@
 package eapli.shodrone.persistence.impl.jpa;
 import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
 import eapli.shodrone.dronemanagement.repositories.DroneRepository;
+import eapli.shodrone.dronemanagement.repositories.MaintenanceTypeRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import eapli.shodrone.persistence.impl.jpa.JpaCategoryRepository;
@@ -103,6 +104,11 @@ public class JpaRepositoryFactory implements RepositoryFactory {
     @Override
     public DroneRepository drones() {
         return new JpaDroneRepository(Application.settings().getPersistenceUnitName());
+    }
+
+    @Override
+    public MaintenanceTypeRepository maintenanceTypes() {
+        return new JpaMaintenanceTypeRepository(Application.settings().getPersistenceUnitName());
     }
 
     @Override
