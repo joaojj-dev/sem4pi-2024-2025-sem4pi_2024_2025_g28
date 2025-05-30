@@ -27,7 +27,7 @@ typedef struct {
 } SharedData;
 
 // function to simulate the behavior of a drone
-void simulate_drone(int id, SharedData *shared, int steps) {
+void simulate_drone(int id, SharedData *shared, int steps, int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {
     srand(time(NULL) + id * 100);
 
     for (int t = 0; t < steps; t++) {
@@ -40,9 +40,9 @@ void simulate_drone(int id, SharedData *shared, int steps) {
             proposed.timestamp = t;
             shared->positions[id].timestamp = t;
         } else {
-            proposed.x = (rand() % 10) - 50;
-            proposed.y = (rand() % 10) - 50;
-            proposed.z = (rand() % 10) - 50;
+            proposed.x = minX + rand() % (maxX - minX + 1);
+            proposed.y = minY + rand() % (maxY - minY + 1);
+            proposed.z = minZ + rand() % (maxZ - minZ + 1);
             proposed.timestamp = t;
         }
 
@@ -83,18 +83,25 @@ int is_position_occupied(DronePosition pos, SharedData *shared, int ignore_id, i
 }
 
 int main(int argc, char *argv[]) {
-    if (argc != 3) {
-        printf("Usage: %s <num_drones> <simulation_time>\n", argv[0]);
+    if (argc != 9) {
+        printf("Usage: %s <num_drones> <simulation_time> <minX> <maxX> <minY> <maxY> <minZ> <maxZ>\n", argv[0]);
         exit(1);
     }
 
     int num_drones = atoi(argv[1]);
     int simulation_time = atoi(argv[2]);
+    int minX = atoi(argv[3]);
+    int maxX = atoi(argv[4]);
+    int minY = atoi(argv[5]);
+    int maxY = atoi(argv[6]);
+    int minZ = atoi(argv[7]);
+    int maxZ = atoi(argv[8]);
 
     if (num_drones < 1 || num_drones > MAX_DRONES_LIMIT) {
         printf("Number of drones must be between 1 and %d.\n", MAX_DRONES_LIMIT);
         exit(1);
     }
+
     if (simulation_time < 1) {
         printf("Simulation time must be at least 1.\n");
         exit(1);
@@ -130,7 +137,7 @@ int main(int argc, char *argv[]) {
     for (int i = 0; i < num_drones; i++) {
         pid_t pid = fork();
         if (pid == 0) {
-            simulate_drone(i, shared, simulation_time);
+            simulate_drone(i, shared, simulation_time, minX, maxX, minY, maxY, minZ, maxZ);
         } else if (pid > 0) {
             pids[i] = pid;
         } else {

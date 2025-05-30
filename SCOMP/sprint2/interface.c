@@ -14,9 +14,9 @@ void show_menu() {
     printf("Option: ");
 }
 
-void run_make(const char *dir, int numDrones, int simulationTime) {
-    char cmd[256];
-    snprintf(cmd, sizeof(cmd), "make -C %s run ARGS=\"%d %d\"", dir, numDrones, simulationTime);
+void run_make(const char *dir, int numDrones, int simulationTime, int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {
+    char cmd[512];
+    snprintf(cmd, sizeof(cmd), "make -C %s run ARGS=\"%d %d %d %d %d %d %d %d\"", dir, numDrones, simulationTime, minX, maxX, minY, maxY, minZ, maxZ);
     int status = system(cmd);
     if (status == -1) {
         perror("Failed to execute make");
@@ -25,12 +25,33 @@ void run_make(const char *dir, int numDrones, int simulationTime) {
 
 int main() {
     int choice, numDrones, simulationTime;
+    int minX, maxX, minY, maxY, minZ, maxZ;
 
-    printf("How many drones do you want for the simulation? ");
+    printf("How many drones do you want for the simulation? (Max 200 drones): ");
     scanf("%d", &numDrones);
+    while (numDrones < 1 || numDrones > 200) {
+        printf("Invalid number of drones. Please enter a number between 1 and 200: ");
+        scanf("%d", &numDrones);
+    }
 
     printf("For how long (in seconds) do you want the simulation? ");
     scanf("%d", &simulationTime);
+
+    printf("Now you have to choose the range of the drones.\n");
+    printf("Enter the minimum range X of the drones (in meters): ");
+    scanf("%d", &minX);
+    printf("Enter the maximum range X of the drones (in meters): ");
+    scanf("%d", &maxX);
+
+    printf("Enter the minimum range Y of the drones (in meters): ");
+    scanf("%d", &minY);
+    printf("Enter the maximum range Y of the drones (in meters): ");
+    scanf("%d", &maxY);
+
+    printf("Enter the minimum range Z of the drones (in meters): ");
+    scanf("%d", &minZ);
+    printf("Enter the maximum range Z of the drones (in meters): ");
+    scanf("%d", &maxZ);
 
     do {
         show_menu();
@@ -38,7 +59,7 @@ int main() {
 
         switch(choice) {
             case 1:
-                run_make("us261", numDrones, simulationTime);
+                run_make("us261", numDrones, simulationTime, minX, maxX, minY, maxY, minZ, maxZ);
                 break;/*
             case 2:
                 run_make("us262");

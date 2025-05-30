@@ -3,6 +3,8 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/CustomerApp/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/CustomerApp/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/CustomerAppServer/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/CustomerAppServer/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RCOMP/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RCOMP/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/backoffice.console/src/main/java" charset="UTF-8" />
