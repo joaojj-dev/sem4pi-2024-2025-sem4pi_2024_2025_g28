@@ -1,22 +1,36 @@
 package eapli.shodrone.dronemanagement.domain;
 
 import eapli.framework.domain.model.AggregateRoot;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.util.Date;
 import java.util.Objects;
 
 @Entity
 public class MaintenanceLog implements AggregateRoot<Integer>, Serializable {
     @Id
     @GeneratedValue (strategy = GenerationType.AUTO)
-    int id;
+    private int id;
+
+    @Column
+    private Date maintenanceDate;
+
+    @Column
+    private String maintenanceDescription;
 
     public MaintenanceLog() {
+    }
 
+    public MaintenanceLog(Long date, String description) {
+    }
+
+    public Date logDate(){
+        return this.maintenanceDate;
+    }
+
+    public String logDescription() {
+        return this.maintenanceDescription;
     }
 
 

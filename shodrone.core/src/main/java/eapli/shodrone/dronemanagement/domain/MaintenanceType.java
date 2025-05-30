@@ -14,6 +14,12 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
     @GeneratedValue (strategy = GenerationType.AUTO)
     private int id;
 
+    @Column
+    private boolean isEditable = true;
+
+    @Column
+    private String maintenanceTypeDescription;
+
     @OneToMany(mappedBy = "MaintenanceType", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MaintenanceLog> records = new ArrayList<>();
 
@@ -21,6 +27,32 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
 
     }
 
+    public MaintenanceType(String description){
+    }
+
+    public void addLog(MaintenanceLog log) {
+
+    };
+
+    public void removeLog(int index) {
+
+    }
+
+    public Iterable<MaintenanceLog> ListLogs() {
+        return null;
+    }
+
+    public int numLogs() {
+        return 0;
+    }
+
+    public MaintenanceLog latestLog() {
+        return null;
+    }
+
+    public boolean isEditable(){
+        return false;
+    }
 
     @Override
     public boolean sameAs(Object other) {
