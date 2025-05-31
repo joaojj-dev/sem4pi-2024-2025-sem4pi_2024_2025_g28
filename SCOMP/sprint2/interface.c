@@ -14,6 +14,15 @@ void show_menu() {
     printf("Option: ");
 }
 
+void run_make_us263(const char *dir, int numDrones, int simulationTime, int minX, int maxX, int minY, int maxY, int minZ, int maxZ, int collision_limit) {
+    char cmd[512];
+    snprintf(cmd, sizeof(cmd), "make -C %s run ARGS=\"%d %d %d %d %d %d %d %d %d\"", dir, numDrones, simulationTime, minX, maxX, minY, maxY, minZ, maxZ, collision_limit);
+    int status = system(cmd);
+    if (status == -1) {
+        perror("Failed to execute make");
+    }
+}
+
 void run_make(const char *dir, int numDrones, int simulationTime, int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {
     char cmd[512];
     snprintf(cmd, sizeof(cmd), "make -C %s run ARGS=\"%d %d %d %d %d %d %d %d\"", dir, numDrones, simulationTime, minX, maxX, minY, maxY, minZ, maxZ);
@@ -60,12 +69,16 @@ int main() {
         switch(choice) {
             case 1:
                 run_make("us261", numDrones, simulationTime, minX, maxX, minY, maxY, minZ, maxZ);
-                break;/*
-            case 2:
-                run_make("us262");
                 break;
             case 3:
-                run_make("us263");
+                int collision_limit;
+                printf("Enter the maximum number of allowed collisions: ");
+                scanf("%d", &collision_limit);
+                run_make_us263("us263", numDrones, simulationTime, minX, maxX, minY, maxY, minZ, maxZ, collision_limit);
+                break;
+            /*
+            case 2:
+                run_make("us262");
                 break;
             case 4:
                 run_make("us264");
@@ -75,7 +88,8 @@ int main() {
                 break;
             case 6:
                 run_make("us266");
-                break;*/
+                break;
+            */
             case 0:
                 printf("Exiting program.\n");
                 break;

@@ -15,5 +15,5 @@ drone.o:	drone.c
 clean:
 	rm -f *.o simulator drone
 
-run:	simulator
-	./simulator
+run: simulator
+	./simulator $(ARGS)

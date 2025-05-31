@@ -1,6 +1,6 @@
 .PHONY: all clean run build-us
 
-all: interface
+all: build-us interface
 
 interface: interface.c
 	gcc -Wall -Wextra -g interface.c -o interface
@@ -8,7 +8,7 @@ interface: interface.c
 clean:
 	rm -f interface
 
-run: interface
+run: all
 	./interface
 
 build-us:

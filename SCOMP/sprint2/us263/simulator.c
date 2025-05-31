@@ -10,11 +10,6 @@
 #include <semaphore.h>
 #include <errno.h>
 
-#define MAX_DRONES 8
-#define MAX_TIME 5 // max steps in the simulation
-#define SIZE 4 // size of each coordinate of the simulated space
-#define COLLISION_LIMIT 2
-
 // struct for each cell in the 3D space
 typedef struct {
     int drone_id; // ID of the drone present in the cell (-1 if empty cell)
@@ -24,8 +19,8 @@ int shm_fd;
 Cell *space;
 sem_t *sem_drone;
 
-void cleanup() {
-    munmap(space, sizeof(Cell) * MAX_TIME * SIZE * SIZE * SIZE);
+void cleanup(int max_time, int size) {
+    munmap(space, sizeof(Cell) * max_time * size * size * size);
     close(shm_fd);
     shm_unlink("/space3d");
     sem_close(sem_drone);
@@ -33,20 +28,20 @@ void cleanup() {
 }
 
 // Calculates the linear index for 3D position and time
-int get_index(int t, int x, int y, int z) {
-    if (x < 0 || y < 0 || z < 0 || x >= SIZE || y >= SIZE || z >= SIZE) {
+int get_index(int t, int x, int y, int z, int size, int max_time) {
+    if (x < 0 || y < 0 || z < 0 || x >= size || y >= size || z >= size) {
         fprintf(stderr, "ERROR: coordinate outside the limits: [%d,%d,%d]\n", x, y, z);
         exit(1);
     }
-    return t * SIZE * SIZE * SIZE + x * SIZE * SIZE + y * SIZE + z;
+    return t * size * size * size + x * size * size + y * size + z;
 }
 
 // Checks collision at position (x, y, z) at time t
-int check_collision(int t, int x, int y, int z, int drone_id) {
+int check_collision(int t, int x, int y, int z, int drone_id, int size, int max_time) {
     sem_wait(sem_drone);
 
-    int position = get_index(t, x, y, z);
-    if (position < 0 || position >= MAX_TIME * SIZE * SIZE * SIZE) {
+    int position = get_index(t, x, y, z, size, max_time);
+    if (position < 0 || position >= max_time * size * size * size) {
         fprintf(stderr, "ERROR: index outside the limits: %d\n", position);
         sem_post(sem_drone);
         exit(1);
@@ -63,8 +58,33 @@ int check_collision(int t, int x, int y, int z, int drone_id) {
     return result;
 }
 
-int main() {
-    atexit(cleanup); // call automatically cleanup function when program terminates
+int main(int argc, char *argv[]) {
+    if (argc != 10) {
+        printf("Usage: %s <num_drones> <simulation_time> <minX> <maxX> <minY> <maxY> <minZ> <maxZ> <collision_limit>\n", argv[0]);
+        exit(1);
+    }
+
+    int num_drones = atoi(argv[1]);
+    int max_time = atoi(argv[2]);
+    int minX = atoi(argv[3]);
+    int maxX = atoi(argv[4]);
+    int minY = atoi(argv[5]);
+    int maxY = atoi(argv[6]);
+    int minZ = atoi(argv[7]);
+    int maxZ = atoi(argv[8]);
+    int collision_limit = atoi(argv[9]);
+
+    int sizeX = maxX - minX + 1;
+    int sizeY = maxY - minY + 1;
+    int sizeZ = maxZ - minZ + 1;
+
+    if (num_drones < 1 || max_time < 1 || sizeX < 1 || sizeY < 1 || sizeZ < 1 || collision_limit < 1) {
+        fprintf(stderr, "ERROR: All parameters must be positive integers.\n");
+        exit(1);
+    }
+
+    // Register cleanup with parameters
+    atexit((void (*)(void))cleanup);
 
     // Creating shared memory for 3D space
     shm_fd = shm_open("/space3d", O_CREAT | O_RDWR, 0666);
@@ -72,17 +92,17 @@ int main() {
         perror("shm_open");
         exit(1);
     }
-    if (ftruncate(shm_fd, sizeof(Cell) * MAX_TIME * SIZE * SIZE * SIZE) == -1) {
+    if (ftruncate(shm_fd, sizeof(Cell) * max_time * sizeX * sizeY * sizeZ) == -1) {
         perror("ftruncate");
         exit(1);
     }
-    space = mmap(NULL, sizeof(Cell) * MAX_TIME * SIZE * SIZE * SIZE,PROT_READ | PROT_WRITE, MAP_SHARED, shm_fd, 0);
+    space = mmap(NULL, sizeof(Cell) * max_time * sizeX * sizeY * sizeZ, PROT_READ | PROT_WRITE, MAP_SHARED, shm_fd, 0);
     if (space == MAP_FAILED) {
         perror("mmap");
         exit(1);
     }
 
-    int total_cells = MAX_TIME * SIZE * SIZE * SIZE;
+    int total_cells = max_time * sizeX * sizeY * sizeZ;
     for (int i = 0; i < total_cells; i++) {
         space[i].drone_id = -1;
     }
@@ -95,11 +115,11 @@ int main() {
         exit(1);
     }
 
-    int pipes[MAX_DRONES][2];      // Pipes for communicating with drones
-    pid_t drone_pids[MAX_DRONES];  // PIDs of drone processes
+    int pipes[num_drones][2];
+    pid_t drone_pids[num_drones];
 
     // Creating drone processes
-    for (int i = 0; i < MAX_DRONES; i++) {
+    for (int i = 0; i < num_drones; i++) {
         if (pipe(pipes[i]) == -1) {
             perror("pipe");
             exit(1);
@@ -109,10 +129,17 @@ int main() {
             exit(1);
         }
         if (drone_pids[i] == 0) {
-            char write_fd[10], id_str[10];
+            char write_fd[10], id_str[10], minX_str[10], maxX_str[10], minY_str[10], maxY_str[10], minZ_str[10], maxZ_str[10], max_time_str[10];
             sprintf(write_fd, "%d", pipes[i][1]);
             sprintf(id_str, "%d", i + 1);
-            execl("./drone", "drone", write_fd, id_str, NULL);
+            sprintf(minX_str, "%d", minX);
+            sprintf(maxX_str, "%d", maxX);
+            sprintf(minY_str, "%d", minY);
+            sprintf(maxY_str, "%d", maxY);
+            sprintf(minZ_str, "%d", minZ);
+            sprintf(maxZ_str, "%d", maxZ);
+            sprintf(max_time_str, "%d", max_time);
+            execl("./drone", "drone", write_fd, id_str, minX_str, maxX_str, minY_str, maxY_str, minZ_str, maxZ_str, max_time_str, NULL);
             perror("execl");
             exit(1);
         }
@@ -120,11 +147,10 @@ int main() {
     }
 
     int collisions = 0;
-    int terminate = 0;  // Flag to close the simulation earlier than expected
+    int terminate = 0;
 
-    // Simulation main loop
-    for (int t = 0; t < MAX_TIME && !terminate; t++) {
-        for (int i = 0; i < MAX_DRONES; i++) {
+    for (int t = 0; t < max_time && !terminate; t++) {
+        for (int i = 0; i < num_drones; i++) {
             int droneinfo[4];
             ssize_t bytes_read = read(pipes[i][0], droneinfo, sizeof(droneinfo));
             if (bytes_read != sizeof(droneinfo)) {
@@ -135,12 +161,12 @@ int main() {
             int x = droneinfo[0], y = droneinfo[1], z = droneinfo[2], id = droneinfo[3];
             printf("SIMULATOR: Drone %d in position [%d,%d,%d] TIME (t=%d)\n", id, x, y, z, t);
 
-            if (x >= SIZE || y >= SIZE || z >= SIZE || x < 0 || y < 0 || z < 0) {
+            if (x < minX || x > maxX || y < minY || y > maxY || z < minZ || z > maxZ) {
                 fprintf(stderr, "ERROR: Drone %d send invalid position [%d,%d,%d]\n", id, x, y, z);
                 continue;
             }
 
-            int other = check_collision(t, x, y, z, id);
+            int other = check_collision(t, x - minX, y - minY, z - minZ, id, sizeX, max_time);
             if (other != -1) {
                 collisions++;
                 printf("COLLISION between drone %d and %d in position [%d,%d,%d] at time %d\n", id, other, x, y, z, t);
@@ -148,18 +174,21 @@ int main() {
                 kill(drone_pids[other - 1], SIGUSR1);
             }
 
-            if (collisions >= COLLISION_LIMIT) {
+            if (collisions >= collision_limit) {
                 printf("Maximum number of collisions reached. Ending drones.\n");
-                for (int j = 0; j < MAX_DRONES; j++) {
+                for (int j = 0; j < num_drones; j++) {
                     kill(drone_pids[j], SIGTERM);
                 }
                 terminate = 1;
                 break;
             }
         }
-        sleep(1); // 1 second delay between each time step
+        sleep(1);
     }
 
-    for (int i = 0; i < MAX_DRONES; i++) wait(NULL);
+    for (int i = 0; i < num_drones; i++) wait(NULL);
+
+    cleanup(max_time, sizeX);
+
     return 0;
 }

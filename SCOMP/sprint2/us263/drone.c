@@ -5,8 +5,6 @@
 #include <string.h>
 #include <time.h>
 
-#define SIZE 4  // same as SIZE constant
-
 int drone_id;
 
 void handle_sigusr1(int sig) {
@@ -21,23 +19,23 @@ void handle_sigusr1(int sig) {
 }
 
 int main(int argc, char *argv[]) {
-    // Arguments validation
-    if (argc != 3) {
-        fprintf(stderr, "ERROR: Correct syntax: %s <fd> <drone_id>\n", argv[0]);
+    if (argc != 10) {
+        fprintf(stderr, "ERROR: Correct syntax: %s <fd> <drone_id> <minX> <maxX> <minY> <maxY> <minZ> <maxZ> <max_time>\n", argv[0]);
         exit(1);
     }
 
-    //Conversion of file descriptor and validation
     int fd = atoi(argv[1]);
-    if (fd <= 0) {
-        fprintf(stderr, "ERROR: invalid file descriptor %s\n", argv[1]);
-        exit(1);
-    }
-
-    // Drone ID conversion and validation
     drone_id = atoi(argv[2]);
-    if (drone_id < 1) { // drone id starts with 1
-        fprintf(stderr, "ERROR: invalid drone id %s\n", argv[2]);
+    int minX = atoi(argv[3]);
+    int maxX = atoi(argv[4]);
+    int minY = atoi(argv[5]);
+    int maxY = atoi(argv[6]);
+    int minZ = atoi(argv[7]);
+    int maxZ = atoi(argv[8]);
+    int max_time = atoi(argv[9]);
+
+    if (fd <= 0 || drone_id < 1 || minX > maxX || minY > maxY || minZ > maxZ || max_time < 1) {
+        fprintf(stderr, "ERROR: invalid arguments\n");
         exit(1);
     }
 
@@ -49,21 +47,19 @@ int main(int argc, char *argv[]) {
 
     srand(time(NULL) + drone_id);
 
-    // Main loop: send drone position in each time step
-    for (int t = 0; t < 5; t++) { // same as MAX_TIME constant
+    for (int t = 0; t < max_time; t++) {
         int pos[4];
-        pos[0] = rand() % SIZE; // x
-        pos[1] = rand() % SIZE; // y
-        pos[2] = rand() % SIZE; // z
+        pos[0] = minX + rand() % (maxX - minX + 1); // x
+        pos[1] = minY + rand() % (maxY - minY + 1); // y
+        pos[2] = minZ + rand() % (maxZ - minZ + 1); // z
         pos[3] = drone_id;
 
-        // Write the pipe position to the simulator
         if (write(fd, pos, sizeof(pos)) != sizeof(pos)) {
             fprintf(stderr, "ERROR: Failed to send drone position %d\n", drone_id);
             exit(1);
         }
         printf("DRONE %d send position [%d, %d, %d]\n", drone_id, pos[0], pos[1], pos[2]);
-        sleep(1); // 1 second delay before send the next position
+        sleep(1);
     }
 
     return 0;
