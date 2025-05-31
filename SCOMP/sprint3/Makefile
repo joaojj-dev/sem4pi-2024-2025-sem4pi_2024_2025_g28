@@ -12,7 +12,7 @@ run: interface
 	./interface
 
 build-us:
-	@for dir in us361; do \
+	@for dir in us361 us363; do \
 		echo "Building in $$dir..."; \
 		make -C $$dir; \
 	done
