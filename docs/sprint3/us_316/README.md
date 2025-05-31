@@ -7,7 +7,6 @@ US316 - As CRM Collaborator, I want to send the show proposal to the customer. T
 and a link to the video preview. The format of the proposal must be one supported by the system and has to be generated
 using the correct plugin. No proposal can be sent to the customer without prior successful tesƟng of its show.
 
-
 ### 1.1 Specifications and feedback from client
 
 > **Question:** Bom dia, nesta parte do template do show proposal: Reference [proposal number] / [date] Show Proposal A "Reference" o "Show Proposal" aparecem 
@@ -26,7 +25,7 @@ using the correct plugin. No proposal can be sent to the customer without prior 
 
 ## 2.1 Excerpt from Domain Model
 
-<!--![Domain Model](svg/US316-DM.svg)-->
+![Domain Model](svg/US316-DM.svg)
 
 ## 2.2 System Sequence Diagram (SSD)
 

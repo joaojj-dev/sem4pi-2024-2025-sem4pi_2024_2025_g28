@@ -17,7 +17,7 @@ The plugin used to validate the proposal template must be previously registered 
 
 ## 2.1 Excerpt from Domain Model
 
-<!--![Domain Model](svg/US318-DM.svg)-->
+![Domain Model](svg/US318-DM.svg)
 
 ## 2.2 System Sequence Diagram (SSD)
 

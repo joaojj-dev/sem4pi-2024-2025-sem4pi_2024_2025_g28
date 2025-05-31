@@ -1,17 +1,107 @@
 @startuml
-package "Figure Aggregate" {
 
-    entity Figure <<entity, root>>
-    class Code <<value>>
-    class Category <<value>>
-    class Version <<value>>
-    class Description <<value>>
+package "Customer Aggregate" {
 
-    Figure "1" --> "1" Code : has >
-    Figure "1" --> "1" Description : has >
-    Figure "1" --> "1" Category : has >
-    Figure "1" --> "1" Version : has >
+    entity Customer <<entity, root>>
+    class VatNumber <<value>>
+    class Name <<value>>
+    class PhoneNumber <<value>>
+    class Email <<value>>
+    class Address <<value>>
+    enum CustomerStatus <<value>> {
+        created
+        regular
+        vip
+        infringed
+        deleted
+    }
 
-    Figure "1" --> "1..*" Drone : composed by >
+    Customer "1" --> "1" VatNumber : has >
+    Customer "1" --> "1" Name : has >
+    Customer "1" --> "1" PhoneNumber : has >
+    Customer "1" --> "1" Email : has >
+    Customer "1" --> "1" Address : has >
+    Customer "1" --> "1" CustomerStatus : has >
+
+    entity Representative <<entity>>
+    class Name <<value>>
+    class Email <<value>>
+    class Position <<value>>
+    class ActiveStatus <<value>>
+
+    Representative "1" --> "1" Name : has >
+    Representative "1" --> "1" Email : has >
+    Representative "1" --> "1" Position : has >
+    Representative "1" --> "1" ActiveStatus : has >
+
+    Representative "1..*" --> "1" Customer : represents >
 }
+
+package "Show Aggregate" {
+
+    entity ShowRequest <<entity, root>>
+    class Place <<value>>
+    class Time <<value>>
+    class NumberDrones <<value>>
+    class Description <<value>>
+    class Duration <<value>>
+    enum ShowRequestStatus <<value>> {
+        concluded
+        pending
+        rejected
+        cancelled
+    }
+
+    ShowRequest "1" --> "1" Place : has >
+    ShowRequest "1" --> "1" Time : has >
+    ShowRequest "1" --> "1" NumberDrones : has >
+    ShowRequest "1" --> "1" Duration : has >
+    ShowRequest "1" --> "1" Description : has >
+    ShowRequest "1" --> "1" ShowRequestStatus : has >
+
+    ShowRequest"1" --> "1" Customer : requested by
+
+    entity ShowProposal <<entity>>
+    class Date <<value>>
+    class Time <<value>>
+    enum ShowProposalStatus <<value>> {
+        accepted
+        pending
+        rejected
+    }
+
+    ShowProposal "1" --> "1" Date : has >
+    ShowProposal "1" --> "1" Time : has >
+    ShowProposal "1" --> "1" ShowProposalStatus : has >
+
+    ShowProposal "1..*" --> "1" ShowRequest : belongs to >
+
+    entity SequenceOfFigures <<entity>>
+    class Sequence <<value>>
+
+    SequenceOfFigures "1" --> "1" Sequence : has >
+
+    SequenceOfFigures "1" --> "1" ShowProposal : belongs to >
+
+    entity Simulation <<entity>>
+    class CollisionReport <<value>>
+    class Orchestrator <<value>>
+
+    entity Coordinate3D <<entity>>
+        class x <<value>>
+        class y <<value>>
+        class z <<value>>
+
+    Coordinate3D "1" --> "1" x : has >
+    Coordinate3D "1" --> "1" y : has >
+    Coordinate3D "1" --> "1" z : has >
+
+
+    Simulation "1" --> "1" CollisionReport : has >
+    Simulation "1" --> "1" Orchestrator : has >
+    Simulation "1" --> "1" Coordinate3D : has >
+
+    Simulation "1" --> "1" ShowProposal : simulates >
+}
+
 @enduml
