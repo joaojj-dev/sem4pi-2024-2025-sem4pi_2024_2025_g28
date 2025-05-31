@@ -1,0 +1,39 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US233 - Add Figure to the Catalogue
+
+autonumber
+
+actor ShowDesigner as SHD
+
+participant ":System" as System
+
+activate SHD
+
+    SHD -> System : asks to add figure to the catalogue
+    activate System
+
+        System --> SHD : requests data (category, description, code, version)
+    deactivate System
+
+    SHD -> System : types figure data
+
+    activate System
+
+        alt Figure is Public (isPublic == true)
+            System -> System : create Figure without customer assigned
+            System -> System : add the active figure to the catalogue
+        else Figure is Private (isPublic == false)
+            System -> System : create a picture including details of the customer who ordered the Figure
+            System -> System : add the private figure to the catalogue
+        end
+
+        System --> SHD : creates the new figure in the catalogue and display its details
+    deactivate System
+
+
+@enduml
