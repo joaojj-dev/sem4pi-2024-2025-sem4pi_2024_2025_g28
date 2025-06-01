@@ -4,7 +4,11 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.Socket;
+import java.time.LocalTime;
 import java.util.Scanner;
+import com.google.gson.*;
+import java.lang.reflect.Type;
+import java.time.LocalDate;
 
 public class CustomerApp {
     private static final String SERVER_ADDRESS = "127.0.0.1"; // localHost ip
@@ -16,90 +20,85 @@ public class CustomerApp {
              DataOutputStream out = new DataOutputStream(socket.getOutputStream());
              Scanner scanner = new Scanner(System.in)) {
 
-            System.out.println("Conectado ao servidor.");
+            System.out.println("Connected to server.");
 
             while (true) {
-                System.out.println("\nEscolha uma opção:");
-                System.out.println("1. Adicionar proposta");
-                System.out.println("2. Obter proposta");
-                System.out.println("3. Listar shows");
-                System.out.println("4. Adicionar show");
-                System.out.println("5. Sair");
-                /*System.out.println("6. Analisar proposta");
-                System.out.println("7. Aceitar proposta");
-                System.out.println("8. Rejeitar proposta");
-                System.out.println("9. Listar datas dos shows");
-                System.out.println("10. Obter informações do show");
-                System.out.println("11. Testar show");
-                System.out.println("12. Conectar drone ao simulador");*/
-                System.out.print("Opção: ");
+                System.out.println("\nChoose an option:");
+                System.out.println("1. List Scheduled Shows of a Customer");
+                System.out.println("2. Exit");
+                System.out.print("Option: ");
                 int option = scanner.nextInt();
-                scanner.nextLine(); // Consumir a quebra de linha
+                scanner.nextLine();
 
                 if (option == 1) {
-                    System.out.print("ID da proposta: ");
-                    String id = scanner.nextLine();
-                    System.out.print("Descrição da proposta: ");
-                    String proposal = scanner.nextLine();
-                    out.writeUTF("ADD_PROPOSAL " + id + " " + proposal);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
+                    out.writeUTF("LIST_SCHEDULED_SHOWS");
+                    String jsonResponse = in.readUTF();
+                    Gson gson = createGsonWithCustomAdapters();
+                    JsonObject response = gson.fromJson(jsonResponse, JsonObject.class);
+
+                    System.out.println("Server Message: " + response.get("message").getAsString());
+                    JsonArray shows = response.getAsJsonArray("shows");
+
+                    System.out.println("Scheduled Shows:");
+                    for (JsonElement showElement : shows) {
+                        JsonObject show = showElement.getAsJsonObject();
+                        System.out.println("--------------------------------------------------");
+                        System.out.println("Show ID: " + show.get("id").getAsString());
+                        System.out.println("Date: " + show.get("date").getAsString());
+                        System.out.println("Time: " + show.get("time").getAsString());
+                        System.out.println("Status: " + show.get("status").getAsString());
+
+                        JsonObject showRequest = show.getAsJsonObject("showRequest");
+                        System.out.println("Place: " + (showRequest.has("place") ? showRequest.get("place").getAsString() : "-"));
+                        System.out.println("Description: " + (showRequest.has("description") ? showRequest.get("description").getAsString() : "-"));
+                        System.out.println("Number of Drones: " + (showRequest.has("numberDrones") ? showRequest.get("numberDrones").getAsString() : "-"));
+                        System.out.println("Duration: " + (showRequest.has("duration") ? showRequest.get("duration").getAsString() : "-"));
+
+                        JsonObject customer = showRequest.getAsJsonObject("customer");
+                        System.out.println("Customer Name: " + (customer.has("name") ? customer.getAsJsonObject("name").get("name").getAsString() : "-"));
+                        System.out.println("Customer VAT: " + (customer.has("vatNumber") ? customer.getAsJsonObject("vatNumber").get("vatNumber").getAsString() : "-"));
+                        System.out.println("Customer Phone: " + (customer.has("phoneNumber") ? customer.getAsJsonObject("phoneNumber").get("phoneNumber").getAsString() : "-"));
+                        System.out.println("Customer Address: " + (customer.has("address") ? customer.getAsJsonObject("address").get("street").getAsString() : "-"));
+                    }
+                    System.out.println("--------------------------------------------------");
                 } else if (option == 2) {
-                    System.out.print("ID da proposta: ");
-                    String id = scanner.nextLine();
-                    out.writeUTF("GET_PROPOSAL " + id);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
-                } else if (option == 3) {
-                    out.writeUTF("LIST_SHOWS");
-                    System.out.println("Resposta do servidor:\n" + in.readUTF());
-                } else if (option == 4) {
-                    System.out.print("Nome do show: ");
-                    String show = scanner.nextLine();
-                    out.writeUTF("ADD_SHOW " + show);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
-                } else if (option == 5) {
-                    System.out.println("Encerrando...");
+                    System.out.println("Terminating...");
                     break;
-                } else if (option == 6) {
-                    System.out.print("ID da proposta: ");
-                    String id = scanner.nextLine();
-                    out.writeUTF("ANALYZE_PROPOSAL " + id);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
-                } else if (option == 7) {
-                    System.out.print("ID da proposta: ");
-                    String id = scanner.nextLine();
-                    out.writeUTF("ACCEPT_PROPOSAL " + id);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
-                } else if (option == 8) {
-                    System.out.print("ID da proposta: ");
-                    String id = scanner.nextLine();
-                    System.out.print("Feedback (opcional): ");
-                    String feedback = scanner.nextLine();
-                    out.writeUTF("REJECT_PROPOSAL " + id + " " + feedback);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
-                } else if (option == 9) {
-                    out.writeUTF("LIST_SHOW_DATES");
-                    System.out.println("Resposta do servidor:\n" + in.readUTF());
-                } else if (option == 10) {
-                    System.out.print("Nome do show: ");
-                    String showName = scanner.nextLine();
-                    out.writeUTF("GET_SHOW_INFO " + showName);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
-                } else if (option == 11) {
-                    System.out.print("Nome do show: ");
-                    String showName = scanner.nextLine();
-                    out.writeUTF("TEST_SHOW " + showName);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
-                } else if (option == 12) {
-                    System.out.print("ID do drone: ");
-                    String droneId = scanner.nextLine();
-                    out.writeUTF("CONNECT_DRONE " + droneId);
-                    System.out.println("Resposta do servidor: " + in.readUTF());
                 } else {
-                    System.out.println("Opção inválida.");
+                    System.out.println("Invalid option.");
                 }
             }
         } catch (IOException e) {
-            System.err.println("Erro de conexão: " + e.getMessage());
+            System.err.println("Connection error: " + e.getMessage());
         }
+    }
+
+    private static Gson createGsonWithCustomAdapters() {
+        return new GsonBuilder()
+                .registerTypeAdapter(LocalDate.class, new JsonSerializer<LocalDate>() {
+                    @Override
+                    public JsonElement serialize(LocalDate src, Type typeOfSrc, JsonSerializationContext context) {
+                        return new JsonPrimitive(src.toString()); // Serializa como String (ISO-8601)
+                    }
+                })
+                .registerTypeAdapter(LocalDate.class, new JsonDeserializer<LocalDate>() {
+                    @Override
+                    public LocalDate deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
+                        return LocalDate.parse(json.getAsString()); // Desserializa a partir de String
+                    }
+                })
+                .registerTypeAdapter(LocalTime.class, new JsonSerializer<LocalTime>() {
+                    @Override
+                    public JsonElement serialize(LocalTime src, Type typeOfSrc, JsonSerializationContext context) {
+                        return new JsonPrimitive(src.toString()); // Serializa como String (HH:mm:ss)
+                    }
+                })
+                .registerTypeAdapter(LocalTime.class, new JsonDeserializer<LocalTime>() {
+                    @Override
+                    public LocalTime deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
+                        return LocalTime.parse(json.getAsString()); // Desserializa a partir de String
+                    }
+                })
+                .create();
     }
 }
