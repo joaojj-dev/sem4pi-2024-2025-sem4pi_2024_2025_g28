@@ -17,4 +17,27 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>lapr4</groupId>
+            <artifactId>shodrone.infrastructure.application</artifactId>
+            <version>0.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>lapr4</groupId>
+            <artifactId>shodrone.core</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>lapr4</groupId>
+            <artifactId>shodrone.persistence.impl</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
+    </dependencies>
+
 </project>
