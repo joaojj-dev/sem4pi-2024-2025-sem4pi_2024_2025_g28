@@ -1,11 +1,14 @@
 package eapli.shodrone.showmanagement.domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 @Embeddable
 public class Duration {
+    @Column(name = "durationHours")
     private int hours;
+    @Column(name = "durationMinutes")
     private int minutes;
 
     protected Duration() {
@@ -25,7 +28,7 @@ public class Duration {
 
     @Override
     public String toString() {
-        return String.format("%dh:%02dmin", hours, minutes);
+        return String.format("%02d:%02d", hours, minutes);
     }
 
     @Override

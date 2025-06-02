@@ -45,9 +45,9 @@ public class ListShowRequestsUI extends AbstractUI {
         } else {
             System.out.println("Available Show Requests:");
             for (ShowRequest request : showRequests) {
-                System.out.printf("ID: %d, Place: %s, Time: %s, Drones: %d, Duration: %s, Description: %s, Status: %s%n",
-                        request.id(), request.place(), request.time(), request.numberDrones(),
-                        request.duration(), request.description(), request.status());
+                System.out.printf("ID: %d, Place: %s, Time: %s, Drones: %s, Duration: %s, Description: %s, Status: %s%n",
+                        request.id(), request.place(), request.time().toString(), request.numberDrones(),
+                        request.duration().toString(), request.description(), request.status());
             }
 
             final Long selectedId = Console.readLong("Enter the ID of the Show Request to edit (or 0 to cancel):");

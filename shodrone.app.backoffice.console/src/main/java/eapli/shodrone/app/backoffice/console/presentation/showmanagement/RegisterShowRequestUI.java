@@ -4,6 +4,11 @@ import eapli.framework.presentation.console.AbstractUI;
 import eapli.framework.io.util.Console;
 import eapli.shodrone.showmanagement.application.RegisterShowRequestController;
 import eapli.shodrone.customermanagement.domain.Customer;
+import eapli.shodrone.showmanagement.domain.valueObjects.Description;
+import eapli.shodrone.showmanagement.domain.valueObjects.NumberDrones;
+import eapli.shodrone.showmanagement.domain.valueObjects.Duration;
+import eapli.shodrone.showmanagement.domain.valueObjects.Place;
+import eapli.shodrone.showmanagement.domain.valueObjects.Time;
 
 import java.util.List;
 
@@ -38,14 +43,57 @@ public class RegisterShowRequestUI extends AbstractUI {
         Customer selectedCustomer = customers.get(customerIndex);
 
         // Capturar os dados do Show Request
-        final String description = Console.readLine("Description:");
-        final int numberDrones = Console.readInteger("Number of Drones:");
-        final String duration = Console.readLine("Duration (e.g., 2h30m):");
-        final String place = Console.readLine("Place:");
-        final String time = Console.readLine("Time (e.g., 14:00):");
+        final String descriptionInput = Console.readLine("Description:");
+        final Description description = new Description(descriptionInput);
+
+        NumberDrones numberDrones = null;
+        while (numberDrones == null) {
+            try {
+                final int numberDronesInput = Console.readInteger("Number of Drones:");
+                numberDrones = new NumberDrones(numberDronesInput);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid number of drones. It cannot be negative. Please try again.");
+            }
+        }
+
+        Duration duration = null;
+        while (duration == null) {
+            try {
+                final String durationInput = Console.readLine("Duration (HH:mm):");
+                String[] durationParts = durationInput.split(":");
+                int durationHours = Integer.parseInt(durationParts[0]);
+                int durationMinutes = Integer.parseInt(durationParts[1]);
+                duration = new Duration(durationHours, durationMinutes);
+            } catch (Exception e) {
+                System.out.println("Invalid duration format. Please use HH:mm.");
+            }
+        }
+
+        final String placeInput = Console.readLine("Place:");
+        final Place place = new Place(placeInput);
+
+        Time time = null;
+        while (time == null) {
+            try {
+                final String timeInput = Console.readLine("Time (HH:mm):");
+                String[] timeParts = timeInput.split(":");
+                int timeHours = Integer.parseInt(timeParts[0]);
+                int timeMinutes = Integer.parseInt(timeParts[1]);
+                time = new Time(timeHours, timeMinutes);
+            } catch (Exception e) {
+                System.out.println("Invalid time format. Please use HH:mm.");
+            }
+        }
 
         try {
-            controller.registerShowRequest(selectedCustomer, description, numberDrones, duration, place, time);
+            controller.registerShowRequest(
+                    selectedCustomer,
+                    description.description(),
+                    numberDrones.numberDrones(),
+                    duration.toString(),
+                    time.toString(),
+                    place.place()
+            );
             System.out.println("Show Request registered successfully!");
         } catch (Exception e) {
             System.out.println("Error registering Show Request: " + e.getMessage());

@@ -2,6 +2,7 @@ package eapli.shodrone.showmanagement.domain.entities;
 
 import eapli.framework.domain.model.AggregateRoot;
 import eapli.shodrone.customermanagement.domain.Customer;
+import eapli.shodrone.showmanagement.domain.valueObjects.*;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,25 +15,37 @@ public class ShowRequest implements AggregateRoot<Long> {
     @ManyToOne
     private Customer customer;
 
-    private String place;
-    private String time;
-    private int numberDrones;
-    private String duration;
-    private String description;
-    private String status;
+    @Embedded
+    private Place place;
+
+    @Embedded
+    private Time time;
+
+    @Embedded
+    private NumberDrones numberDrones;
+
+    @Embedded
+    private Duration duration;
+
+    @Embedded
+    private Description description;
+
+    @Enumerated(EnumType.STRING)
+    private ShowRequestStatus status;
 
     // Construtor vazio para JPA
     protected ShowRequest() {
     }
 
     // Construtor completo
-    public ShowRequest(Customer customer, String description, int numberDrones, String duration, String place, String time) {
+    public ShowRequest(Customer customer, Description description, NumberDrones numberDrones, Duration duration, Place place, Time time, ShowRequestStatus status) {
         this.customer = customer;
         this.description = description;
         this.numberDrones = numberDrones;
         this.duration = duration;
         this.place = place;
         this.time = time;
+        this.status = status;
     }
 
 
@@ -45,60 +58,59 @@ public class ShowRequest implements AggregateRoot<Long> {
         return id;
     }
 
-    public String place() {
+    public Place place() {
         return place;
     }
 
-    public String time() {
+    public Time time() {
         return time;
     }
 
-    public int numberDrones() {
+    public NumberDrones numberDrones() {
         return numberDrones;
     }
 
-    public String duration() {
+    public Duration duration() {
         return duration;
     }
 
-    public String description() {
+    public Description description() {
         return description;
     }
 
-    public String status() {
+    public ShowRequestStatus status() {
         return status;
     }
-
     // Setters
 
-    public void updatePlace(String place) {
+    public void updatePlace(Place place) {
         this.place = place;
     }
 
-    public void updateDescription(String description) {
+    public void updateDescription(Description description) {
         this.description = description;
     }
 
-    public void updateNumberDrones(int numberDrones) {
+    public void updateNumberDrones(NumberDrones numberDrones) {
         this.numberDrones = numberDrones;
     }
 
-    public void updateStatus(String status) {
+    public void updateStatus(ShowRequestStatus status) {
         this.status = status;
     }
 
-    public void updateTime(String time) {
-        this.time = time;
+    public void updateTime(int hour, int minute) {
+        this.time = new Time(hour, minute);
     }
 
-    public void updateDuration(String duration) {
-        this.duration = duration;
+    public void updateDuration(int hours, int minutes) {
+        this.duration = new Duration(hours, minutes);
     }
 
 
     @Override
     public String toString() {
-        return String.format("ShowRequest{id=%d, place='%s', time='%s', numberDrones=%d, duration='%s', description='%s', status='%s'}",
+        return String.format("ShowRequest{id=%d, place='%s', time='%s', numberDrones=%s, duration='%s', description='%s', status='%s'}",
                 id, place, time, numberDrones, duration, description, status);
     }
 
@@ -109,6 +121,6 @@ public class ShowRequest implements AggregateRoot<Long> {
 
     @Override
     public Long identity() {
-        return 0L;
+        return id;
     }
 }

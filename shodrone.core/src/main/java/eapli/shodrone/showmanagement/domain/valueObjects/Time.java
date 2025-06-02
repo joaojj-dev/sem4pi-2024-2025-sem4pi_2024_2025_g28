@@ -1,12 +1,16 @@
 package eapli.shodrone.showmanagement.domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.time.LocalTime;
 import java.util.Objects;
 
 @Embeddable
 public class Time {
+    @Column(name = "startHour")
     private int hour;
+
+    @Column(name = "startMinute")
     private int minute;
 
     protected Time() {
@@ -38,7 +42,7 @@ public class Time {
 
     @Override
     public String toString() {
-        return String.format("%02dh:%02dmin", hour, minute);
+        return String.format("%02d:%02d", hour, minute);
     }
 
     @Override
