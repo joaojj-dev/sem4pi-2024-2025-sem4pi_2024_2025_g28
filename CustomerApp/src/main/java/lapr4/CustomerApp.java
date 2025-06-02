@@ -49,10 +49,10 @@ public class CustomerApp {
                         System.out.println("Status: " + show.get("status").getAsString());
 
                         JsonObject showRequest = show.getAsJsonObject("showRequest");
-                        System.out.println("Place: " + (showRequest.has("place") ? showRequest.get("place").getAsString() : "-"));
-                        System.out.println("Description: " + (showRequest.has("description") ? showRequest.get("description").getAsString() : "-"));
-                        System.out.println("Number of Drones: " + (showRequest.has("numberDrones") ? showRequest.get("numberDrones").getAsString() : "-"));
-                        System.out.println("Duration: " + (showRequest.has("duration") ? showRequest.get("duration").getAsString() : "-"));
+                        System.out.println("Place: " + (showRequest.has("place") ? showRequest.get("place").toString() : "-"));
+                        System.out.println("Description: " + (showRequest.has("description") ? showRequest.get("description").toString() : "-"));
+                        System.out.println("Number of Drones: " + (showRequest.has("numberDrones") ? showRequest.get("numberDrones").toString() : "-"));
+                        System.out.println("Duration: " + (showRequest.has("duration") ? showRequest.get("duration").toString() : "-"));
 
                         JsonObject customer = showRequest.getAsJsonObject("customer");
                         System.out.println("Customer Name: " + (customer.has("name") ? customer.getAsJsonObject("name").get("name").getAsString() : "-"));
