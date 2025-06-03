@@ -39,8 +39,40 @@ public class RegisterShowProposalUI extends AbstractUI {
 
         ShowRequest selectedRequest = showRequests.get(requestIndex);
 
-        final String dateStr = Console.readLine("Date (DD-MM-YYYY):");
+        java.time.LocalDate localDate;
+        while (true) {
+            final String dateStr = Console.readLine("Date (DD-MM-YYYY):");
+            try {
+                String[] dateParts = dateStr.split("-");
+                int day = Integer.parseInt(dateParts[0]);
+                int month = Integer.parseInt(dateParts[1]);
+                int year = Integer.parseInt(dateParts[2]);
+                Date date = new Date(day, month, year);
+
+                localDate = java.time.LocalDate.of(date.year(), date.month(), date.day());
+                if (localDate.isAfter(java.time.LocalDate.now())) {
+                    break;
+                } else {
+                    System.out.println("Error: The date must be in the future.");
+                }
+            } catch (Exception e) {
+                System.out.println("Error: Invalid date format.");
+            }
+        }
+
         final String timeStr = Console.readLine("Time (HH:MM):");
+        java.time.LocalTime localTime;
+        try {
+            String[] timeParts = timeStr.split(":");
+            int hour = Integer.parseInt(timeParts[0]);
+            int minute = Integer.parseInt(timeParts[1]);
+            Time time = new Time(hour, minute);
+
+            localTime = java.time.LocalTime.of(time.hour(), time.minute());
+        } catch (Exception e) {
+            System.out.println("Error: Invalid time format.");
+            return false;
+        }
 
         ShowProposalStatus[] statuses = ShowProposalStatus.values();
         System.out.println("Available statuses:");
@@ -57,21 +89,6 @@ public class RegisterShowProposalUI extends AbstractUI {
         final int totalDrones = Console.readInteger("Total number of drones:");
 
         try {
-            String[] dateParts = dateStr.split("-");
-            int day = Integer.parseInt(dateParts[0]);
-            int month = Integer.parseInt(dateParts[1]);
-            int year = Integer.parseInt(dateParts[2]);
-            Date date = new Date(day, month, year);
-
-            String[] timeParts = timeStr.split(":");
-            int hour = Integer.parseInt(timeParts[0]);
-            int minute = Integer.parseInt(timeParts[1]);
-            Time time = new Time(hour, minute);
-
-            java.time.LocalDate localDate = java.time.LocalDate.of(date.year(), date.month(), date.day());
-
-            java.time.LocalTime localTime = java.time.LocalTime.of(time.hour(), time.minute());
-
             controller.registerShowProposal(localDate, localTime, status, selectedRequest, totalDrones);
             System.out.println("Show Proposal registered successfully!");
         } catch (Exception e) {
