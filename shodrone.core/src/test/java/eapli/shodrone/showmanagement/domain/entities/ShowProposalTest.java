@@ -68,7 +68,7 @@ public class ShowProposalTest {
 
     @Test
     public void testValidShowProposal() {
-        LocalDate date = LocalDate.of(2025, 5, 23);
+        LocalDate date = LocalDate.now().plusDays(1);
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
@@ -98,7 +98,7 @@ public class ShowProposalTest {
 
     @Test
     public void testEquality() {
-        LocalDate date = LocalDate.of(2025, 5, 23);
+        LocalDate date = LocalDate.now().plusDays(1);
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
@@ -111,8 +111,8 @@ public class ShowProposalTest {
 
     @Test
     public void testInequality() {
-        LocalDate date1 = LocalDate.of(2025, 5, 23);
-        LocalDate date2 = LocalDate.of(2025, 5, 24);
+        LocalDate date1 = LocalDate.now().plusDays(1);
+        LocalDate date2 = LocalDate.now().plusDays(2);
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest1 = showRequestTemplate();
         ShowRequest showRequest2 = new ShowRequest(
@@ -131,5 +131,27 @@ public class ShowProposalTest {
         ShowProposal proposal2 = new ShowProposal(date2, time, ShowProposalStatus.REJECTED, showRequest2, totalDrones2);
 
         assertNotEquals(proposal1, proposal2);
+    }
+
+    @Test
+    public void testValidFutureDate() {
+        LocalDate futureDate = LocalDate.now().plusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 5;
+
+        ShowProposal proposal = new ShowProposal(futureDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+
+        assertEquals(futureDate, proposal.date());
+    }
+
+    @Test
+    public void testPastDateThrowsException() {
+        LocalDate pastDate = LocalDate.now().minusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 5;
+
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(pastDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones));
     }
 }

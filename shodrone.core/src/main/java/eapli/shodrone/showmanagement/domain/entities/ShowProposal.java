@@ -32,6 +32,9 @@ public class ShowProposal implements AggregateRoot<Long> {
     @Column(name = "total_drones")
     private int totalDrones;
 
+    @Column(name = "video_link")
+    private String videoLink;
+
     @OneToMany(mappedBy = "showProposal", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SequenceOfFigures> sequencesOfFigures = new ArrayList<>();
 
@@ -39,7 +42,9 @@ public class ShowProposal implements AggregateRoot<Long> {
     }
 
     public ShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones) {
-        if (date == null) throw new IllegalArgumentException("Date cannot be null");
+        if (date == null || !date.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Date must be in the future and cannot be null");
+        }
         if (time == null) throw new IllegalArgumentException("Time cannot be null");
         if (status == null) throw new IllegalArgumentException("Status cannot be null");
         if (showRequest == null) throw new IllegalArgumentException("ShowRequest cannot be null");
@@ -74,6 +79,17 @@ public class ShowProposal implements AggregateRoot<Long> {
 
     public List<SequenceOfFigures> sequencesOfFigures() {
         return sequencesOfFigures;
+    }
+
+    public String videoLink() {
+        return videoLink;
+    }
+
+    public void addVideoLink(String videoLink) {
+        if (videoLink == null || videoLink.isBlank()) {
+            throw new IllegalArgumentException("Video link cannot be null or blank");
+        }
+        this.videoLink = videoLink;
     }
 
     @Override

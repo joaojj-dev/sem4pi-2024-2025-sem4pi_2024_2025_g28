@@ -8,7 +8,6 @@ import eapli.shodrone.figuremanagement.domain.Category;
 import eapli.shodrone.figuremanagement.domain.Code;
 import eapli.shodrone.figuremanagement.domain.Figure;
 import eapli.shodrone.showmanagement.domain.valueObjects.Sequence;
-import eapli.shodrone.showmanagement.domain.valueObjects.Date;
 import eapli.shodrone.showmanagement.domain.valueObjects.Time;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
 import eapli.shodrone.showmanagement.domain.valueObjects.Duration;
@@ -18,6 +17,8 @@ import eapli.shodrone.showmanagement.domain.valueObjects.Place;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowRequestStatus;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,10 +43,10 @@ public class SequenceOfFiguresTest {
 
         ShowRequest showRequest = new ShowRequest(customer, description, numberDrones, duration, place, time, status);
 
-        Date date = new Date(23, 5, 2025);
-        Time proposalTime = new Time(14, 30);
+        LocalDate futureDate = LocalDate.now().plusDays(1);
+        LocalTime proposalTime = LocalTime.of(14, 30);
 
-        return new ShowProposal(date.toLocalDate(), proposalTime.toLocalTime(), ShowProposalStatus.PENDING, showRequest, 5);
+        return new ShowProposal(futureDate, proposalTime, ShowProposalStatus.PENDING, showRequest, 5);
     }
 
     private List<Figure> createFigures() {

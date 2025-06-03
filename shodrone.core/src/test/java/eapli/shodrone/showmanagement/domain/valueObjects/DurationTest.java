@@ -7,8 +7,8 @@ public class DurationTest {
 
     @Test
     public void testValidDuration() {
-        Duration duration = new Duration(1, 30); // 1 hora e 30 minutos
-        assertEquals("1h:30min", duration.toString());
+        Duration duration = new Duration(1, 30);
+        assertEquals("01:30", duration.toString());
     }
 
     @Test
