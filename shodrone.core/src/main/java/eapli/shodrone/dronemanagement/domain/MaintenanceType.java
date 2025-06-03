@@ -3,6 +3,7 @@ package eapli.shodrone.dronemanagement.domain;
 import eapli.framework.domain.model.AggregateRoot;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -15,16 +16,19 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
     @GeneratedValue (strategy = GenerationType.AUTO)
     private int MaintenanceTypeId;
 
+    @Getter
     @Column
     private boolean isEditable = true;
 
     @Column
-    private String maintenanceTypeDescription;
+    private final String maintenanceTypeDescription;
 
+    @Getter
     @OneToMany(mappedBy = "maintenanceType", cascade = CascadeType.ALL, orphanRemoval = true)
-    private ArrayList<MaintenanceLog> records = new ArrayList<>();
+    private List<MaintenanceLog> records = new ArrayList<>();
 
     public MaintenanceType(){
+        this.maintenanceTypeDescription = null;
     }
 
     public MaintenanceType(String description){
@@ -52,8 +56,15 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
         return this.records.size();
     }
 
-    public boolean isEditable() {
-        return this.isEditable;
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.maintenanceTypeDescription).append("{\n");
+        for (MaintenanceLog log : this.records) {
+            sb.append(log).append("\n");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 
     @Override

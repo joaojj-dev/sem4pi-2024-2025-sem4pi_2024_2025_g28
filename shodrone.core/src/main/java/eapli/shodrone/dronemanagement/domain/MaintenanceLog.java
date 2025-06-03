@@ -50,6 +50,13 @@ public class MaintenanceLog implements AggregateRoot<Integer>, Serializable {
     }
 
     @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.maintenanceDescription).append("|").append(this.logDate());
+        return sb.toString();
+    }
+
+    @Override
     public Integer identity() {
         return this.id;
     }
