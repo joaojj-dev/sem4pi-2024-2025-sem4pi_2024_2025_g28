@@ -3,18 +3,12 @@ package eapli.shodrone.showmanagement.domain.entities;
 import eapli.framework.general.domain.model.Designation;
 import eapli.framework.infrastructure.authz.domain.model.*;
 import eapli.shodrone.customermanagement.domain.*;
-import eapli.shodrone.figuremanagement.domain.Category;
-import eapli.shodrone.figuremanagement.domain.Code;
-import eapli.shodrone.figuremanagement.domain.Description;
-import eapli.shodrone.figuremanagement.domain.Figure;
-import eapli.shodrone.showmanagement.domain.valueObjects.Sequence;
-import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
+import eapli.shodrone.showmanagement.domain.valueObjects.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -60,12 +54,23 @@ public class ShowProposalTest {
         );
     }
 
+    private ShowRequest showRequestTemplate() {
+        Customer customer = customerTemplate();
+        eapli.shodrone.showmanagement.domain.valueObjects.Description description = new Description("Test TDD");
+        NumberDrones numberDrones = new NumberDrones(100);
+        Duration duration = new Duration(1, 0);
+        Place place = new Place("Test Place");
+        Time time = new Time(14, 0);
+        ShowRequestStatus status = ShowRequestStatus.PENDING;
+
+        return new ShowRequest(customer, description, numberDrones, duration, place, time, status);
+    }
+
     @Test
     public void testValidShowProposal() {
         LocalDate date = LocalDate.of(2025, 5, 23);
         LocalTime time = LocalTime.of(14, 30);
-        Customer customer = customerTemplate();
-        ShowRequest showRequest = new ShowRequest(customer, "Test TDD", 100, "1h", "Test Place", "14:00");
+        ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
 
         ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
@@ -81,8 +86,7 @@ public class ShowProposalTest {
     public void testInvalidShowProposal() {
         LocalDate date = LocalDate.of(2025, 5, 23);
         LocalTime time = LocalTime.of(14, 30);
-        Customer customer = customerTemplate();
-        ShowRequest showRequest = new ShowRequest(customer, "Test TDD", 100, "1h", "Test Place", "13:49");
+        ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
 
         assertThrows(IllegalArgumentException.class, () -> new ShowProposal(null, time, ShowProposalStatus.PENDING, showRequest, totalDrones));
@@ -96,8 +100,7 @@ public class ShowProposalTest {
     public void testEquality() {
         LocalDate date = LocalDate.of(2025, 5, 23);
         LocalTime time = LocalTime.of(14, 30);
-        Customer customer = customerTemplate();
-        ShowRequest showRequest = new ShowRequest(customer, "Test TDD", 100, "1h", "Test Place", "13:49");
+        ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
 
         ShowProposal proposal1 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
@@ -111,9 +114,16 @@ public class ShowProposalTest {
         LocalDate date1 = LocalDate.of(2025, 5, 23);
         LocalDate date2 = LocalDate.of(2025, 5, 24);
         LocalTime time = LocalTime.of(14, 30);
-        Customer customer = customerTemplate();
-        ShowRequest showRequest1 = new ShowRequest(customer, "Test TDD 1", 100, "1h", "Test Place 1", "13:49");
-        ShowRequest showRequest2 = new ShowRequest(customer, "Test TDD 2", 50, "2h", "Test Place 2", "15:00");
+        ShowRequest showRequest1 = showRequestTemplate();
+        ShowRequest showRequest2 = new ShowRequest(
+                customerTemplate(),
+                new Description("Test TDD 2"),
+                new NumberDrones(50),
+                new Duration(2, 0),
+                new Place("Test Place 2"),
+                new Time(15, 0),
+                ShowRequestStatus.PENDING
+        );
         int totalDrones1 = 5;
         int totalDrones2 = 3;
 
