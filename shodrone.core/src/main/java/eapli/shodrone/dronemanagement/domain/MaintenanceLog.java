@@ -24,9 +24,15 @@ public class MaintenanceLog implements AggregateRoot<Integer>, Serializable {
     private String maintenanceDescription;
 
     public MaintenanceLog() {
+        this.maintenanceDate = new Date();
+        this.maintenanceDescription = null;
     }
 
     public MaintenanceLog(Long date, String description) {
+        if (date == null) {
+            this.maintenanceDate = new Date();
+        }
+        this.maintenanceDescription = description;
     }
 
     public Date logDate(){
