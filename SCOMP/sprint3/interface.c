@@ -6,6 +6,7 @@ void show_menu() {
     printf("Select an option:\n\n");
     printf("1. Initialize hybrid simulation environment (US361)\n");
     printf("2. Notify Report Thread via condition variables upon Collision (US363)\n");
+    printf("3. Integrate Environmental Influences into simulation (US366)\n");
     printf("0. Exit\n\n");
     printf("Option: ");
 }
@@ -59,6 +60,9 @@ int main() {
                 break;
             case 2:
                 run_make("us363", numDrones, simulationTime, minX, maxX, minY, maxY, minZ, maxZ);
+                break;
+            case 3:
+                run_make("us366", numDrones, simulationTime, minX, maxX, minY, maxY, minZ, maxZ);
                 break;
             case 0:
                 printf("Exiting program.\n");
