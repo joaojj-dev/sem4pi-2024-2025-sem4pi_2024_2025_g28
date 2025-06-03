@@ -28,10 +28,16 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
     private List<MaintenanceLog> records = new ArrayList<>();
 
     public MaintenanceType(){
-        this.maintenanceTypeDescription = null;
+        this.maintenanceTypeDescription = "No Description";
     }
 
     public MaintenanceType(String description){
+        if (description == null) {
+            throw(new IllegalArgumentException("Maintenance Type Description must not be null"));
+        }
+        if (description.isBlank()) {
+            throw(new IllegalArgumentException("Maintenance Type Description must have a length grater than 0"));
+        }
         this.maintenanceTypeDescription = description;
     }
 
@@ -39,6 +45,10 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
         this.records.add(log);
         this.isEditable = false;
     };
+
+    public String Description() {
+        return this.maintenanceTypeDescription;
+    }
 
     public void removeLog(int index) {
         this.records.remove(index);
