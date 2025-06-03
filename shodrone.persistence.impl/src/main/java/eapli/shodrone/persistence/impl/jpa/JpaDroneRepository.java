@@ -3,6 +3,7 @@ package eapli.shodrone.persistence.impl.jpa;
 import eapli.framework.infrastructure.repositories.impl.jpa.JpaAutoTxRepository;
 import eapli.shodrone.Application;
 import eapli.shodrone.dronemanagement.domain.Drone;
+import eapli.shodrone.dronemanagement.domain.DroneModel;
 import eapli.shodrone.dronemanagement.domain.SerialNumber;
 import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import jakarta.persistence.TypedQuery;
@@ -36,6 +37,20 @@ public class JpaDroneRepository extends JpaAutoTxRepository<Drone, Integer, Inte
     public List<Drone> findAllDrones() {
         final TypedQuery<Drone> query = entityManager().createQuery(
                 "SELECT d FROM Drone d", Drone.class);
+        return query.getResultList();
+    }
+
+    public List<Drone> findByModel(DroneModel model) {
+        final TypedQuery<Drone> query = entityManager().createQuery(
+                "select d from Drone d where d.droneModel.DroneModelId = :modelId " +
+                        "and d.droneModel.modelName = :modelName " +
+                        "and d.droneModel.manufacturer = :modelManufacturer " +
+                        "and d.droneModel.programmingLanguage = :modelLanguage", Drone.class
+        );
+        query.setParameter("modelId", model.identity());
+        query.setParameter("modelName", model.ModelName());
+        query.setParameter("modelManufacturer", model.Manufacturer());
+        query.setParameter("modelLanguage", model.ProgrammingLanguage());
         return query.getResultList();
     }
 
