@@ -1,5 +1,6 @@
 package eapli.shodrone.drones.domain;
 
+import eapli.shodrone.dronemanagement.domain.Drone;
 import eapli.shodrone.dronemanagement.domain.MaintenanceLog;
 import eapli.shodrone.dronemanagement.domain.MaintenanceType;
 import org.junit.Test;
@@ -9,8 +10,9 @@ import static org.junit.jupiter.api.Assertions.*;
 public class MaintenanceTypeTest {
     @Test
     public void MaintenanceTypeCreateTest() {
-        MaintenanceLog maintenanceLog = new MaintenanceLog();
-        assertNotNull(maintenanceLog);
+        MaintenanceType maintenancetype = new MaintenanceType();
+        assertNotNull(maintenancetype);
+        assertEquals("No Description", maintenancetype.Description());
     }
 
     @Test
@@ -38,5 +40,11 @@ public class MaintenanceTypeTest {
         maintenanceType.addLog(log3);
         assertEquals(3, maintenanceType.numLogs());
         assertEquals("log3", maintenanceType.latestLog().logDescription());
+    }
+
+    @Test
+    public void TestTypeDescription() {
+        assertThrows(IllegalArgumentException.class, () -> new MaintenanceType(null));
+        assertThrows(IllegalArgumentException.class, () -> new MaintenanceType(""));
     }
 }
