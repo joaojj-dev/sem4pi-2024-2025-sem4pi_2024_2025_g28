@@ -8,7 +8,7 @@ public class TimeTest {
     @Test
     public void testValidTime() {
         Time time = new Time(12, 30);
-        assertEquals("12h:30min", time.toString());
+        assertEquals("12:30", time.toString());
     }
 
     @Test
