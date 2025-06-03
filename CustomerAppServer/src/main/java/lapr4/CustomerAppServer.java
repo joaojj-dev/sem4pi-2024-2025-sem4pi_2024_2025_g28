@@ -1,6 +1,8 @@
 package lapr4;
 
+import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
+import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import persistence.PersistenceContext;
 import com.google.gson.*;
@@ -94,11 +96,38 @@ public class CustomerAppServer {
                 return gson.toJson("None show scheduled.");
             }
 
+            JsonArray showsArray = new JsonArray();
+            for (ShowProposal proposal : scheduledShows) {
+                JsonObject showJson = new JsonObject();
+                showJson.addProperty("id", proposal.identity());
+                showJson.addProperty("date", proposal.date().toString());
+                showJson.addProperty("time", proposal.time().toString());
+                showJson.addProperty("status", proposal.status().toString());
+
+                JsonObject showRequestJson = new JsonObject();
+                ShowRequest showRequest = proposal.showRequest();
+                if (showRequest != null) {
+                    showRequestJson.addProperty("place", showRequest.place() != null ? showRequest.place().toString() : "-");
+                    showRequestJson.addProperty("description", showRequest.description() != null ? showRequest.description().toString() : "-");
+                    showRequestJson.addProperty("numberDrones", showRequest.numberDrones() != null ? showRequest.numberDrones().toString() : "-");
+                    showRequestJson.addProperty("duration", showRequest.duration() != null ? showRequest.duration().toString() : "-");
+
+                    JsonObject customerJson = new JsonObject();
+                    Customer customer = showRequest.customer();
+                    if (customer != null) {
+                        customerJson.addProperty("name", customer.name() != null ? customer.name().toString() : "-");
+                        customerJson.addProperty("vatNumber", customer.vatNumber() != null ? customer.vatNumber().toString() : "-");
+                    }
+                    showRequestJson.add("customer", customerJson);
+                }
+                showJson.add("showRequest", showRequestJson);
+                showsArray.add(showJson);
+            }
+
             JsonObject response = new JsonObject();
             response.addProperty("message", "There are scheduled shows!");
-            response.add("shows", gson.toJsonTree(scheduledShows));
+            response.add("shows", showsArray);
 
-            System.out.println("There are scheduled shows!");
             return gson.toJson(response);
         }
     }

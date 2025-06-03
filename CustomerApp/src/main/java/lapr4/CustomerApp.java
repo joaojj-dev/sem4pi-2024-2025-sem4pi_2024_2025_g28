@@ -49,17 +49,15 @@ public class CustomerApp {
                         System.out.println("Status: " + show.get("status").getAsString());
 
                         JsonObject showRequest = show.getAsJsonObject("showRequest");
-                        System.out.println("Place: " + (showRequest.has("place") ? showRequest.get("place").toString() : "-"));
-                        System.out.println("Description: " + (showRequest.has("description") ? showRequest.get("description").toString() : "-"));
-                        System.out.println("Number of Drones: " + (showRequest.has("numberDrones") ? showRequest.get("numberDrones").toString() : "-"));
-                        System.out.println("Duration: " + (showRequest.has("duration") ? showRequest.get("duration").toString() : "-"));
+                        System.out.println("Place: " + (showRequest.has("place") && showRequest.get("place").isJsonPrimitive() ? showRequest.get("place").getAsString() : "-"));
+                        System.out.println("Description: " + (showRequest.has("description") && showRequest.get("description").isJsonPrimitive() ? showRequest.get("description").getAsString() : "-"));
+                        System.out.println("Number of Drones: " + (showRequest.has("numberDrones") && showRequest.get("numberDrones").isJsonPrimitive() ? showRequest.get("numberDrones").getAsString() : "-"));
+                        System.out.println("Duration: " + (showRequest.has("duration") && showRequest.get("duration").isJsonPrimitive() ? showRequest.get("duration").getAsString() : "-"));
 
                         JsonObject customer = showRequest.getAsJsonObject("customer");
-                        System.out.println("Customer Name: " + (customer.has("name") ? customer.getAsJsonObject("name").get("name").getAsString() : "-"));
-                        System.out.println("Customer VAT: " + (customer.has("vatNumber") ? customer.getAsJsonObject("vatNumber").get("vatNumber").getAsString() : "-"));
-                        System.out.println("Customer Phone: " + (customer.has("phoneNumber") ? customer.getAsJsonObject("phoneNumber").get("phoneNumber").getAsString() : "-"));
-                        System.out.println("Customer Address: " + (customer.has("address") ? customer.getAsJsonObject("address").get("street").getAsString() : "-"));
-                    }
+                        System.out.println("Customer Name: " + (customer.has("name") && customer.get("name").isJsonPrimitive() ? customer.get("name").getAsString() : "-"));
+                        System.out.println("Customer VAT: " + (customer.has("vatNumber") && customer.get("vatNumber").isJsonPrimitive() ? customer.get("vatNumber").getAsString() : "-"));
+                        }
                     System.out.println("--------------------------------------------------");
                 } else if (option == 2) {
                     System.out.println("Terminating...");
