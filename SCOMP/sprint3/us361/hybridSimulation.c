@@ -45,8 +45,13 @@ void* logger_thread(void* arg) {
     return NULL;
 }
 
+void drone_sigterm_handler(int signum) {
+    exit(0);
+}
+
 // Drone process: proposes and updates its position
 void drone_process(int id, SharedData* shared) {
+    signal(SIGTERM, drone_sigterm_handler);
     srand(time(NULL) ^ (getpid()<<16) ^ (id * 100));
     for (int step = 0; step < shared->sim_steps; step++) {
         sem_wait(&shared->sem_drones[id]);
@@ -144,6 +149,9 @@ int main(int argc, char *argv[]) {
         for (int i = 0; i < num_drones; i++)
             sem_wait(&shared->sem_main);
     }
+
+    for (int i = 0; i < num_drones; i++)
+        kill(pids[i], SIGTERM);
 
     // wait for drones and logger
     for (int i = 0; i < num_drones; i++) 
