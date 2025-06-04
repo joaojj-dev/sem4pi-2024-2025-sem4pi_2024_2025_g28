@@ -36,6 +36,7 @@ public class MasterUsersBootstrapper extends AbstractUserBootstrapper implements
     public boolean execute() {
         registerAdmin("admin", TestDataConstants.PASSWORD1, "Jane", "Doe Admin",
                 "jane.doe@email.local");
+        registerCrmCollaborator("crm", TestDataConstants.PASSWORD1, "CRM", "Collaborator", "crm.collaborator@example.com");
         return true;
     }
 
@@ -46,6 +47,14 @@ public class MasterUsersBootstrapper extends AbstractUserBootstrapper implements
             final String lastName, final String email) {
         final Set<Role> roles = new HashSet<>();
         roles.add(ShodroneRoles.ADMIN);
+
+        registerUser(username, password, firstName, lastName, email, roles);
+    }
+
+    private void registerCrmCollaborator(final String username, final String password, final String firstName,
+                                         final String lastName, final String email) {
+        final Set<Role> roles = new HashSet<>();
+        roles.add(ShodroneRoles.CRM_COLLABORATOR);
 
         registerUser(username, password, firstName, lastName, email, roles);
     }
