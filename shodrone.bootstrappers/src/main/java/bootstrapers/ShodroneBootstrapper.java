@@ -23,6 +23,9 @@
  */
 package bootstrapers;
 
+import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import eapli.shodrone.customermanagement.domain.*;
+import eapli.framework.general.domain.model.Designation;
 import persistence.PersistenceContext;
 import usermanagement.domain.ShodroneRoles;
 import usermanagement.domain.UserBuilderHelper;
@@ -55,6 +58,8 @@ public class ShodroneBootstrapper implements Action {
 	private final AuthenticationService authenticationService = AuthzRegistry.authenticationService();
 	private final UserRepository userRepository = PersistenceContext.repositories().users();
 
+	private final CustomerRepository customerRepository = PersistenceContext.repositories().customers();
+
 	@Override
 	public boolean execute() {
 		// declare bootstrap actions
@@ -62,6 +67,10 @@ public class ShodroneBootstrapper implements Action {
 
 		registerPowerUser();
 		authenticateForBootstrapping();
+
+		registerCustomer("Customer 1", "123456789", "Street 1", "4000-000", "CREATED", "962345678");
+		registerCustomer("Customer 2", "987654321", "Street 2", "5000-000", "CREATED", "961234567");
+		registerCustomer("Customer 3", "312356790", "Street 3", "6000-000", "CREATED", "913223309");
 
 		// execute all bootstrapping
 		var ret = true;
@@ -94,6 +103,18 @@ public class ShodroneBootstrapper implements Action {
 			LOGGER.trace("Assuming existing record", e);
 			return false;
 		}
+	}
+
+	private void registerCustomer(String name, String vatNumber, String street, String postalCode, String status, String phoneNumber) {
+		Customer customer = new Customer(
+				Designation.valueOf(name),
+				new VatNumber(vatNumber),
+				new Address(street, postalCode),
+				CustomerStatus.valueOf(status),
+				new PhoneNumber(phoneNumber)
+		);
+
+		customerRepository.save(customer);
 	}
 
 	/**

@@ -2,17 +2,25 @@ package eapli.shodrone.app.backoffice.console.presentation.showmanagement;
 
 import eapli.framework.presentation.console.AbstractUI;
 import eapli.framework.io.util.Console;
+import eapli.shodrone.dronemanagement.application.ListDroneModelController;
+import eapli.shodrone.dronemanagement.application.GetDroneModelController;
+import eapli.shodrone.dronemanagement.domain.DroneModel;
+import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.showmanagement.application.RegisterShowProposalController;
 import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 import eapli.shodrone.showmanagement.domain.valueObjects.Date;
 import eapli.shodrone.showmanagement.domain.valueObjects.Time;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
+import persistence.PersistenceContext;
 
-import java.util.List;
+import java.util.*;
 
 public class RegisterShowProposalUI extends AbstractUI {
 
     private final RegisterShowProposalController controller = new RegisterShowProposalController();
+    private final ListDroneModelController listDroneModelController = new ListDroneModelController();
+    private final GetDroneModelController getDroneModelController = new GetDroneModelController();
+    private final DroneRepository droneRepository = PersistenceContext.repositories().drones();
 
     @Override
     protected boolean doShow() {
@@ -86,9 +94,52 @@ public class RegisterShowProposalUI extends AbstractUI {
         }
         ShowProposalStatus status = statuses[statusIndex];
 
-        final int totalDrones = Console.readInteger("Total number of drones:");
+        Map<DroneModel, Integer> dronesInProposal = new HashMap<>();
+        while (true) {
+            System.out.println("Available Drone Models:");
+            List<DroneModel> droneModels = new ArrayList<>();
+            listDroneModelController.ListDroneModel().forEach(droneModels::add);
+
+            if (droneModels.isEmpty()) {
+                System.out.println("No Drone Models available.");
+                break;
+            }
+
+            for (int i = 0; i < droneModels.size(); i++) {
+                System.out.printf("[%d] %s%n", i + 1, droneModels.get(i));
+            }
+
+            final String input = Console.readLine("Enter the number of the Drone Model or 'q' to finish:");
+            if ("q".equalsIgnoreCase(input)) {
+                break;
+            }
+
+            try {
+                int modelIndex = Integer.parseInt(input) - 1;
+                if (modelIndex < 0 || modelIndex >= droneModels.size()) {
+                    System.out.println("Invalid selection.");
+                    continue;
+                }
+
+                DroneModel selectedModel = droneModels.get(modelIndex);
+                int activeDrones = droneRepository.findByModel(selectedModel).size();
+
+                System.out.printf("Active drones available for %s: %d%n", selectedModel, activeDrones);
+                int quantity = Console.readInteger("Enter the number of drones to use:");
+
+                if (quantity <= 0 || quantity > activeDrones) {
+                    System.out.println("Invalid quantity. Must be greater than 0 and less than or equal to the active drones.");
+                    continue;
+                }
+
+                dronesInProposal.put(selectedModel, quantity);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid number.");
+            }
+        }
 
         try {
+            int totalDrones = dronesInProposal.values().stream().mapToInt(Integer::intValue).sum();
             controller.registerShowProposal(localDate, localTime, status, selectedRequest, totalDrones);
             System.out.println("Show Proposal registered successfully!");
         } catch (Exception e) {
