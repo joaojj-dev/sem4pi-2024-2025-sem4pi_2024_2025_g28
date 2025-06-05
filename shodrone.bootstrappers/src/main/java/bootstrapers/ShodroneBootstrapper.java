@@ -26,6 +26,7 @@ package bootstrapers;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import eapli.shodrone.customermanagement.domain.*;
 import eapli.framework.general.domain.model.Designation;
+import eapli.shodrone.dronemanagement.domain.*;
 import persistence.PersistenceContext;
 import usermanagement.domain.ShodroneRoles;
 import usermanagement.domain.UserBuilderHelper;
@@ -72,6 +73,60 @@ public class ShodroneBootstrapper implements Action {
 		registerCustomer("Customer 2", "987654321", "Street 2", "5000-000", "CREATED", "961234567");
 		registerCustomer("Customer 3", "312356790", "Street 3", "6000-000", "CREATED", "913223309");
 
+		registerDroneModel("Model A", "Manufacturer A", "Java");
+		registerDroneModel("Model B", "Manufacturer B", "Python");
+		registerDroneModel("Model C", "Manufacturer C", "C++");
+
+		DroneModel modelA = PersistenceContext.repositories().droneModels().findByName("Model A").orElseThrow();
+		DroneModel modelB = PersistenceContext.repositories().droneModels().findByName("Model B").orElseThrow();
+		DroneModel modelC = PersistenceContext.repositories().droneModels().findByName("Model C").orElseThrow();
+
+		registerDrone("SN001", "ACTIVE", modelA);
+		registerDrone("SN002", "ACTIVE", modelA);
+		registerDrone("SN003", "ACTIVE", modelA);
+		registerDrone("SN004", "ACTIVE", modelA);
+		registerDrone("SN005", "ACTIVE", modelA);
+		registerDrone("SN006", "ACTIVE", modelA);
+		registerDrone("SN007", "ACTIVE", modelA);
+		registerDrone("SN008", "ACTIVE", modelA);
+		registerDrone("SN009", "ACTIVE", modelA);
+		registerDrone("SN010", "ACTIVE", modelA);
+		registerDrone("SN011", "ACTIVE", modelA);
+		registerDrone("SN012", "ACTIVE", modelA);
+		registerDrone("SN013", "ACTIVE", modelA);
+		registerDrone("SN014", "ACTIVE", modelA);
+		registerDrone("SN015", "ACTIVE", modelA);
+		registerDrone("SN016", "ACTIVE", modelB);
+		registerDrone("SN017", "ACTIVE", modelB);
+		registerDrone("SN018", "ACTIVE", modelB);
+		registerDrone("SN019", "ACTIVE", modelB);
+		registerDrone("SN020", "ACTIVE", modelB);
+		registerDrone("SN021", "ACTIVE", modelB);
+		registerDrone("SN022", "ACTIVE", modelB);
+		registerDrone("SN023", "ACTIVE", modelB);
+		registerDrone("SN024", "ACTIVE", modelB);
+		registerDrone("SN025", "ACTIVE", modelB);
+		registerDrone("SN026", "ACTIVE", modelC);
+		registerDrone("SN027", "ACTIVE", modelC);
+		registerDrone("SN028", "ACTIVE", modelC);
+		registerDrone("SN029", "ACTIVE", modelC);
+		registerDrone("SN030", "ACTIVE", modelC);
+		registerDrone("SN031", "ACTIVE", modelC);
+		registerDrone("SN032", "ACTIVE", modelC);
+		registerDrone("SN033", "ACTIVE", modelC);
+		registerDrone("SN034", "ACTIVE", modelC);
+		registerDrone("SN035", "ACTIVE", modelC);
+		registerDrone("SN036", "ACTIVE", modelC);
+		registerDrone("SN037", "ACTIVE", modelC);
+		registerDrone("SN038", "ACTIVE", modelC);
+		registerDrone("SN039", "ACTIVE", modelC);
+		registerDrone("SN040", "ACTIVE", modelC);
+		registerDrone("SN041", "ACTIVE", modelC);
+		registerDrone("SN042", "ACTIVE", modelC);
+		registerDrone("SN043", "ACTIVE", modelC);
+		registerDrone("SN044", "ACTIVE", modelC);
+		registerDrone("SN045", "ACTIVE", modelC);
+
 		// execute all bootstrapping
 		var ret = true;
 		for (final Action boot : actions) {
@@ -115,6 +170,24 @@ public class ShodroneBootstrapper implements Action {
 		);
 
 		customerRepository.save(customer);
+	}
+
+	private void registerDroneModel(String modelName, String manufacturer, String programmingLanguage) {
+		DroneModel droneModel = new DroneModel(
+				new Manufacturer(manufacturer),
+				new ModelName(modelName),
+				new ProgrammingLanguage(programmingLanguage)
+		);
+		PersistenceContext.repositories().droneModels().save(droneModel);
+	}
+
+	private void registerDrone(String serialNumber, String status, DroneModel droneModel) {
+		Drone drone = new Drone(
+				new SerialNumber(serialNumber),
+				Status.valueOf(status),
+				droneModel
+		);
+		PersistenceContext.repositories().drones().save(drone);
 	}
 
 	/**
