@@ -154,4 +154,72 @@ public class ShowProposalTest {
 
         assertThrows(IllegalArgumentException.class, () -> new ShowProposal(pastDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones));
     }
+
+    @Test
+    public void testAddValidDronesToProposal() {
+        LocalDate date = LocalDate.now().plusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 5;
+
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+
+        DroneModel droneModel = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
+        proposal.addDrone(droneModel, 3);
+
+        assertEquals(1, proposal.drones().size());
+        assertEquals(3, proposal.drones().get(droneModel).intValue());
+    }
+
+    @Test
+    public void testAddDronesExceedingInventoryLimit() {
+        LocalDate date = LocalDate.now().plusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 5;
+
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+
+        DroneModel droneModel = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
+
+        // Simula que o inventário tem apenas 2 drones ativos deste modelo
+        int activeDronesInInventory = 2;
+
+        assertThrows(IllegalArgumentException.class, () -> proposal.addDrone(droneModel, activeDronesInInventory + 1));
+    }
+
+    @Test
+    public void testAddMultipleDroneModelsToProposal() {
+        LocalDate date = LocalDate.now().plusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 10;
+
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+
+        DroneModel droneModel1 = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
+        DroneModel droneModel2 = new DroneModel(new Manufacturer("Parrot"), new ModelName("Anafi"), new ProgrammingLanguage("Python"));
+
+        proposal.addDrone(droneModel1, 3);
+        proposal.addDrone(droneModel2, 5);
+
+        assertEquals(2, proposal.drones().size());
+        assertEquals(3, proposal.drones().get(droneModel1).intValue());
+        assertEquals(5, proposal.drones().get(droneModel2).intValue());
+    }
+
+    @Test
+    public void testAddZeroOrNegativeDronesThrowsException() {
+        LocalDate date = LocalDate.now().plusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 5;
+
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+
+        DroneModel droneModel = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
+
+        assertThrows(IllegalArgumentException.class, () -> proposal.addDrone(droneModel, 0));
+        assertThrows(IllegalArgumentException.class, () -> proposal.addDrone(droneModel, -1));
+    }
 }
