@@ -42,6 +42,9 @@ import eapli.framework.strings.util.Strings;
 import eapli.framework.validations.Invariants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import eapli.shodrone.figuremanagement.domain.*;
+import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
+import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 
 /**
  * Bootstrapping data app
@@ -58,7 +61,8 @@ public class ShodroneBootstrapper implements Action {
 	private final AuthorizationService authz = AuthzRegistry.authorizationService();
 	private final AuthenticationService authenticationService = AuthzRegistry.authenticationService();
 	private final UserRepository userRepository = PersistenceContext.repositories().users();
-
+	private final CategoryRepository categoryRepository = PersistenceContext.repositories().categories();
+	private final FigureRepository figureRepository = PersistenceContext.repositories().figures();
 	private final CustomerRepository customerRepository = PersistenceContext.repositories().customers();
 
 	@Override
@@ -126,6 +130,10 @@ public class ShodroneBootstrapper implements Action {
 		registerDrone("SN043", "ACTIVE", modelC);
 		registerDrone("SN044", "ACTIVE", modelC);
 		registerDrone("SN045", "ACTIVE", modelC);
+		registerCategory("Categoria TDD");
+		Customer customer = customerRepository.findAll().iterator().next(); // ou seleciona o cliente pretendido
+		SystemUser user = userRepository.findAll().iterator().next(); // ou seleciona o utilizador pretendido
+		registerFigure("Categoria TDD", "Figura de Teste", "F001", "v1", true, null, user);
 
 		// execute all bootstrapping
 		var ret = true;
@@ -188,6 +196,27 @@ public class ShodroneBootstrapper implements Action {
 				droneModel
 		);
 		PersistenceContext.repositories().drones().save(drone);
+	}
+
+	// Método para registar categoria
+	private void registerCategory(String name) {
+		Category category = new Category(name);
+		categoryRepository.save(category);
+	}
+
+	// Método para registar figura
+	private void registerFigure(String categoryName, String description, String code, String version, boolean isPublic, Customer customer, SystemUser createdBy) {
+		Category category = categoryRepository.ofIdentity(categoryName).orElseThrow();
+		Figure figure = new Figure(
+				category,
+				new Description(description),
+				new Code(code),
+				version,
+				isPublic,
+				customer,
+				createdBy
+		);
+		figureRepository.save(figure);
 	}
 
 	/**
