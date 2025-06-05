@@ -6,19 +6,14 @@ import eapli.framework.infrastructure.authz.domain.model.SystemUserBuilder;
 import eapli.shodrone.customermanagement.domain.*;
 import eapli.shodrone.figuremanagement.domain.Category;
 import eapli.shodrone.figuremanagement.domain.Code;
+import eapli.shodrone.figuremanagement.domain.Description;
 import eapli.shodrone.figuremanagement.domain.Figure;
 import eapli.shodrone.showmanagement.domain.valueObjects.Sequence;
+import eapli.shodrone.showmanagement.domain.valueObjects.Date;
 import eapli.shodrone.showmanagement.domain.valueObjects.Time;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
-import eapli.shodrone.showmanagement.domain.valueObjects.Duration;
-import eapli.shodrone.showmanagement.domain.valueObjects.Description;
-import eapli.shodrone.showmanagement.domain.valueObjects.NumberDrones;
-import eapli.shodrone.showmanagement.domain.valueObjects.Place;
-import eapli.shodrone.showmanagement.domain.valueObjects.ShowRequestStatus;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -26,27 +21,10 @@ import static org.junit.jupiter.api.Assertions.*;
 public class SequenceOfFiguresTest {
 
     private ShowProposal createShowProposal() {
-        Customer customer = new Customer(
-                Designation.valueOf("Customer TDD"),
-                new VatNumber("123456789"),
-                new Address("Test Street", "4000-000"),
-                CustomerStatus.valueOf("CREATED"),
-                new PhoneNumber("962345678")
-        );
-
-        Description description = new Description("Test TDD");
-        NumberDrones numberDrones = new NumberDrones(100);
-        Duration duration = new Duration(1, 0);
-        Place place = new Place("Test Place");
-        Time time = new Time(14, 0);
-        ShowRequestStatus status = ShowRequestStatus.PENDING;
-
-        ShowRequest showRequest = new ShowRequest(customer, description, numberDrones, duration, place, time, status);
-
-        LocalDate futureDate = LocalDate.now().plusDays(1);
-        LocalTime proposalTime = LocalTime.of(14, 30);
-
-        return new ShowProposal(futureDate, proposalTime, ShowProposalStatus.PENDING, showRequest, 5);
+        Date date = new Date(23, 5, 2025);
+        Time time = new Time(14, 30);
+        ShowRequest showRequest = new ShowRequest(null, "Test TDD", 100, "1h", "Test Place", "14:00");
+        return new ShowProposal(date.toLocalDate(), time.toLocalTime(), ShowProposalStatus.PENDING, showRequest, 5);
     }
 
     private List<Figure> createFigures() {
@@ -68,7 +46,7 @@ public class SequenceOfFiguresTest {
         return List.of(
                 new Figure(
                         new Category("Category TDD"),
-                        new eapli.shodrone.figuremanagement.domain.Description("TDD description"), // Nome qualificado
+                        new Description("TDD description"),
                         new Code("123"),
                         "v1",
                         true,
@@ -77,7 +55,7 @@ public class SequenceOfFiguresTest {
                 ),
                 new Figure(
                         new Category("Category TDD 2"),
-                        new eapli.shodrone.figuremanagement.domain.Description("TDD description 2"), // Nome qualificado
+                        new Description("TDD description 2"),
                         new Code("456"),
                         "v2",
                         false,

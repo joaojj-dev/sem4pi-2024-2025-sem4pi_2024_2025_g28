@@ -3,6 +3,9 @@ package eapli.shodrone.showmanagement.domain.entities;
 import eapli.framework.general.domain.model.Designation;
 import eapli.framework.infrastructure.authz.domain.model.*;
 import eapli.shodrone.customermanagement.domain.*;
+import eapli.shodrone.dronemanagement.domain.DroneModel;
+import eapli.shodrone.dronemanagement.domain.Manufacturer;
+import eapli.shodrone.dronemanagement.domain.ModelName;
 import eapli.shodrone.showmanagement.domain.valueObjects.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -221,5 +224,36 @@ public class ShowProposalTest {
 
         assertThrows(IllegalArgumentException.class, () -> proposal.addDrone(droneModel, 0));
         assertThrows(IllegalArgumentException.class, () -> proposal.addDrone(droneModel, -1));
+    }
+
+    @Test
+    public void testAddFigureToShowProposalViaSequenceOfFigures() {
+        // Arrange
+        LocalDate date = LocalDate.now().plusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 5;
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+
+        // Criação de uma Figure
+        SystemUser user = userTemplate();
+        eapli.shodrone.figuremanagement.domain.Category category = new eapli.shodrone.figuremanagement.domain.Category("Categoria TDD");
+        eapli.shodrone.figuremanagement.domain.Description desc = new eapli.shodrone.figuremanagement.domain.Description("Descrição TDD");
+        eapli.shodrone.figuremanagement.domain.Code code = new eapli.shodrone.figuremanagement.domain.Code("F001");
+        eapli.shodrone.figuremanagement.domain.Figure figure = new eapli.shodrone.figuremanagement.domain.Figure(
+                category, desc, code, "v1", true, null, user
+        );
+
+        // Criação da Sequence
+        Sequence sequence = new Sequence("Seq-01");
+
+        // Criação da SequenceOfFigures
+        SequenceOfFigures sequenceOfFigures = new SequenceOfFigures(sequence, proposal, java.util.List.of(figure));
+
+        // Assert
+        assertEquals(1, sequenceOfFigures.figures().size());
+        assertTrue(sequenceOfFigures.figures().contains(figure));
+        assertEquals(proposal, sequenceOfFigures.showProposal());
+        assertEquals(sequence, sequenceOfFigures.sequence());
     }
 }
