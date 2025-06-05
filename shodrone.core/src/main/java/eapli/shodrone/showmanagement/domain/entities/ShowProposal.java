@@ -76,7 +76,9 @@ public class ShowProposal implements AggregateRoot<Long> {
     public int totalDrones() {
         return totalDrones;
     }
-
+    public Long id() {
+        return this.id;
+    }
     public List<SequenceOfFigures> sequencesOfFigures() {
         return sequencesOfFigures;
     }
@@ -120,6 +122,11 @@ public class ShowProposal implements AggregateRoot<Long> {
                 status == that.status &&
                 Objects.equals(showRequest, that.showRequest) &&
                 totalDrones == that.totalDrones;
+    }
+
+    @Override
+    public String toString() {
+        return "Proposta em " + date + " às " + time + " (ID: " + id + ")";
     }
 
     @Override

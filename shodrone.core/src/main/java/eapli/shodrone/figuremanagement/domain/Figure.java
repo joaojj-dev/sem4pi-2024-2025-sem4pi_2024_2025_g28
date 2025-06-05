@@ -133,4 +133,8 @@ public class Figure implements AggregateRoot<Long>, Serializable {
     public Long identity() {
         return this.id;
     }
+    @Override
+    public String toString() {
+        return "Figura: " + " (ID: " + id + ")";
+    }
 }
