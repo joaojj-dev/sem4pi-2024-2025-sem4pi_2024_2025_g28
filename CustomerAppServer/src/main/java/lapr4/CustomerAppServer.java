@@ -55,6 +55,9 @@ public class CustomerAppServer {
                     } else if (command.equals("ACCEPT_REJECT_PROPOSAL")) {
                         String jsonRequest = in.readUTF();
                         out.writeUTF(acceptOrRejectProposal(jsonRequest));
+                    } else if (command.equals("LIST_SHOW_INFO")) {
+                        String jsonRequest = in.readUTF();
+                        out.writeUTF(handleListShowInfo(jsonRequest));
                     } else {
                         out.writeUTF("Invalid command.");
                     }
@@ -159,6 +162,50 @@ public class CustomerAppServer {
 
             JsonObject response = new JsonObject();
             response.addProperty("message", "Proposal " + action + "ed successfully.");
+            return gson.toJson(response);
+        }
+
+        private String handleListShowInfo(String jsonRequest) {
+            Gson gson = createGsonWithCustomAdapters();
+            JsonObject request = gson.fromJson(jsonRequest, JsonObject.class);
+            String vatNumber = request.get("vatNumber").getAsString();
+
+            List<ShowProposal> proposals = (List<ShowProposal>) showProposalRepository.findAll();
+            JsonArray showsArray = new JsonArray();
+
+            for (ShowProposal proposal : proposals) {
+                ShowRequest showRequest = proposal.showRequest();
+                if (showRequest != null && showRequest.customer() != null
+                        && showRequest.customer().vatNumber() != null
+                        && showRequest.customer().vatNumber().toString().equals(vatNumber)) {
+
+                    JsonObject showJson = new JsonObject();
+                    showJson.addProperty("id", proposal.id());
+                    showJson.addProperty("date", proposal.date().toString());
+                    showJson.addProperty("status", proposal.status().toString());
+                    showJson.addProperty("duration", showRequest.duration() != null ? showRequest.duration().toString() : "-");
+                    showJson.addProperty("totalDrones", proposal.totalDrones());
+
+                    // Figures
+                    JsonArray figuresArray = new JsonArray();
+                    if (proposal.sequencesOfFigures() != null) {
+                        proposal.sequencesOfFigures().forEach(seq -> {
+                            if (seq.figures() != null) {
+                                seq.figures().forEach(f -> {
+                                    if (f != null && f.code() != null) {
+                                        figuresArray.add(f.code().toString());
+                                    }
+                                });
+                            }
+                        });
+                    }
+                    showJson.add("figures", figuresArray);
+
+                    showsArray.add(showJson);
+                }
+            }
+            JsonObject response = new JsonObject();
+            response.add("shows", showsArray);
             return gson.toJson(response);
         }
     }
