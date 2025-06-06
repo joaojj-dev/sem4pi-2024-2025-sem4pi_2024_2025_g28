@@ -11,7 +11,7 @@ import java.lang.reflect.Type;
 import java.time.LocalDate;
 
 public class CustomerApp {
-    private static final String SERVER_ADDRESS = "127.0.0.1"; // localHost ip
+    private static final String SERVER_ADDRESS = "127.0.0.1";
     private static final int SERVER_PORT = 12345;
 
     public static void main(String[] args) {
@@ -33,17 +33,46 @@ public class CustomerApp {
 
                 if (option == 1) {
                     out.writeUTF("LIST_SCHEDULED_SHOWS");
+                    out.writeUTF("{}");
                     String jsonResponse = in.readUTF();
                     Gson gson = createGsonWithCustomAdapters();
                     JsonObject response = gson.fromJson(jsonResponse, JsonObject.class);
+                    JsonArray customers = response.getAsJsonArray("customers");
 
-                    System.out.println("Server Message: " + response.get("message").getAsString());
-                    JsonArray shows = response.getAsJsonArray("shows");
+                    if (customers.size() == 0) {
+                        System.out.println("No customers found.");
+                        continue;
+                    }
+
+                    System.out.println("Available Customers:");
+                    for (int i = 0; i < customers.size(); i++) {
+                        JsonObject customer = customers.get(i).getAsJsonObject();
+                        System.out.println((i + 1) + ". Name: " + customer.get("name").getAsString() +
+                                " | VAT: " + customer.get("vatNumber").getAsString());
+                    }
+                    System.out.print("Select customer number: ");
+                    int customerIndex = scanner.nextInt();
+                    scanner.nextLine();
+                    if (customerIndex < 1 || customerIndex > customers.size()) {
+                        System.out.println("Invalid customer selection.");
+                        continue;
+                    }
+                    String vatNumber = customers.get(customerIndex - 1).getAsJsonObject().get("vatNumber").getAsString();
+
+                    JsonObject request = new JsonObject();
+                    request.addProperty("vatNumber", vatNumber);
+                    out.writeUTF("LIST_SCHEDULED_SHOWS");
+                    out.writeUTF(request.toString());
+
+                    String showsResponse = in.readUTF();
+                    JsonObject showsObj = gson.fromJson(showsResponse, JsonObject.class);
+
+                    System.out.println("Server Message: " + showsObj.get("message").getAsString());
+                    JsonArray shows = showsObj.getAsJsonArray("shows");
 
                     System.out.println("Scheduled Shows:");
                     for (JsonElement showElement : shows) {
                         JsonObject show = showElement.getAsJsonObject();
-                        System.out.println("--------------------------------------------------");
                         System.out.println("Show ID: " + show.get("id").getAsString());
                         System.out.println("Date: " + show.get("date").getAsString());
                         System.out.println("Time: " + show.get("time").getAsString());
@@ -58,15 +87,44 @@ public class CustomerApp {
                         JsonObject customer = showRequest.getAsJsonObject("customer");
                         System.out.println("Customer Name: " + (customer.has("name") && customer.get("name").isJsonPrimitive() ? customer.get("name").getAsString() : "-"));
                         System.out.println("Customer VAT: " + (customer.has("vatNumber") && customer.get("vatNumber").isJsonPrimitive() ? customer.get("vatNumber").getAsString() : "-"));
-                        }
-                    System.out.println("--------------------------------------------------");
+                    }
+                    System.out.println();
                 } else if (option == 2) {
                     out.writeUTF("LIST_SCHEDULED_SHOWS");
+                    out.writeUTF("{}");
                     String jsonResponse = in.readUTF();
                     Gson gson = createGsonWithCustomAdapters();
                     JsonObject response = gson.fromJson(jsonResponse, JsonObject.class);
+                    JsonArray customers = response.getAsJsonArray("customers");
 
-                    JsonArray shows = response.getAsJsonArray("shows");
+                    if (customers.size() == 0) {
+                        System.out.println("No customers found.");
+                        continue;
+                    }
+
+                    System.out.println("Available Customers:");
+                    for (int i = 0; i < customers.size(); i++) {
+                        JsonObject customer = customers.get(i).getAsJsonObject();
+                        System.out.println((i + 1) + ". Name: " + customer.get("name").getAsString() +
+                                " | VAT: " + customer.get("vatNumber").getAsString());
+                    }
+                    System.out.print("Select customer number: ");
+                    int customerIndex = scanner.nextInt();
+                    scanner.nextLine();
+                    if (customerIndex < 1 || customerIndex > customers.size()) {
+                        System.out.println("Invalid customer selection.");
+                        continue;
+                    }
+                    String vatNumber = customers.get(customerIndex - 1).getAsJsonObject().get("vatNumber").getAsString();
+
+                    JsonObject requestShows = new JsonObject();
+                    requestShows.addProperty("vatNumber", vatNumber);
+                    out.writeUTF("LIST_SCHEDULED_SHOWS");
+                    out.writeUTF(requestShows.toString());
+
+                    String showsResponse = in.readUTF();
+                    JsonObject showsObj = gson.fromJson(showsResponse, JsonObject.class);
+                    JsonArray shows = showsObj.getAsJsonArray("shows");
                     System.out.println("Available Show Proposals:");
                     for (JsonElement showElement : shows) {
                         JsonObject show = showElement.getAsJsonObject();
@@ -126,25 +184,25 @@ public class CustomerApp {
                 .registerTypeAdapter(LocalDate.class, new JsonSerializer<LocalDate>() {
                     @Override
                     public JsonElement serialize(LocalDate src, Type typeOfSrc, JsonSerializationContext context) {
-                        return new JsonPrimitive(src.toString()); // Serializa como String (ISO-8601)
+                        return new JsonPrimitive(src.toString());
                     }
                 })
                 .registerTypeAdapter(LocalDate.class, new JsonDeserializer<LocalDate>() {
                     @Override
                     public LocalDate deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-                        return LocalDate.parse(json.getAsString()); // Desserializa a partir de String
+                        return LocalDate.parse(json.getAsString());
                     }
                 })
                 .registerTypeAdapter(LocalTime.class, new JsonSerializer<LocalTime>() {
                     @Override
                     public JsonElement serialize(LocalTime src, Type typeOfSrc, JsonSerializationContext context) {
-                        return new JsonPrimitive(src.toString()); // Serializa como String (HH:mm:ss)
+                        return new JsonPrimitive(src.toString());
                     }
                 })
                 .registerTypeAdapter(LocalTime.class, new JsonDeserializer<LocalTime>() {
                     @Override
                     public LocalTime deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-                        return LocalTime.parse(json.getAsString()); // Desserializa a partir de String
+                        return LocalTime.parse(json.getAsString());
                     }
                 })
                 .create();

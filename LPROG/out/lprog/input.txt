@@ -1,4 +1,4 @@
-DSL version 1.0;
+DSL version 1.0.0;
 
 DroneType drone1;
 Position pos1 = (10, 20, 30);
