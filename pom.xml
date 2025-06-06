@@ -20,7 +20,8 @@
 		<module>shodrone.app.bootstrap</module>
 		<module>CustomerApp</module>
 		<module>CustomerAppServer</module>
-	</modules>
+        <module>LPROG.figure.plugin</module>
+    </modules>
 	<version>0.1.0</version>
 
 
