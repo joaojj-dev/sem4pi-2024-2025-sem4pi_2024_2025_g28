@@ -1,4 +1,4 @@
-// Generated from C:/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/LPROG.figure.plugin/src/main/java/lprog/Grammar.g4 by ANTLR 4.13.2
+// Generated from C:/Users/joaop/Desktop/sem4pi-2024-2025-sem4pi_2024_2025_g28/LPROG.figure.plugin/src/main/java/lprog/Grammar.g4 by ANTLR 4.13.2
 package lprog;
 import org.antlr.v4.runtime.Lexer;
 import org.antlr.v4.runtime.CharStream;
@@ -49,8 +49,8 @@ public class GrammarLexer extends Lexer {
 			"'()'", "'*'", "'/'", "'+'", "'-'", "'PI'", "'lightsOn'", "'lightsOff'", 
 			"'move'", "'movePosition'", "'rotate'", "'pause'", "'RED'", "'GREEN'", 
 			"'YELLOW'", "'Circumference'", "'Line'", "'Rectangle'", "'Circle'", "'Distance'", 
-			"'Velocity'", "'DroneType'", "'Position'", "'group'", "'endGroup'", "'before'", 
-			"'endBefore'", "'after'", "'endAfter'"
+			"'Velocity'", "'DroneType'", "'Position'", "'group'", "'endgroup'", "'before'", 
+			"'endbefore'", "'after'", "'endafter'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -292,21 +292,21 @@ public class GrammarLexer extends Lexer {
 		"\u0000\u0106\u0107\u0005r\u0000\u0000\u0107\u0108\u0005o\u0000\u0000\u0108"+
 		"\u0109\u0005u\u0000\u0000\u0109\u010a\u0005p\u0000\u0000\u010a@\u0001"+
 		"\u0000\u0000\u0000\u010b\u010c\u0005e\u0000\u0000\u010c\u010d\u0005n\u0000"+
-		"\u0000\u010d\u010e\u0005d\u0000\u0000\u010e\u010f\u0005G\u0000\u0000\u010f"+
+		"\u0000\u010d\u010e\u0005d\u0000\u0000\u010e\u010f\u0005g\u0000\u0000\u010f"+
 		"\u0110\u0005r\u0000\u0000\u0110\u0111\u0005o\u0000\u0000\u0111\u0112\u0005"+
 		"u\u0000\u0000\u0112\u0113\u0005p\u0000\u0000\u0113B\u0001\u0000\u0000"+
 		"\u0000\u0114\u0115\u0005b\u0000\u0000\u0115\u0116\u0005e\u0000\u0000\u0116"+
 		"\u0117\u0005f\u0000\u0000\u0117\u0118\u0005o\u0000\u0000\u0118\u0119\u0005"+
 		"r\u0000\u0000\u0119\u011a\u0005e\u0000\u0000\u011aD\u0001\u0000\u0000"+
 		"\u0000\u011b\u011c\u0005e\u0000\u0000\u011c\u011d\u0005n\u0000\u0000\u011d"+
-		"\u011e\u0005d\u0000\u0000\u011e\u011f\u0005B\u0000\u0000\u011f\u0120\u0005"+
+		"\u011e\u0005d\u0000\u0000\u011e\u011f\u0005b\u0000\u0000\u011f\u0120\u0005"+
 		"e\u0000\u0000\u0120\u0121\u0005f\u0000\u0000\u0121\u0122\u0005o\u0000"+
 		"\u0000\u0122\u0123\u0005r\u0000\u0000\u0123\u0124\u0005e\u0000\u0000\u0124"+
 		"F\u0001\u0000\u0000\u0000\u0125\u0126\u0005a\u0000\u0000\u0126\u0127\u0005"+
 		"f\u0000\u0000\u0127\u0128\u0005t\u0000\u0000\u0128\u0129\u0005e\u0000"+
 		"\u0000\u0129\u012a\u0005r\u0000\u0000\u012aH\u0001\u0000\u0000\u0000\u012b"+
 		"\u012c\u0005e\u0000\u0000\u012c\u012d\u0005n\u0000\u0000\u012d\u012e\u0005"+
-		"d\u0000\u0000\u012e\u012f\u0005A\u0000\u0000\u012f\u0130\u0005f\u0000"+
+		"d\u0000\u0000\u012e\u012f\u0005a\u0000\u0000\u012f\u0130\u0005f\u0000"+
 		"\u0000\u0130\u0131\u0005t\u0000\u0000\u0131\u0132\u0005e\u0000\u0000\u0132"+
 		"\u0133\u0005r\u0000\u0000\u0133J\u0001\u0000\u0000\u0000\u0134\u0138\u0007"+
 		"\u0000\u0000\u0000\u0135\u0137\u0007\u0001\u0000\u0000\u0136\u0135\u0001"+

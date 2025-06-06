@@ -1,4 +1,4 @@
-// Generated from C:/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/LPROG.figure.plugin/src/main/java/lprog/Grammar.g4 by ANTLR 4.13.2
+// Generated from C:/Users/joaop/Desktop/sem4pi-2024-2025-sem4pi_2024_2025_g28/LPROG.figure.plugin/src/main/java/lprog/Grammar.g4 by ANTLR 4.13.2
 package lprog;
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
@@ -51,8 +51,8 @@ public class GrammarParser extends Parser {
 			"'()'", "'*'", "'/'", "'+'", "'-'", "'PI'", "'lightsOn'", "'lightsOff'", 
 			"'move'", "'movePosition'", "'rotate'", "'pause'", "'RED'", "'GREEN'", 
 			"'YELLOW'", "'Circumference'", "'Line'", "'Rectangle'", "'Circle'", "'Distance'", 
-			"'Velocity'", "'DroneType'", "'Position'", "'group'", "'endGroup'", "'before'", 
-			"'endBefore'", "'after'", "'endAfter'"
+			"'Velocity'", "'DroneType'", "'Position'", "'group'", "'endgroup'", "'before'", 
+			"'endbefore'", "'after'", "'endafter'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
