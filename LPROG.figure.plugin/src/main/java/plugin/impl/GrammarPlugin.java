@@ -1,4 +1,4 @@
-package plugin.impl;
+/*package plugin.impl;
 
 import lprog.GrammarLexer;
 import lprog.GrammarParser;
@@ -34,4 +34,4 @@ public class GrammarPlugin implements FigurePlugin {
             return false;
         }
     }
-}
+}*/

@@ -1,4 +1,4 @@
-package plugin.impl;
+/*package plugin.impl;
 
 import lprog.GrammarBaseVisitor;
 import lprog.GrammarParser;
@@ -33,4 +33,4 @@ public class GrammarVisitorImpl extends GrammarBaseVisitor<Void> {
         System.out.println("Visitando instrução...");
         return super.visitStatement(ctx);
     }
-}
+}*/

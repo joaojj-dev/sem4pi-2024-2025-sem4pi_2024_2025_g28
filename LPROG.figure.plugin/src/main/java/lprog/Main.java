@@ -1,4 +1,4 @@
-package lprog;
+/*package lprog;
 
 import lprog.GrammarLexer;
 import lprog.GrammarParser;
@@ -86,4 +86,4 @@ public class Main {
             System.err.println("Erro inesperado: " + e.getMessage());
         }
     }
-}
+}*/
