@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -159,57 +160,45 @@ public class ShowProposalTest {
     }
 
     @Test
-    public void testAddValidDronesToProposal() {
+    public void testAddValidDroneModelsToProposal() {
         LocalDate date = LocalDate.now().plusDays(1);
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
-
-        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
-
-        DroneModel droneModel = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
-        proposal.addDrone(droneModel, 3);
-
-        assertEquals(1, proposal.drones().size());
-        assertEquals(3, proposal.drones().get(droneModel).intValue());
-    }
-
-    @Test
-    public void testAddDronesExceedingInventoryLimit() {
-        LocalDate date = LocalDate.now().plusDays(1);
-        LocalTime time = LocalTime.of(14, 30);
-        ShowRequest showRequest = showRequestTemplate();
-        int totalDrones = 5;
-
-        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
-
-        DroneModel droneModel = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
-
-        // Simula que o inventário tem apenas 2 drones ativos deste modelo
-        int activeDronesInInventory = 2;
-
-        assertThrows(IllegalArgumentException.class, () -> proposal.addDrone(droneModel, activeDronesInInventory + 1));
-    }
-
-    @Test
-    public void testAddMultipleDroneModelsToProposal() {
-        LocalDate date = LocalDate.now().plusDays(1);
-        LocalTime time = LocalTime.of(14, 30);
-        ShowRequest showRequest = showRequestTemplate();
-        int totalDrones = 10;
 
         ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
 
         DroneModel droneModel1 = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
         DroneModel droneModel2 = new DroneModel(new Manufacturer("Parrot"), new ModelName("Anafi"), new ProgrammingLanguage("Python"));
 
-        proposal.addDrone(droneModel1, 3);
-        proposal.addDrone(droneModel2, 5);
+        Map<DroneModel, Integer> dronesInProposal = new HashMap<>();
+        dronesInProposal.put(droneModel1, 3);
+        dronesInProposal.put(droneModel2, 2);
 
-        assertEquals(2, proposal.drones().size());
-        assertEquals(3, proposal.drones().get(droneModel1).intValue());
-        assertEquals(5, proposal.drones().get(droneModel2).intValue());
+        proposal.configureDroneModels(dronesInProposal);
+
+        assertEquals(2, proposal.dronesInProposal().size());
+        assertEquals(3, proposal.dronesInProposal().get(droneModel1).intValue());
+        assertEquals(2, proposal.dronesInProposal().get(droneModel2).intValue());
     }
+
+    @Test
+    public void testAddDroneModelsExceedingInventoryLimit() {
+        LocalDate date = LocalDate.now().plusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 5;
+
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+
+        DroneModel droneModel = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
+
+        Map<DroneModel, Integer> dronesInProposal = new HashMap<>();
+        dronesInProposal.put(droneModel, 6); // Excede o limite de drones ativos no inventário
+
+        assertThrows(IllegalArgumentException.class, () -> proposal.configureDroneModels(dronesInProposal));
+    }
+
 
     @Test
     public void testAddZeroOrNegativeDronesThrowsException() {
@@ -222,8 +211,10 @@ public class ShowProposalTest {
 
         DroneModel droneModel = new DroneModel(new Manufacturer("DJI"), new ModelName("Phantom"), new ProgrammingLanguage("Java"));
 
-        assertThrows(IllegalArgumentException.class, () -> proposal.addDrone(droneModel, 0));
-        assertThrows(IllegalArgumentException.class, () -> proposal.addDrone(droneModel, -1));
+        Map<DroneModel, Integer> dronesInProposal = new HashMap<>();
+        dronesInProposal.put(droneModel, 0); // Quantidade inválida
+
+        assertThrows(IllegalArgumentException.class, () -> proposal.configureDroneModels(dronesInProposal));
     }
 
     @Test

@@ -27,6 +27,7 @@ import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import eapli.shodrone.customermanagement.domain.*;
 import eapli.framework.general.domain.model.Designation;
 import eapli.shodrone.dronemanagement.domain.*;
+import eapli.shodrone.figuremanagement.domain.Description;
 import persistence.PersistenceContext;
 import usermanagement.domain.ShodroneRoles;
 import usermanagement.domain.UserBuilderHelper;
@@ -45,6 +46,8 @@ import org.slf4j.LoggerFactory;
 import eapli.shodrone.figuremanagement.domain.*;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
+import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
+import eapli.shodrone.showmanagement.domain.valueObjects.*;
 
 /**
  * Bootstrapping data app
@@ -134,6 +137,7 @@ public class ShodroneBootstrapper implements Action {
 		Customer customer = customerRepository.findAll().iterator().next(); // ou seleciona o cliente pretendido
 		SystemUser user = userRepository.findAll().iterator().next(); // ou seleciona o utilizador pretendido
 		registerFigure("Categoria TDD", "Figura de Teste", "F001", "v1", true, null, user);
+		registerShowRequests();
 
 		// execute all bootstrapping
 		var ret = true;
@@ -219,6 +223,24 @@ public class ShodroneBootstrapper implements Action {
 		figureRepository.save(figure);
 	}
 
+	private void registerShowRequests() {
+		var customers = customerRepository.findAll();
+
+		for (Customer customer : customers) {
+			for (int i = 1; i <= 3; i++) {
+				ShowRequest showRequest = new ShowRequest(
+						customer,
+						new eapli.shodrone.showmanagement.domain.valueObjects.Description("Show Request " + i),
+						new NumberDrones(20),
+						new Duration(1, 0),
+						new Place("Place " + i),
+						new Time(14 + i, 0),
+						ShowRequestStatus.PENDING
+				);
+				PersistenceContext.repositories().showRequests().save(showRequest);
+			}
+		}
+	}
 	/**
 	 * authenticate a super user to be able to register new users
 	 *
