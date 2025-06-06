@@ -26,7 +26,8 @@ public class CustomerApp {
                 System.out.println("\nChoose an option:");
                 System.out.println("1. List Scheduled Shows of a Customer");
                 System.out.println("2. Accept/Reject Proposal");
-                System.out.println("3. Exit");
+                System.out.println("3. List Show Info");
+                System.out.println("4. Exit");
                 System.out.print("Option: ");
                 int option = scanner.nextInt();
                 scanner.nextLine();
@@ -70,6 +71,11 @@ public class CustomerApp {
                     System.out.println("Server Message: " + showsObj.get("message").getAsString());
                     JsonArray shows = showsObj.getAsJsonArray("shows");
 
+
+                    if (shows.isEmpty()) {
+                        System.out.println("There is no scheduled shows.");
+                        continue;
+                    }
                     System.out.println("Scheduled Shows:");
                     for (JsonElement showElement : shows) {
                         JsonObject show = showElement.getAsJsonObject();
@@ -167,7 +173,72 @@ public class CustomerApp {
 
                     String responseMessage = in.readUTF();
                     System.out.println("Server Response: " + responseMessage);
-                } else if (option == 3) {
+                }
+                else if (option == 3) {
+                    out.writeUTF("LIST_SCHEDULED_SHOWS");
+                    out.writeUTF("{}");
+                    String jsonResponse = in.readUTF();
+                    Gson gson = createGsonWithCustomAdapters();
+                    JsonObject response = gson.fromJson(jsonResponse, JsonObject.class);
+                    JsonArray customers = response.getAsJsonArray("customers");
+
+                    if (customers.size() == 0) {
+                        System.out.println("No customers found.");
+                        continue;
+                    }
+
+                    System.out.println("Available Customers:");
+                    for (int i = 0; i < customers.size(); i++) {
+                        JsonObject customer = customers.get(i).getAsJsonObject();
+                        System.out.println((i + 1) + ". Name: " + customer.get("name").getAsString() +
+                                " | VAT: " + customer.get("vatNumber").getAsString());
+                    }
+                    System.out.print("Select customer number: ");
+                    int customerIndex = scanner.nextInt();
+                    scanner.nextLine();
+                    if (customerIndex < 1 || customerIndex > customers.size()) {
+                        System.out.println("Invalid customer selection.");
+                        continue;
+                    }
+                    String vatNumber = customers.get(customerIndex - 1).getAsJsonObject().get("vatNumber").getAsString();
+
+                    JsonObject request = new JsonObject();
+                    request.addProperty("vatNumber", vatNumber);
+                    out.writeUTF("LIST_SHOW_INFO");
+                    out.writeUTF(request.toString());
+
+                    String showsResponse = in.readUTF();
+                    JsonObject showsObj = gson.fromJson(showsResponse, JsonObject.class);
+                    JsonArray shows = showsObj.getAsJsonArray("shows");
+
+                    if (shows.size() == 0) {
+                        System.out.println("This customer has no scheduled shows.");
+                    } else {
+                        System.out.println("Shows of the customer:");
+                        for (JsonElement elem : shows) {
+                            JsonObject s = elem.getAsJsonObject();
+                            System.out.println("--------------------------------------------------");
+                            System.out.println("Show ID: " + s.get("id").getAsString());
+                            System.out.println("Date: " + s.get("date").getAsString());
+                            System.out.println("Status: " + s.get("status").getAsString());
+                            if (s.has("duration")) {
+                                System.out.println("Duration: " + s.get("duration").getAsString());
+                            }
+                            if (s.has("totalDrones")) {
+                                System.out.println("Total Drones: " + s.get("totalDrones").getAsString());
+                            }
+                            if (s.has("figures")) {
+                                System.out.println("Figures:");
+                                JsonArray figures = s.getAsJsonArray("figures");
+                                for (JsonElement fig : figures) {
+                                    System.out.println("  - " + fig.getAsString());
+                                }
+                            }
+                        }
+                        System.out.println("--------------------------------------------------");
+                    }
+                }
+                else if (option == 4) {
                     System.out.println("Terminating...");
                     break;
                 } else {
