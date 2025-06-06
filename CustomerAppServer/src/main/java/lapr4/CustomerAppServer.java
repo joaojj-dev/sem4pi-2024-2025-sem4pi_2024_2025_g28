@@ -1,6 +1,8 @@
 package lapr4;
 
 import eapli.shodrone.customermanagement.domain.Customer;
+import eapli.shodrone.dronemanagement.domain.Drone;
+import eapli.shodrone.figuremanagement.domain.Figure;
 import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
 import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
@@ -16,6 +18,8 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class CustomerAppServer {
@@ -49,7 +53,12 @@ public class CustomerAppServer {
 
                 String command;
                 while ((command = in.readUTF()) != null) {
-                    if (command.equals("LIST_SCHEDULED_SHOWS")) {
+                    if (command.equals("LIST_CUSTOMERS")) {
+                        out.writeUTF(listCustomers());
+                    } else if (command.startsWith("LIST_SHOWS_FOR_CUSTOMER")) {
+                        String vatNumber = command.split(" ")[1];
+                        out.writeUTF(listShowsForCustomer(vatNumber));
+                    } else if (command.equals("LIST_SCHEDULED_SHOWS")) {
                         out.writeUTF(listScheduledShows());
                     } else if (command.equals("ACCEPT_REJECT_PROPOSAL")) { // Corrigir a lógica aqui
                         String jsonRequest = in.readUTF();
@@ -68,25 +77,25 @@ public class CustomerAppServer {
                     .registerTypeAdapter(LocalDate.class, new JsonSerializer<LocalDate>() {
                         @Override
                         public JsonElement serialize(LocalDate src, Type typeOfSrc, JsonSerializationContext context) {
-                            return new JsonPrimitive(src.toString()); // Serializa como String (ISO-8601)
+                            return new JsonPrimitive(src.toString());
                         }
                     })
                     .registerTypeAdapter(LocalDate.class, new JsonDeserializer<LocalDate>() {
                         @Override
                         public LocalDate deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-                            return LocalDate.parse(json.getAsString()); // Desserializa a partir de String
+                            return LocalDate.parse(json.getAsString());
                         }
                     })
                     .registerTypeAdapter(LocalTime.class, new JsonSerializer<LocalTime>() {
                         @Override
                         public JsonElement serialize(LocalTime src, Type typeOfSrc, JsonSerializationContext context) {
-                            return new JsonPrimitive(src.toString()); // Serializa como String (HH:mm:ss)
+                            return new JsonPrimitive(src.toString());
                         }
                     })
                     .registerTypeAdapter(LocalTime.class, new JsonDeserializer<LocalTime>() {
                         @Override
                         public LocalTime deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-                            return LocalTime.parse(json.getAsString()); // Desserializa a partir de String
+                            return LocalTime.parse(json.getAsString());
                         }
                     })
                     .create();
@@ -169,6 +178,65 @@ public class CustomerAppServer {
             JsonObject response = new JsonObject();
             response.addProperty("message", "Proposal " + action + "ed successfully.");
             return gson.toJson(response);
+        }
+
+        private String listCustomers() {
+            Gson gson = createGsonWithCustomAdapters();
+            var customers = PersistenceContext.repositories().customers().findAll();
+            List<Customer> customerList = new ArrayList<>();
+            customers.forEach(customerList::add);
+
+            // Sort by name
+            customerList.sort(Comparator.comparing(c -> c.name().toString()));
+
+            JsonArray array = new JsonArray();
+            for (Customer c : customerList) {
+                JsonObject obj = new JsonObject();
+                obj.addProperty("name", c.name().toString());
+                obj.addProperty("vatNumber", c.vatNumber().toString());
+                array.add(obj);
+            }
+            return gson.toJson(array);
+        }
+
+        private String listShowsForCustomer(String vatNumber) {
+            Gson gson = createGsonWithCustomAdapters();
+            List<ShowProposal> shows = (List<ShowProposal>) showProposalRepository.findAll();
+            JsonArray array = new JsonArray();
+            for (ShowProposal s : shows) {
+                if (s.showRequest().customer().vatNumber().toString().equals(vatNumber)) {
+                    JsonObject obj = new JsonObject();
+                    obj.addProperty("id", s.identity());
+                    obj.addProperty("date", s.date().toString());
+                    obj.addProperty("status", s.status().toString());
+
+                    // Duration
+                    if (s.showRequest().duration() != null) {
+                        obj.addProperty("duration", s.showRequest().duration().toString());
+                    }
+
+                    // Total Drones (não há lista de drones, só o total)
+                    obj.addProperty("totalDrones", s.totalDrones());
+
+                    // Figures
+                    JsonArray figuresArray = new JsonArray();
+                    if (s.sequencesOfFigures() != null) {
+                        for (var seq : s.sequencesOfFigures()) {
+                            if (seq.figures() != null) {
+                                for (Figure f : seq.figures()) {
+                                    if (f != null && f.code() != null) {
+                                        figuresArray.add(f.code().toString());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    obj.add("figures", figuresArray);
+
+                    array.add(obj);
+                }
+            }
+            return gson.toJson(array);
         }
     }
 }

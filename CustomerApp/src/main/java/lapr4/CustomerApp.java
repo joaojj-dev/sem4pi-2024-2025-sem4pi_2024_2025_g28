@@ -11,7 +11,7 @@ import java.lang.reflect.Type;
 import java.time.LocalDate;
 
 public class CustomerApp {
-    private static final String SERVER_ADDRESS = "127.0.0.1"; // localHost ip
+    private static final String SERVER_ADDRESS = "127.0.0.1";
     private static final int SERVER_PORT = 12345;
 
     public static void main(String[] args) {
@@ -25,7 +25,7 @@ public class CustomerApp {
             while (true) {
                 System.out.println("\nChoose an option:");
                 System.out.println("1. List Scheduled Shows of a Customer");
-                System.out.println("2. Accept/Reject Proposal");
+                System.out.println("2. List Show Info");
                 System.out.println("3. Exit");
                 System.out.print("Option: ");
                 int option = scanner.nextInt();
@@ -58,57 +58,55 @@ public class CustomerApp {
                         JsonObject customer = showRequest.getAsJsonObject("customer");
                         System.out.println("Customer Name: " + (customer.has("name") && customer.get("name").isJsonPrimitive() ? customer.get("name").getAsString() : "-"));
                         System.out.println("Customer VAT: " + (customer.has("vatNumber") && customer.get("vatNumber").isJsonPrimitive() ? customer.get("vatNumber").getAsString() : "-"));
-                        }
+                    }
                     System.out.println("--------------------------------------------------");
                 } else if (option == 2) {
-                    out.writeUTF("LIST_SCHEDULED_SHOWS");
-                    String jsonResponse = in.readUTF();
-                    Gson gson = createGsonWithCustomAdapters();
-                    JsonObject response = gson.fromJson(jsonResponse, JsonObject.class);
-
-                    JsonArray shows = response.getAsJsonArray("shows");
-                    System.out.println("Available Show Proposals:");
-                    for (JsonElement showElement : shows) {
-                        JsonObject show = showElement.getAsJsonObject();
-                        String id = show.has("id") ? show.get("id").getAsString() : "Unknown ID";
-
-                        JsonObject showRequest = show.getAsJsonObject("showRequest");
-                        String description = showRequest.has("description") ? showRequest.get("description").getAsString() : "No description available";
-
-                        System.out.println("ID: " + id + " | Description: " + description);
+                    out.writeUTF("LIST_CUSTOMERS");
+                    String json = in.readUTF();
+                    JsonArray customers = JsonParser.parseString(json).getAsJsonArray();
+                    System.out.println("Select a customer:");
+                    int idx = 1;
+                    for (JsonElement elem : customers) {
+                        JsonObject c = elem.getAsJsonObject();
+                        System.out.println(idx++ + ". Name: " + c.get("name").getAsString() + " | VAT: " + c.get("vatNumber").getAsString());
                     }
-
-                    System.out.print("Enter Proposal ID: ");
-                    long proposalId = scanner.nextLong();
+                    System.out.print("Customer number: ");
+                    int customerNumber = scanner.nextInt();
                     scanner.nextLine();
-
-                    System.out.println("Select action:");
-                    System.out.println("1. Accept");
-                    System.out.println("2. Reject");
-                    int actionOption = scanner.nextInt();
-                    scanner.nextLine();
-                    String action = actionOption == 1 ? "accept" : "reject";
-
-                    System.out.print("Do you want to provide feedback? (yes/no): ");
-                    String feedbackOption = scanner.nextLine();
-                    String feedback = "";
-                    if ("yes".equalsIgnoreCase(feedbackOption)) {
-                        System.out.print("Enter feedback: ");
-                        feedback = scanner.nextLine();
+                    if (customerNumber < 1 || customerNumber > customers.size()) {
+                        System.out.println("Invalid number.");
+                        continue;
                     }
-
-                    JsonObject request = new JsonObject();
-                    request.addProperty("proposalId", proposalId);
-                    request.addProperty("action", action);
-                    if (!feedback.isBlank()) {
-                        request.addProperty("feedback", feedback);
+                    String vat = customers.get(customerNumber - 1).getAsJsonObject().get("vatNumber").getAsString();
+                    out.writeUTF("LIST_SHOWS_FOR_CUSTOMER " + vat);
+                    String showsJson = in.readUTF();
+                    JsonArray shows = JsonParser.parseString(showsJson).getAsJsonArray();
+                    if (shows.size() == 0) {
+                        System.out.println("This customer has no scheduled shows.");
+                    } else {
+                        System.out.println("Shows of the customer:");
+                        for (JsonElement elem : shows) {
+                            JsonObject s = elem.getAsJsonObject();
+                            System.out.println("--------------------------------------------------");
+                            System.out.println("Show ID: " + s.get("id").getAsString());
+                            System.out.println("Date: " + s.get("date").getAsString());
+                            System.out.println("Status: " + s.get("status").getAsString());
+                            if (s.has("duration")) {
+                                System.out.println("Duration: " + s.get("duration").getAsString());
+                            }
+                            if (s.has("totalDrones")) {
+                                System.out.println("Total Drones: " + s.get("totalDrones").getAsString());
+                            }
+                            if (s.has("figures")) {
+                                System.out.println("Figures:");
+                                JsonArray figures = s.getAsJsonArray("figures");
+                                for (JsonElement fig : figures) {
+                                    System.out.println("  - " + fig.getAsString());
+                                }
+                            }
+                        }
+                        System.out.println("--------------------------------------------------");
                     }
-
-                    out.writeUTF("ACCEPT_REJECT_PROPOSAL");
-                    out.writeUTF(request.toString());
-
-                    String responseMessage = in.readUTF();
-                    System.out.println("Server Response: " + responseMessage);
                 } else if (option == 3) {
                     System.out.println("Terminating...");
                     break;
@@ -126,25 +124,25 @@ public class CustomerApp {
                 .registerTypeAdapter(LocalDate.class, new JsonSerializer<LocalDate>() {
                     @Override
                     public JsonElement serialize(LocalDate src, Type typeOfSrc, JsonSerializationContext context) {
-                        return new JsonPrimitive(src.toString()); // Serializa como String (ISO-8601)
+                        return new JsonPrimitive(src.toString());
                     }
                 })
                 .registerTypeAdapter(LocalDate.class, new JsonDeserializer<LocalDate>() {
                     @Override
                     public LocalDate deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-                        return LocalDate.parse(json.getAsString()); // Desserializa a partir de String
+                        return LocalDate.parse(json.getAsString());
                     }
                 })
                 .registerTypeAdapter(LocalTime.class, new JsonSerializer<LocalTime>() {
                     @Override
                     public JsonElement serialize(LocalTime src, Type typeOfSrc, JsonSerializationContext context) {
-                        return new JsonPrimitive(src.toString()); // Serializa como String (HH:mm:ss)
+                        return new JsonPrimitive(src.toString());
                     }
                 })
                 .registerTypeAdapter(LocalTime.class, new JsonDeserializer<LocalTime>() {
                     @Override
                     public LocalTime deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-                        return LocalTime.parse(json.getAsString()); // Desserializa a partir de String
+                        return LocalTime.parse(json.getAsString());
                     }
                 })
                 .create();
