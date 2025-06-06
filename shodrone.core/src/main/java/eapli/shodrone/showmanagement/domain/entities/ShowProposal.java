@@ -38,6 +38,9 @@ public class ShowProposal implements AggregateRoot<Long> {
     @OneToMany(mappedBy = "showProposal", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SequenceOfFigures> sequencesOfFigures = new ArrayList<>();
 
+    @Column(name = "feedback")
+    private String feedback;
+
     protected ShowProposal() {
     }
 
@@ -76,9 +79,11 @@ public class ShowProposal implements AggregateRoot<Long> {
     public int totalDrones() {
         return totalDrones;
     }
+
     public Long id() {
         return this.id;
     }
+
     public List<SequenceOfFigures> sequencesOfFigures() {
         return sequencesOfFigures;
     }
@@ -87,11 +92,26 @@ public class ShowProposal implements AggregateRoot<Long> {
         return videoLink;
     }
 
+    public String feedback() {
+        return feedback;
+    }
+
     public void addVideoLink(String videoLink) {
         if (videoLink == null || videoLink.isBlank()) {
             throw new IllegalArgumentException("Video link cannot be null or blank");
         }
         this.videoLink = videoLink;
+    }
+
+    public void addFeedback(String feedback) {
+        this.feedback = feedback;
+    }
+
+    public void modifieStatus(ShowProposalStatus newStatus) {
+        if (newStatus == null) {
+            throw new IllegalArgumentException("Status cannot be null");
+        }
+        this.status = newStatus;
     }
 
     @Override

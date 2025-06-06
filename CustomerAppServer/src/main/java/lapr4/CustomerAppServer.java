@@ -3,6 +3,7 @@ package lapr4;
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
 import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
+import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
 import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import persistence.PersistenceContext;
 import com.google.gson.*;
@@ -50,6 +51,9 @@ public class CustomerAppServer {
                 while ((command = in.readUTF()) != null) {
                     if (command.equals("LIST_SCHEDULED_SHOWS")) {
                         out.writeUTF(listScheduledShows());
+                    } else if (command.equals("ACCEPT_REJECT_PROPOSAL")) { // Corrigir a lógica aqui
+                        String jsonRequest = in.readUTF();
+                        out.writeUTF(acceptOrRejectProposal(jsonRequest));
                     } else {
                         out.writeUTF("Invalid command.");
                     }
@@ -128,6 +132,42 @@ public class CustomerAppServer {
             response.addProperty("message", "There are scheduled shows!");
             response.add("shows", showsArray);
 
+            return gson.toJson(response);
+        }
+
+        private String acceptOrRejectProposal(String jsonRequest) {
+            Gson gson = createGsonWithCustomAdapters();
+            JsonObject request = gson.fromJson(jsonRequest, JsonObject.class);
+
+            long proposalId = request.get("proposalId").getAsLong();
+            String action = request.get("action").getAsString(); // "accept" ou "reject"
+            String feedback = request.has("feedback") ? request.get("feedback").getAsString() : null;
+
+            ShowProposal proposal = showProposalRepository.ofIdentity(proposalId).orElse(null);
+            if (proposal == null) {
+                JsonObject response = new JsonObject();
+                response.addProperty("message", "Proposal not found.");
+                return gson.toJson(response);
+            }
+
+            if ("accept".equalsIgnoreCase(action)) {
+                proposal.modifieStatus(ShowProposalStatus.ACCEPTED);
+            } else if ("reject".equalsIgnoreCase(action)) {
+                proposal.modifieStatus(ShowProposalStatus.REJECTED);
+            } else {
+                JsonObject response = new JsonObject();
+                response.addProperty("message", "Invalid action.");
+                return gson.toJson(response);
+            }
+
+            if (feedback != null && !feedback.isBlank()) {
+                proposal.addFeedback(feedback);
+            }
+
+            showProposalRepository.save(proposal);
+
+            JsonObject response = new JsonObject();
+            response.addProperty("message", "Proposal " + action + "ed successfully.");
             return gson.toJson(response);
         }
     }

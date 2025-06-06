@@ -25,7 +25,8 @@ public class CustomerApp {
             while (true) {
                 System.out.println("\nChoose an option:");
                 System.out.println("1. List Scheduled Shows of a Customer");
-                System.out.println("2. Exit");
+                System.out.println("2. Accept/Reject Proposal");
+                System.out.println("3. Exit");
                 System.out.print("Option: ");
                 int option = scanner.nextInt();
                 scanner.nextLine();
@@ -60,6 +61,55 @@ public class CustomerApp {
                         }
                     System.out.println("--------------------------------------------------");
                 } else if (option == 2) {
+                    out.writeUTF("LIST_SCHEDULED_SHOWS");
+                    String jsonResponse = in.readUTF();
+                    Gson gson = createGsonWithCustomAdapters();
+                    JsonObject response = gson.fromJson(jsonResponse, JsonObject.class);
+
+                    JsonArray shows = response.getAsJsonArray("shows");
+                    System.out.println("Available Show Proposals:");
+                    for (JsonElement showElement : shows) {
+                        JsonObject show = showElement.getAsJsonObject();
+                        String id = show.has("id") ? show.get("id").getAsString() : "Unknown ID";
+
+                        JsonObject showRequest = show.getAsJsonObject("showRequest");
+                        String description = showRequest.has("description") ? showRequest.get("description").getAsString() : "No description available";
+
+                        System.out.println("ID: " + id + " | Description: " + description);
+                    }
+
+                    System.out.print("Enter Proposal ID: ");
+                    long proposalId = scanner.nextLong();
+                    scanner.nextLine();
+
+                    System.out.println("Select action:");
+                    System.out.println("1. Accept");
+                    System.out.println("2. Reject");
+                    int actionOption = scanner.nextInt();
+                    scanner.nextLine();
+                    String action = actionOption == 1 ? "accept" : "reject";
+
+                    System.out.print("Do you want to provide feedback? (yes/no): ");
+                    String feedbackOption = scanner.nextLine();
+                    String feedback = "";
+                    if ("yes".equalsIgnoreCase(feedbackOption)) {
+                        System.out.print("Enter feedback: ");
+                        feedback = scanner.nextLine();
+                    }
+
+                    JsonObject request = new JsonObject();
+                    request.addProperty("proposalId", proposalId);
+                    request.addProperty("action", action);
+                    if (!feedback.isBlank()) {
+                        request.addProperty("feedback", feedback);
+                    }
+
+                    out.writeUTF("ACCEPT_REJECT_PROPOSAL");
+                    out.writeUTF(request.toString());
+
+                    String responseMessage = in.readUTF();
+                    System.out.println("Server Response: " + responseMessage);
+                } else if (option == 3) {
                     System.out.println("Terminating...");
                     break;
                 } else {
