@@ -7,6 +7,7 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="LPROG.figure.plugin" />
         <module name="lprog-proposal" />
         <module name="lprog-figure" />
       </profile>
@@ -127,7 +128,6 @@
       <module name="core" target="1.5" />
       <module name="exemplo.app.backoffice.console" target="11" />
       <module name="exemplo.persistence.impl" target="11" />
-      <module name="LPROG.figure.plugin" target="23" />
       <module name="LPROG.proposal.plugin" target="23" />
       <module name="shodrone.app1" target="11" />
       <module name="shodrone.app2" target="11" />

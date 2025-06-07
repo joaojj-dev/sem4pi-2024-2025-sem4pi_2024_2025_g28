@@ -1,4 +1,4 @@
-grammar Grammar;
+grammar Figure;
 
 program: header declaration+ (beforeBlock)? executionBlock (afterBlock)?;
 
@@ -22,10 +22,10 @@ positionDeclaration: POSITION ID '=' vector ';';
 velocityDeclaration: VELOCITY ID '=' expression ';';
 distanceDeclaration: DISTANCE ID '=' expression ';';
 
-lineDeclaration: LINE ID '(' vectorParameter ',' expression ',' ID ')' ';';
-rectangleDeclaration: RECTANGLE ID '(' vectorParameter ',' expression ',' expression ',' ID ')' ';';
-circleDeclaration: CIRCLE ID '(' vectorParameter ',' expression ',' ID ')' ';';
-circumferenceDeclaration: CIRCUMFERENCE ID '(' vectorParameter ',' expression ',' ID ')' ';';
+lineDeclaration: LINE ID '(' vectorParam ',' expression ',' ID ')' ';';
+rectangleDeclaration: RECTANGLE ID '(' vectorParam ',' expression ',' expression ',' ID ')' ';';
+circleDeclaration: CIRCLE ID '(' vectorParam ',' expression ',' ID ')' ';';
+circumferenceDeclaration: CIRCUMFERENCE ID '(' vectorParam ',' expression ',' ID ')' ';';
 
 expression:
       NUMBER
@@ -35,7 +35,7 @@ expression:
     | ID;
 
 vector: '(' NUMBER ',' NUMBER ',' NUMBER ')';
-vectorParameter: vector | ID;
+vectorParam: vector | ID;
 
 beforeBlock: BEFORE beforeElement+ ENDBEFORE;
 groupBlock: GROUP statementBlock ENDGROUP;
@@ -55,21 +55,24 @@ afterElement: statement | groupBlock;
 statementBlock: statement+;
 
 statement:
-    ID '.' methodCall ';'
-    | ID '=' expression ';'
-    | ID '(' vectorParameter ',' expression ',' expression ')' ';'
-    | ID '(' vectorParameter ',' expression ')' ';';
+    ID '.' methodCall ';';
 
 methodCall:
     LIGHTSON '(' color ')'
     | LIGHTSOFF ('()')?
-    | MOVE '(' vectorParameter ',' expression ',' expression ')'
-    | MOVEPOSITION '(' vectorParameter ',' expression ')'
-    | ROTATE '(' vectorParameter ',' vectorParameter ',' expression ',' expression ')';
+    | MOVE '(' vectorParam ',' expression ',' expression ')'
+    | MOVEPOS '(' vectorParam ',' expression ')'
+    | ROTATE '(' vectorParam ',' vectorParam ',' expression ',' expression ')';
 
 pause: PAUSE '(' expression ')' ';';
 
 color: RED | GREEN | YELLOW;
+
+divMulOperation: expression (MUL | DIV) expression;
+addSubOperation: expression (ADD | SUB) expression;
+id: ID;
+number: NUMBER;
+space: WS;
 
 MUL: '*';
 DIV: '/';
@@ -79,7 +82,7 @@ PI: 'PI';
 LIGHTSON: 'lightsOn';
 LIGHTSOFF: 'lightsOff';
 MOVE: 'move';
-MOVEPOSITION: 'movePosition';
+MOVEPOS: 'movePos';
 ROTATE: 'rotate';
 PAUSE: 'pause';
 RED: 'RED';
@@ -104,5 +107,5 @@ ID: [a-zA-Z_][a-zA-Z_0-9]*;
 
 NUMBER: '-'? [0-9]+ ('.' [0-9]+)?;
 
-WS: [ \t\r\n]+ -> skip; // skip tabs, spaces, and newlines ;
-COMMENT: '//' ~[\r\n]* -> skip; // skip comments
+WS: [ \t\r\n]+ -> skip; // skip spaces, tabs, newlines ;
+COMMENT: '//' ~[\r\n]* -> skip; // skip single-line comments
