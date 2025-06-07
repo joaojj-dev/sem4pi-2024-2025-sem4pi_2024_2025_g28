@@ -17,12 +17,4 @@ public class JpaProposalTemplateRepository extends JpaAutoTxRepository<ProposalT
     public JpaProposalTemplateRepository(final String persistenceUnitName) {
         super(persistenceUnitName, null);
     }
-
-    @Override
-    public List<ProposalTemplate> findByState(String state) {
-        final var query = entityManager().createQuery(
-                "SELECT pt FROM ProposalTemplate pt WHERE pt.state = :state", ProposalTemplate.class);
-        query.setParameter("state", state);
-        return query.getResultList();
-    }
 }

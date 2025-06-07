@@ -4,13 +4,10 @@ import eapli.shodrone.showmanagement.domain.ProposalTemplate;
 import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Files;
-import java.util.List;
 import java.util.stream.StreamSupport;
 
 public class ProposalTemplateService {
-
     private static final String TEMPLATE_FOLDER = "shodrone.core/src/main/proposalTemplates";
     private final ProposalTemplateRepository repository;
 
@@ -18,27 +15,20 @@ public class ProposalTemplateService {
         this.repository = repository;
     }
 
-    public boolean validateTemplate(ProposalTemplate template) throws IOException {
-        File file = new File(TEMPLATE_FOLDER, template.content());
-        if (!file.exists()) {
-            throw new IOException("File not found: " + file.getAbsolutePath());
+    public void registerTemplate(String fileName) throws Exception {
+        if (isTemplateRegistered(fileName)) {
+            throw new Exception("Template already registered.");
         }
-
-        String content = Files.readString(file.toPath());
-        //System.out.println("File content: " + content);
-
-        long bracketCount = content.chars().filter(ch -> ch == '[' || ch == ']').count();
-        //System.out.println("Total number of []: " + bracketCount);
-
-        boolean isValid = bracketCount == 14; // // 7 spaces = 14 7'[' e 7']' (ver proposal nº1 pk tou me a guiar por aí) e AINDA NÃO TEM OS DADOS TODOS!!
-        template.setState(isValid ? "VALID" : "INVALID");
+        File file = new File(TEMPLATE_FOLDER, fileName);
+        if (!file.exists()) {
+            throw new Exception("File does not exist.");
+        }
+        String content = Files.readString(file.toPath()).trim();
+        if (content.isEmpty()) {
+            throw new Exception("Selected file empty and cannot be registered.");
+        }
+        ProposalTemplate template = new ProposalTemplate(fileName);
         repository.save(template);
-
-        return isValid;
-    }
-
-    public List<ProposalTemplate> listInvalidTemplates() {
-        return repository.findByState("INVALID");
     }
 
     public boolean isTemplateRegistered(String fileName) {

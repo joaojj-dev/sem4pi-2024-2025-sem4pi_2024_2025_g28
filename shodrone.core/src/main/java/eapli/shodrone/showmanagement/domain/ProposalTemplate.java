@@ -1,10 +1,7 @@
 package eapli.shodrone.showmanagement.domain;
 
 import eapli.framework.domain.model.AggregateRoot;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class ProposalTemplate implements AggregateRoot<Long> {
@@ -13,43 +10,21 @@ public class ProposalTemplate implements AggregateRoot<Long> {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true, nullable = false)
     private String content;
-
-    private String state;
 
     protected ProposalTemplate() {
     }
 
-    public ProposalTemplate(String content, String state) {
+    public ProposalTemplate(String content) {
         if (content == null || content.isBlank()) {
-            throw new IllegalArgumentException("Template content cannot be null or blank.");
-        }
-        if (state == null || state.isBlank()) {
-            throw new IllegalArgumentException("State cannot be null or blank.");
+            throw new IllegalArgumentException("Proposal Template cannot be null or empty.");
         }
         this.content = content;
-        this.state = state;
     }
 
     public String content() {
         return content;
-    }
-
-    public String state() {
-        return state;
-    }
-
-    public void setState(String state) {
-        if (state == null || state.isBlank()) {
-            throw new IllegalArgumentException("State cannot be null or blank.");
-        }
-        this.state = state;
-    }
-
-    public void validate() {
-        if (!content.contains("[proposal number]") || !content.contains("[date]")) {
-            throw new IllegalArgumentException("The template must contain mandatory placeholders like [proposal number] and [date].");
-        }
     }
 
     @Override
@@ -62,6 +37,6 @@ public class ProposalTemplate implements AggregateRoot<Long> {
         if (this == other) return true;
         if (!(other instanceof ProposalTemplate)) return false;
         ProposalTemplate that = (ProposalTemplate) other;
-        return content.equals(that.content) && state.equals(that.state);
+        return content.equals(that.content);
     }
 }

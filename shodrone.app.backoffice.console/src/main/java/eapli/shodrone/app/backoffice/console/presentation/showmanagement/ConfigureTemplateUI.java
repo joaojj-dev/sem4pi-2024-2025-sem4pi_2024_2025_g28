@@ -6,7 +6,6 @@ import eapli.shodrone.showmanagement.application.ConfigureTemplateController;
 import eapli.shodrone.showmanagement.application.ProposalTemplateService;
 import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 
-import java.io.IOException;
 import java.io.File;
 
 public class ConfigureTemplateUI extends AbstractUI {
@@ -19,20 +18,7 @@ public class ConfigureTemplateUI extends AbstractUI {
 
     @Override
     protected boolean doShow() {
-        System.out.println("1. Register/Insert proposal templates");
-        System.out.println("2. Validate Proposal Template");
-        int option = Console.readInteger("Choose an option:");
-
-        switch (option) {
-            case 1:
-                insertTemplate();
-                break;
-            case 2:
-                validateTemplate();
-                break;
-            default:
-                System.out.println("Invalid option.");
-        }
+        insertTemplate();
         return true;
     }
 
@@ -61,42 +47,14 @@ public class ConfigureTemplateUI extends AbstractUI {
 
             boolean alreadyRegistered = service.isTemplateRegistered(fileName);
             if (alreadyRegistered) {
-                System.out.println("Template '" + fileName + "' is already registered in the database.");
+                System.out.println("Template '" + fileName + "' is already registered int the system.");
                 return;
             }
 
-            new ConfigureTemplateController().registerTemplate(fileName);
+            new ConfigureTemplateController(service).registerTemplate(fileName);
             System.out.println("Template '" + fileName + "' inserted successfully.");
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
-        }
-    }
-
-    private void validateTemplate() {
-        try {
-            var invalidTemplates = service.listInvalidTemplates();
-
-            if (invalidTemplates.isEmpty()) {
-                System.out.println("There are no invalid templates to validate.");
-                return;
-            }
-
-            System.out.println("Invalid Templates available:");
-            for (int i = 0; i < invalidTemplates.size(); i++) {
-                System.out.println((i + 1) + ". " + invalidTemplates.get(i).content());
-            }
-
-            int option = Console.readInteger("Choose a template to validate (by number):");
-            if (option < 1 || option > invalidTemplates.size()) {
-                System.out.println("Invalid option.");
-                return;
-            }
-
-            var template = invalidTemplates.get(option - 1);
-            boolean isValid = service.validateTemplate(template);
-            System.out.println("Template " + template.content() + " is " + (isValid ? "valid" : "invalid"));
-        } catch (IOException e) {
-            System.out.println("Error validating template: " + e.getMessage());
         }
     }
 

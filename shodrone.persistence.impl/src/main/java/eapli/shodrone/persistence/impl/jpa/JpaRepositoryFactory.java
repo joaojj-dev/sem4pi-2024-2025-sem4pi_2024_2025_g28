@@ -130,9 +130,4 @@ public class JpaRepositoryFactory implements RepositoryFactory {
     public ProposalTemplateRepository proposalTemplates() {
         return new JpaProposalTemplateRepository("shodronePU");
     }
-
-
-    public ProposalTemplateRepository proposalTemplates(TransactionalContext autoTx) {
-        return new JpaProposalTemplateRepository(autoTx);
-    }
 }

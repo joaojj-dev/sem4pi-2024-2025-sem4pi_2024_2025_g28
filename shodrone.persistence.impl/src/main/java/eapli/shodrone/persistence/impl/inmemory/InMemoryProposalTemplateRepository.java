@@ -17,9 +17,4 @@ public class InMemoryProposalTemplateRepository extends InMemoryDomainRepository
     public ProposalTemplate save(ProposalTemplate entity) {
         return super.save(entity);
     }
-
-    @Override
-    public List<ProposalTemplate> findByState(String state) {
-        return (List<ProposalTemplate>) match(e -> e.state().equals(state));
-    }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="eaplishodrone" uuid="fffdea90-1349-4ca8-bb63-5c017af23614">
+    <data-source source="LOCAL" name="eaplishodrone" uuid="8a9538c4-4cb2-43e8-bb13-0e092c8ba8da">
       <driver-ref>h2.unified</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.h2.Driver</jdbc-driver>

@@ -1,16 +1,14 @@
 package eapli.shodrone.showmanagement.application;
 
-import eapli.shodrone.showmanagement.domain.ProposalTemplate;
-import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
-import persistence.PersistenceContext;
-
 public class ConfigureTemplateController {
 
-    private final ProposalTemplateRepository repository = PersistenceContext.repositories().proposalTemplates();
+    private final ProposalTemplateService service;
 
-    public void registerTemplate(String templateContent) {
-        ProposalTemplate template = new ProposalTemplate(templateContent, "INVALID");
-        //template.validate();
-        repository.save(template);
+    public ConfigureTemplateController(ProposalTemplateService service) {
+        this.service = service;
+    }
+
+    public void registerTemplate(String fileName) throws Exception {
+        service.registerTemplate(fileName);
     }
 }
