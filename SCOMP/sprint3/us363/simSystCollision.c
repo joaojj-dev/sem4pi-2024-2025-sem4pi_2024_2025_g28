@@ -5,11 +5,11 @@
 #include <time.h>
 
 #define MAX_DRONES 200
-#define COLLISIONS 1000 //tamanho de colisões para armazenar no array (sem limite de colisões)
+#define COLLISIONS 1000 // Maximum number of collisions to store in the array
 
 typedef struct {
     int x, y, z;
-    int active;
+    int active; // Flag indicating if the drone is active (1) or finished in the simulation (0)
 } DronePosition;
 
 typedef struct {
@@ -17,6 +17,7 @@ typedef struct {
     int x, y, z, t;
 } CollisionEvent;
 
+// Shared data structure used by all threads
 typedef struct {
     DronePosition positions[MAX_DRONES];
     int num_drones;
@@ -26,13 +27,13 @@ typedef struct {
     CollisionEvent collisions[COLLISIONS];
     int collision_count;
 
-    pthread_mutex_t mutex;
-    pthread_cond_t cond_collision;
+    pthread_mutex_t mutex; // Mutex for synchronizing access to shared data
+    pthread_cond_t cond_collision;  // Condition variable to notify the report thread of new collisions
     int collision_flag;
     int finished_drones;
 } SharedData;
 
-// Thread de cada drone
+// Thread function for each drone
 void* drone_thread(void* arg) {
     struct { SharedData* data; int id; } *ctx = arg;
     SharedData* data = ctx->data;
@@ -56,27 +57,25 @@ void* drone_thread(void* arg) {
     return NULL;
 }
 
-// Thread de deteção de colisões
+// Thread function to detect collisions
 void* collision_thread(void* arg) {
     SharedData* data = arg;
     for (int t = 0; t < data->sim_time; t++) {
         pthread_mutex_lock(&data->mutex);
 
-        // Mostrar posições dos drones neste time step
         printf("\nTime %d:\n", t + 1);
         for (int i = 0; i < data->num_drones; i++) {
             if (data->positions[i].active)
                 printf("Drone %d: (%d,%d,%d)\n", i + 1, data->positions[i].x, data->positions[i].y, data->positions[i].z);
         }
 
-        // Verificar colisões
         for (int i = 0; i < data->num_drones; i++) {
             for (int j = i + 1; j < data->num_drones; j++) {
                 if (data->positions[i].active && data->positions[j].active &&
                     data->positions[i].x == data->positions[j].x &&
                     data->positions[i].y == data->positions[j].y &&
                     data->positions[i].z == data->positions[j].z) {
-                    // Guardar colisão
+
                     if (data->collision_count < COLLISIONS) {
                         data->collisions[data->collision_count].drone1 = i + 1;
                         data->collisions[data->collision_count].drone2 = j + 1;
@@ -94,14 +93,13 @@ void* collision_thread(void* arg) {
         pthread_mutex_unlock(&data->mutex);
         sleep(1);
     }
-    // Sinalizar o report_thread para não ficar bloqueado no final
     pthread_mutex_lock(&data->mutex);
     pthread_cond_broadcast(&data->cond_collision);
     pthread_mutex_unlock(&data->mutex);
     return NULL;
 }
 
-// Thread de relatório
+// Thread function to report detected collisions
 void* report_thread(void* arg) {
     SharedData* data = arg;
     int last_reported = 0;
@@ -110,7 +108,7 @@ void* report_thread(void* arg) {
         while (!data->collision_flag && data->finished_drones < data->num_drones) {
             pthread_cond_wait(&data->cond_collision, &data->mutex);
         }
-        // Processar colisões novas
+
         while (last_reported < data->collision_count) {
             CollisionEvent *ev = &data->collisions[last_reported];
             printf("REPORT: Collision between drone %d and %d at [%d,%d,%d] (t=%d)\n",
@@ -157,7 +155,7 @@ int main(int argc, char *argv[]) {
 
     pthread_t drones[MAX_DRONES], t_collision, t_report;
 
-    // Lançar threads dos drones
+    // Launch drone threads
     for (int i = 0; i < data.num_drones; i++) {
         data.positions[i].active = 0;
         struct { SharedData* data; int id; } *ctx = malloc(sizeof(*ctx));
@@ -166,13 +164,16 @@ int main(int argc, char *argv[]) {
         pthread_create(&drones[i], NULL, drone_thread, ctx);
     }
 
+    // Launch collision detection thread and report thread
     pthread_create(&t_collision, NULL, collision_thread, &data);
     pthread_create(&t_report, NULL, report_thread, &data);
 
+    // Wait for all drone threads,collision detection and report threads to finish
     for (int i = 0; i < data.num_drones; i++) pthread_join(drones[i], NULL);
     pthread_join(t_collision, NULL);
     pthread_join(t_report, NULL);
 
+    // Clean up synchronization
     pthread_mutex_destroy(&data.mutex);
     pthread_cond_destroy(&data.cond_collision);
 
