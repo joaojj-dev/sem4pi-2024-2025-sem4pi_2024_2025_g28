@@ -33,12 +33,17 @@ typedef struct {
     int finished_drones;
 } SharedData;
 
+// Struct to pass (shared data + drone id) to each drone thread
+typedef struct {
+    SharedData* data;
+    int id;
+} DroneContext;
+
 // Thread function for each drone
 void* drone_thread(void* arg) {
-    struct { SharedData* data; int id; } *ctx = arg;
+    DroneContext* ctx = (DroneContext*) arg;
     SharedData* data = ctx->data;
     int id = ctx->id;
-    free(ctx);
 
     srand(time(NULL) ^ (id * 1000));
     for (int t = 0; t < data->sim_time; t++) {
@@ -154,21 +159,21 @@ int main(int argc, char *argv[]) {
     pthread_cond_init(&data.cond_collision, NULL);
 
     pthread_t drones[MAX_DRONES], t_collision, t_report;
+    DroneContext ctx_array[MAX_DRONES];
 
     // Launch drone threads
     for (int i = 0; i < data.num_drones; i++) {
         data.positions[i].active = 0;
-        struct { SharedData* data; int id; } *ctx = malloc(sizeof(*ctx));
-        ctx->data = &data;
-        ctx->id = i;
-        pthread_create(&drones[i], NULL, drone_thread, ctx);
+        ctx_array[i].data = &data;
+        ctx_array[i].id = i;
+        pthread_create(&drones[i], NULL, drone_thread, &ctx_array[i]);
     }
 
     // Launch collision detection thread and report thread
     pthread_create(&t_collision, NULL, collision_thread, &data);
     pthread_create(&t_report, NULL, report_thread, &data);
 
-    // Wait for all drone threads,collision detection and report threads to finish
+    // Wait for all drone threads, collision detection and report threads to finish
     for (int i = 0; i < data.num_drones; i++) pthread_join(drones[i], NULL);
     pthread_join(t_collision, NULL);
     pthread_join(t_report, NULL);
