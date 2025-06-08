@@ -1,23 +1,23 @@
 package plugin.impl;
 
-import lprog.GrammarLexer;
-import lprog.GrammarParser;
+import lprog.ProposalTemplateLexer;
+import lprog.ProposalTemplateParser;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import plugin.ProposalPlugin;
 
-public class GrammarPlugin implements ProposalPlugin {
+public class ProposalTemplatePlugin implements ProposalPlugin {
     @Override
     public String getLanguageName() {
-        return "Grammar";
+        return "ProposalTemplate";
     }
 
     @Override
     public boolean validateProgram(String program) {
         try {
-            GrammarLexer lexer = new GrammarLexer(CharStreams.fromString(program));
+            ProposalTemplateLexer lexer = new ProposalTemplateLexer(CharStreams.fromString(program));
             CommonTokenStream tokens = new CommonTokenStream(lexer);
-            GrammarParser parser = new GrammarParser(tokens);
+            ProposalTemplateParser parser = new ProposalTemplateParser(tokens);
 
             parser.removeErrorListeners();
             parser.addErrorListener(new BaseErrorListener() {

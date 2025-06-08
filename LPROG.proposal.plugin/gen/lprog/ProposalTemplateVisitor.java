@@ -1,4 +1,4 @@
-// Generated from C:/Users/joaop/Desktop/sem4pi-2024-2025-sem4pi_2024_2025_g28/LPROG.proposal.plugin/src/main/java/lprog/Grammar.g4 by ANTLR 4.13.2
+// Generated from C:/Users/joaop/Desktop/sem4pi-2024-2025-sem4pi_2024_2025_g28/LPROG.proposal.plugin/src/main/java/lprog/ProposalTemplate.g4 by ANTLR 4.13.2
 package lprog;
 import org.antlr.v4.runtime.tree.ParseTreeVisitor;
 

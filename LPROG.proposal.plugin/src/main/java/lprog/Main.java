@@ -5,7 +5,8 @@ import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import plugin.ProposalPlugin;
 import plugin.PluginLoader;
-import plugin.impl.GrammarPlugin;
+import plugin.impl.ProposalTemplatePlugin;
+import plugin.impl.ProposalTemplateVisitorImpl;
 
 import javax.swing.*;
 import java.nio.file.Files;
@@ -19,7 +20,7 @@ public class Main {
     public static void main(String[] args) {
         try {
             PluginLoader loader = new PluginLoader();
-            loader.registerPlugin(new GrammarPlugin());
+            loader.registerPlugin(new ProposalTemplatePlugin());
 
             Path resourcesPath = Paths.get("LPROG.proposal.plugin/src/main/resources");
             List<String> files = Files.list(resourcesPath)
@@ -50,12 +51,12 @@ public class Main {
             String inputFile = resourcesPath.resolve(selectedFile).toString();
             String program = new String(Files.readAllBytes(Paths.get(inputFile)));
 
-            ProposalPlugin plugin = loader.getPluginByLanguage("Grammar");
+            ProposalPlugin plugin = loader.getPluginByLanguage("ProposalTemplate");
             if (plugin != null) {
                 try {
-                    GrammarLexer lexer = new GrammarLexer(CharStreams.fromString(program));
+                    ProposalTemplateLexer lexer = new ProposalTemplateLexer(CharStreams.fromString(program));
                     CommonTokenStream tokens = new CommonTokenStream(lexer);
-                    GrammarParser parser = new GrammarParser(tokens);
+                    ProposalTemplateParser parser = new ProposalTemplateParser(tokens);
 
                     parser.removeErrorListeners();
                     parser.addErrorListener(new BaseErrorListener() {
@@ -68,6 +69,11 @@ public class Main {
                     ParseTree tree = parser.program();
                     System.out.println("Árvore de análise gerada com sucesso.");
 
+                    // ---> ADIÇÃO: usar o ProposalTemplateVisitorImpl
+                    ProposalTemplateVisitorImpl visitor = new ProposalTemplateVisitorImpl();
+                    visitor.visit(tree);
+
+                    // Mostrar a árvore visualmente
                     TreeViewer viewer = new TreeViewer(List.of(parser.getRuleNames()), tree);
                     JFrame frame = new JFrame("Árvore de Análise");
                     frame.add(viewer);
@@ -78,7 +84,7 @@ public class Main {
                     System.err.println("Erro ao processar o programa: " + e.getMessage());
                 }
             } else {
-                System.out.println("Plugin para a linguagem 'Grammar' não encontrado.");
+                System.out.println("Plugin para a linguagem 'ProposalTemplate' não encontrado.");
             }
         } catch (Exception e) {
             System.err.println("Erro inesperado: " + e.getMessage());
