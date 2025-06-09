@@ -107,7 +107,7 @@ VAT_NUMBER_PLACEHOLDER : '[' ([Vv] 'at ' | 'VAT ') [Nn] 'umber]';
 PROPOSAL_NUMBER_PLACEHOLDER : '[' ([Ss] 'how ')? [Pp] 'roposal ' [Nn] 'umber]';
 DATE_PLACEHOLDER : '[' [Dd] 'ate]';
 LINK_PLACEHOLDER : '[' [Ll] 'ink ' [Tt] 'o ' [Ss] 'how ' [Vv] 'ideo]' | '[' [Ll] 'ink ' [Tt] 'o ' [Ss] 'how\'s ' [Ss] 'imulation ' [Vv] 'ideo]';
-INSURANCE_PLACEHOLDER : '[' [Ii] 'nsurance ' [Aa] 'mount]';
+INSURANCE_PLACEHOLDER : '[' ( [Ii] 'nsurance ' [Aa] 'mount' | [Vv] 'alor ' [Dd] 'o ' [Ss] 'eguro' ) ']';
 CRM_MANAGER_PLACEHOLDER : '[' ([Cc][Rr][Mm] ' ') [Mm] 'anager ' [Nn] 'ame]';
 PAGE_BREAK_PLACEHOLDER : '[' [Pp] 'age ' [Bb] 'reak]';
 GPS_LOCATION_PLACEHOLDER : '[' ([Gg][Pp][Ss] ' ') [Cc] 'oordinates ' [Oo] 'f ' [Tt] 'he ' [Ll] 'ocation]';

@@ -26,7 +26,7 @@ Anexo – Detalhes do Show [show proposal number]
 
 Local de realização – [GPS coordinates of the location]
 Data – [date of the event]
-Hora – [date of the event]
+Hora – [time of the event]
 Duração – [duration] minutos
 
 #Lista de drones utilizados
