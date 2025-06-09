@@ -22,8 +22,6 @@ package "Show Aggregate" {
     ShowRequest "1" --> "1" Description : has >
     ShowRequest "1" --> "1" ShowRequestStatus : has >
 
-    ShowRequest"1" --> "1" Customer : requested by
-
     entity ShowProposal <<entity>>
     class Date <<value>>
     class Time <<value>>
@@ -66,5 +64,4 @@ package "Show Aggregate" {
 
     Simulation "1" --> "1" ShowProposal : simulates >
 }
-
 @enduml
