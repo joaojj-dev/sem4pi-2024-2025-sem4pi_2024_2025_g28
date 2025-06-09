@@ -6,7 +6,7 @@ import lprog.ProposalTemplateParser;
 public class ProposalTemplateVisitorImpl extends ProposalTemplateBaseVisitor<Void> {
     @Override
     public Void visitProgram(ProposalTemplateParser.ProgramContext ctx) {
-        System.out.println("Visitando programa...");
+        System.out.println("Visiting program...");
         return super.visitProgram(ctx);
     }
 }
