@@ -22,23 +22,24 @@ public class ProposalTemplateFillVisitor extends ProposalTemplateBaseVisitor<Str
     @Override
     public StringBuilder visitTerminal(TerminalNode node) {
         String text = node.getText();
-        // Substitui placeholder pelo valor do mapa, se existir
+        StringBuilder sb = new StringBuilder();
         if (data.containsKey(text)) {
-            result.append(data.get(text));
+            sb.append(data.get(text));
         } else {
-            result.append(text);
+            sb.append(text);
         }
-        return result;
+        return sb;
     }
 
     @Override
     protected StringBuilder aggregateResult(StringBuilder aggregate, StringBuilder nextResult) {
+        if (aggregate == null) aggregate = new StringBuilder();
         if (nextResult != null) aggregate.append(nextResult);
         return aggregate;
     }
 
     @Override
     protected StringBuilder defaultResult() {
-        return result;
+        return new StringBuilder();
     }
 }

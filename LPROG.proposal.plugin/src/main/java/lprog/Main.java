@@ -33,22 +33,22 @@ public class Main {
                     .toList();
 
             if (files.isEmpty()) {
-                System.out.println("Nenhum ficheiro encontrado na pasta src/main/resources.");
+                System.out.println("No file found on folder proposalTemplates.");
                 return;
             }
 
-            System.out.println("Ficheiros de template disponíveis:");
+            System.out.println("Available Proposal Template Files:");
             for (int i = 0; i < files.size(); i++) {
                 System.out.printf("%d - %s%n", i + 1, files.get(i));
             }
 
             Scanner scanner = new Scanner(System.in);
-            System.out.print("Selecione o número do ficheiro de template: ");
+            System.out.print("Select the template (by number): ");
             int choice = scanner.nextInt();
             scanner.nextLine();
 
             if (choice < 1 || choice > files.size()) {
-                System.out.println("Escolha inválida.");
+                System.out.println("Invalid option.");
                 return;
             }
 
@@ -59,46 +59,47 @@ public class Main {
             // Validação do template com a gramática
             ProposalPlugin plugin = loader.getPluginByLanguage("ProposalTemplate");
             if (plugin == null) {
-                System.out.println("Plugin para a linguagem 'ProposalTemplate' não encontrado.");
+                System.out.println("Plugin for the language “ProposalTemplate” not found.");
                 return;
             }
             if (!plugin.validateProgram(program)) {
-                System.out.println("Template inválido segundo a gramática.");
+                System.out.println("Invalid template according to grammar.");
                 return;
             }
 
             // --- Obter clientes do core ---
             List<Customer> customers = buscarClientesDaBaseDeDados();
             if (customers.isEmpty()) {
-                System.out.println("Não há clientes registados.");
+                System.out.println("No customers registered.");
                 return;
             }
-            System.out.println("Clientes disponíveis:");
+            System.out.println("Available clients:");
             for (int i = 0; i < customers.size(); i++) {
-                System.out.printf("%d - %s%n", i + 1, customers.get(i).toString());
+                String vat = customers.get(i).vatNumber().toString();
+                String name = customers.get(i).name().toString();
+                System.out.printf("%d - VAT: %s | Name: %s%n", i + 1, vat, name);
             }
-            System.out.print("Selecione o número do cliente: ");
+            System.out.print("Select the customer (by number): ");
             int clienteIdx = scanner.nextInt() - 1;
             if (clienteIdx < 0 || clienteIdx >= customers.size()) {
-                System.out.println("Cliente inválido.");
+                System.out.println("Invalid customer.");
                 return;
             }
             Customer cliente = customers.get(clienteIdx);
 
-            // --- Obter shows do cliente ---
             List<ShowProposal> shows = buscarShowProposalsDoCliente(cliente);
             if (shows.isEmpty()) {
-                System.out.println("Não há shows para este cliente.");
+                System.out.println("No shows available for the selected customer.");
                 return;
             }
-            System.out.println("Shows disponíveis:");
+            System.out.println("Available Shows:");
             for (int i = 0; i < shows.size(); i++) {
                 System.out.printf("%d - %s%n", i + 1, shows.get(i).toString());
             }
-            System.out.print("Selecione o número do show: ");
+            System.out.print("Select the show (by number): ");
             int showIdx = scanner.nextInt() - 1;
             if (showIdx < 0 || showIdx >= shows.size()) {
-                System.out.println("Show inválido.");
+                System.out.println("Invalid show.");
                 return;
             }
             ShowProposal show = shows.get(showIdx);
@@ -110,11 +111,10 @@ public class Main {
             try {
                 ShowProposalValidator.validate(data);
             } catch (Exception e) {
-                System.err.println("Erro de validação: " + e.getMessage());
+                System.err.println("Validation error: " + e.getMessage());
                 return;
             }
 
-            // Geração do documento preenchido
             ProposalTemplateLexer lexer = new ProposalTemplateLexer(CharStreams.fromString(program));
             CommonTokenStream tokens = new CommonTokenStream(lexer);
             ProposalTemplateParser parser = new ProposalTemplateParser(tokens);
@@ -123,7 +123,7 @@ public class Main {
             parser.addErrorListener(new BaseErrorListener() {
                 @Override
                 public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
-                    System.err.printf("Erro de sintaxe na linha %d:%d - %s%n", line, charPositionInLine, msg);
+                    System.err.printf("Syntax error on line %d:%d - %s%n", line, charPositionInLine, msg);
                 }
             });
 
@@ -133,16 +133,19 @@ public class Main {
             StringBuilder filledDoc = fillVisitor.visit(tree);
 
             // Guardar o ficheiro gerado
-            String outputFile = resourcesPath.resolve(selectedFile.replace(".txt", "_showgen.txt")).toString();
+            String outputFile;
+            if (selectedFile.endsWith(".txt")) {
+                outputFile = resourcesPath.resolve(selectedFile.substring(0, selectedFile.length() - 4) + "_showgen.txt").toString();
+            } else {
+                outputFile = resourcesPath.resolve(selectedFile + "_showgen.txt").toString();
+            }
             Files.writeString(Paths.get(outputFile), filledDoc.toString());
-            System.out.println("Documento gerado em: " + outputFile);
+            System.out.println("Show Proposal document generated in: " + outputFile);
 
         } catch (Exception e) {
-            System.err.println("Erro inesperado: " + e.getMessage());
+            System.err.println("Unexpected error: " + e.getMessage());
         }
     }
-
-    // --- Métodos auxiliares (a implementar conforme o teu core) ---
 
     private static List<Customer> buscarClientesDaBaseDeDados() {
         CustomerRepository customerRepository = PersistenceContext.repositories().customers();
@@ -165,17 +168,17 @@ public class Main {
         data.put("[proposal number]", show.id().toString());
         data.put("[date]", show.date().toString());
         data.put("[CRM Manager Name]", "NOME_CRM_MANAGER"); // Ajusta conforme necessário
-        data.put("[valor do seguro]", "VALOR_SEGURO"); // Ajusta conforme necessário
+        //data.put("[valor do seguro]", "VALOR_SEGURO"); // Ajusta conforme necessário
         data.put("[link to show's simulation video]", show.videoLink());
         data.put("[show proposal number]", show.id().toString());
         data.put("[GPS coordinates of the location]", show.showRequest().place().toString());
         data.put("[date of the event]", show.date().toString());
         data.put("[time of the event]", show.time().toString());
         data.put("[duration]", String.valueOf(show.showRequest().duration()));
-        data.put("[model]", "MODELO_DRONE"); // Ajusta conforme necessário
+        //data.put("[model]", "MODELO_DRONE"); // Ajusta conforme necessário
         data.put("[quantity]", String.valueOf(show.totalDrones()));
-        data.put("[position in show]", "POSICAO"); // Ajusta conforme necessário
-        data.put("[figure name]", "NOME_FIGURA"); // Ajusta conforme necessário
+        //data.put("[position in show]", "POSICAO"); // Ajusta conforme necessário
+        //data.put("[figure name]", "NOME_FIGURA"); // Ajusta conforme necessário
         return data;
     }
 }
