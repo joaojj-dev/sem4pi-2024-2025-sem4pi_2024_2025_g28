@@ -9,62 +9,58 @@
 #include <time.h>
 
 #define MAX_DRONES 200
-#define SHM_NAME   "/env_shm_int3"  // 3 × int para (vx,vy,vz)
+#define SHM_NAME   "/env_shm_int3"  // Shared memory name for wind vector (vx, vy, vz)
 
+// Pointer to shared memory storing wind direction vector
 static int *windDir;  // windDir[0]=vx, [1]=vy, [2]=vz
 
-// Gera inteiro uniforme em [min..max]
+// Utility: Generate a random integer in the range [min..max]
 static int rand_int(int min, int max) {
     return min + (rand() % (max - min + 1));
 }
 
-// Thread "environment": a cada 100 ms, tenta ler “environment.txt”,
-// que deve conter 3 inteiros: “vx vy vz”
-// Se o ficheiro faltar, estiver vazio ou contiver "0 0 0", define (vx,vy,vz)=(0,0,0).
+// Environment thread: updates windDir[] every 100 ms by reading from "environment.txt"
+// If the file is missing, empty, or invalid, sets windDir to (0,0,0)
 void* environment_thread(void* arg) {
-    (void)arg;
+    (void)arg;  // Unused parameter
     const char *path = "environment.txt";
 
     while (1) {
         int vx = 0, vy = 0, vz = 0;
-        int fd = open(path, O_RDONLY);
+        int fd = open(path, O_RDONLY);  // Try to open the environment file
         if (fd < 0) {
-            // Ficheiro não existe ou não pode abrir → sem vento
+            // File missing or inaccessible → set no wind
             windDir[0] = 0;
             windDir[1] = 0;
             windDir[2] = 0;
         } else {
             char line[64];
-            ssize_t n = read(fd, line, sizeof(line)-1);
+            ssize_t n = read(fd, line, sizeof(line)-1);  // Read file contents
             close(fd);
             if (n <= 0) {
-                // Ficheiro vazio → sem vento
+                // File empty → no wind
                 vx = vy = vz = 0;
             } else {
-                line[n] = '\0';
-                // Tenta ler três inteiros; se falhar, assume sem vento
+                line[n] = '\0';  // Null-terminate the string
+                // Try to parse three integers; if fails, set no wind
                 if (sscanf(line, "%d %d %d", &vx, &vy, &vz) != 3) {
                     vx = vy = vz = 0;
                 }
             }
-            // Mesmo se (vx,vy,vz) for (0,0,0), isso significa "sem vento"
+            // Update shared memory with wind vector
             windDir[0] = vx;
             windDir[1] = vy;
             windDir[2] = vz;
         }
 
-        usleep(100000); // 100 ms
+        usleep(100000); // Sleep for 100 ms
     }
     return NULL;
 }
 
-// Thread de deteção de colisões (e geração de posições de drone):
-// A cada 1 s:
-//   - lê (vx,vy,vz) de windDir[],
-//   - para cada drone i:
-//       rx = rand_int(minX,maxX), ry = rand_int(minY,maxY), rz=rand_int(minZ,maxZ)
-//       X_i = rx + vx; Y_i = ry + vy; Z_i = rz + vz
-//   - imprime só inteiros (X_i,Y_i,Z_i) e verifica colisões exatas entre pares
+// Collision detection thread:
+// Every second, reads wind vector, generates drone positions with wind drift,
+// prints them, and checks for exact position collisions between drones
 void* collision_thread(void* arg) {
     int *p = (int*)arg;
     int numDrones = p[0];
@@ -76,16 +72,16 @@ void* collision_thread(void* arg) {
     int minZ      = p[6];
     int maxZ      = p[7];
 
-    int positions_int[MAX_DRONES][3];
-    srand((unsigned)time(NULL));
+    int positions_int[MAX_DRONES][3];  // Stores final drone positions
+    srand((unsigned)time(NULL));  // Seed random number generator
 
     for (int t = 0; t < simTime; ++t) {
-        // 1) Lê vetor de vento (inteiros)
+        // 1) Read wind vector from shared memory
         int vx = windDir[0];
         int vy = windDir[1];
         int vz = windDir[2];
 
-        // 2) Gera coordenadas e aplica drift = (vx,vy,vz)
+        // 2) Generate drone positions with wind drift
         for (int i = 0; i < numDrones; ++i) {
             int rx = rand_int(minX, maxX);
             int ry = rand_int(minY, maxY);
@@ -95,7 +91,7 @@ void* collision_thread(void* arg) {
             positions_int[i][2] = rz + vz;
         }
 
-        // 3) Imprime e verifica colisões
+        // 3) Print drone positions
         printf("\n--- Time %d s ---\n", t+1);
         for (int i = 0; i < numDrones; ++i) {
             printf("Drone %2d: (%d, %d, %d)\n",
@@ -104,6 +100,8 @@ void* collision_thread(void* arg) {
                    positions_int[i][1],
                    positions_int[i][2]);
         }
+
+        // 4) Check for collisions (exact same positions)
         for (int i = 0; i < numDrones; ++i) {
             for (int j = i+1; j < numDrones; ++j) {
                 if (positions_int[i][0] == positions_int[j][0] &&
@@ -119,19 +117,22 @@ void* collision_thread(void* arg) {
             }
         }
 
-        sleep(1);
+        sleep(1);  // Wait for 1 second before next simulation step
     }
 
     return NULL;
 }
 
 int main(int argc, char *argv[]) {
+    // Expect exactly 8 arguments (besides program name)
     if (argc != 9) {
         fprintf(stderr,
             "Usage: %s <numDrones> <simTime> <minX> <maxX> <minY> <maxY> <minZ> <maxZ>\n",
             argv[0]);
         return 1;
     }
+
+    // Parse command-line arguments
     int numDrones = atoi(argv[1]);
     int simTime   = atoi(argv[2]);
     int minX      = atoi(argv[3]);
@@ -141,12 +142,13 @@ int main(int argc, char *argv[]) {
     int minZ      = atoi(argv[7]);
     int maxZ      = atoi(argv[8]);
 
+    // Validate number of drones
     if (numDrones < 1 || numDrones > MAX_DRONES) {
         fprintf(stderr, "numDrones deve ficar em [1..%d]\n", MAX_DRONES);
         return 1;
     }
 
-    // 1) Cria/mapeia memória partilhada para 3 × int
+    // 1) Create and map shared memory region for 3 integers (vx, vy, vz)
     int shm_fd = shm_open(SHM_NAME, O_CREAT | O_RDWR, 0666);
     if (shm_fd < 0) {
         perror("shm_open");
@@ -163,16 +165,16 @@ int main(int argc, char *argv[]) {
         close(shm_fd);
         return 1;
     }
-    close(shm_fd);
+    close(shm_fd);  // Close fd; memory stays mapped
 
-    // 2) Lança thread de ambiente
+    // 2) Start environment thread
     pthread_t env_tid;
     if (pthread_create(&env_tid, NULL, environment_thread, NULL) != 0) {
         perror("pthread_create env");
         return 1;
     }
 
-    // 3) Lança thread de colisão (envia parâmetros via array)
+    // 3) Start collision detection thread
     pthread_t col_tid;
     int params[8] = { numDrones, simTime, minX, maxX, minY, maxY, minZ, maxZ };
     if (pthread_create(&col_tid, NULL, collision_thread, params) != 0) {
@@ -180,10 +182,10 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    // 4) Aguarda terminar collision_thread
+    // 4) Wait for collision thread to finish
     pthread_join(col_tid, NULL);
 
-    // 5) Cleanup
+    // 5) Cleanup shared memory
     munmap(windDir, sizeof(int)*3);
     shm_unlink(SHM_NAME);
     return 0;
