@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"eapli.shodrone.persistence.impl.inmemory"},{"l":"eapli.shodrone.persistence.impl.jpa"}];updateSearchResults();
