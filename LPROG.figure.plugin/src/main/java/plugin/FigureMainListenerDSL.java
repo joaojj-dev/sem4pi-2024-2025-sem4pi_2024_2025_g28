@@ -6,7 +6,7 @@ import org.antlr.v4.runtime.tree.ErrorNode;
 import org.antlr.v4.runtime.tree.TerminalNode;
 
 @SuppressWarnings("CheckReturnValue")
-public class FigureMainListenerDSl implements FigureListenerDSL {
+public class FigureMainListenerDSL implements FigureListenerDSL {
 
     @Override public void enterProgram(FigureParser.ProgramContext ctx) { }
     @Override public void exitProgram(FigureParser.ProgramContext ctx) { }

@@ -1,3 +1,5 @@
+package lprog;
+
 import plugin.FigurePluginDSL;
 
 import java.io.File;

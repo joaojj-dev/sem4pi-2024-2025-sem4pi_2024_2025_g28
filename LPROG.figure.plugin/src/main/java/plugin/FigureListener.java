@@ -2,7 +2,7 @@ package plugin;
 
 import org.antlr.v4.runtime.tree.ErrorNode;
 
-public class FigureListener extends FigureMainListenerDSl {
+public class FigureListener extends FigureMainListenerDSL {
 
     private boolean isValid = true;
 
