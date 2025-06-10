@@ -1,0 +1,36 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US311 - Add drones to a proposal
+
+autonumber
+
+actor "CRM Collaborator" as CRM
+participant ":System" as System
+
+activate CRM
+
+    CRM -> System : asks to register a show proposal
+    activate System
+
+    System --> CRM : requests to select one show request
+    deactivate System
+
+    CRM -> System : select one show request
+    activate System
+
+    System --> CRM : request show proposal data (date, time, status, drones)
+    deactivate System
+
+    CRM -> System : fills the show proposal data
+    activate System
+
+    System -> System : validateData(date, time, status, selectedShowRequest, drones)
+
+    System --> CRM : displays the registered Show Proposal
+    deactivate System
+
+@enduml

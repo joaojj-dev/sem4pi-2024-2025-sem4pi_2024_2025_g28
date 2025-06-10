@@ -1,0 +1,74 @@
+@startuml
+
+package "Drone Aggregate" {
+
+    entity Drone <<entity, root>>
+    class SerialNumber <<value>>
+    enum Status <<value>> {
+        active
+        underMaintenance
+        broken
+        removed
+    }
+
+    Drone "1" --> "1" SerialNumber : has >
+    Drone "1" --> "1" Status : has >
+    Drone "1" --> "1" DroneModel : belongs to >
+}
+
+package "Drone Model Aggregate" {
+
+    entity DroneModel <<entity, root>>
+    class ModelName <<value>>
+    class Manufacturer <<value>>
+    class ProgrammingLanguage <<value>>
+
+    DroneModel "1" --> "1" ModelName : has >
+    DroneModel "1" --> "1" Manufacturer : has >
+    DroneModel "1" --> "1" ProgrammingLanguage : has >
+}
+
+package "Show Aggregate" {
+
+    entity ShowRequest <<entity, root>>
+    class Place <<value>>
+    class Time <<value>>
+    class NumberDrones <<value>>
+    class Description <<value>>
+    class Duration <<value>>
+    enum ShowRequestStatus <<value>> {
+        concluded
+        pending
+        rejected
+        cancelled
+    }
+
+    ShowRequest "1" --> "1" Place : has >
+    ShowRequest "1" --> "1" Time : has >
+    ShowRequest "1" --> "1" NumberDrones : has >
+    ShowRequest "1" --> "1" Duration : has >
+    ShowRequest "1" --> "1" Description : has >
+    ShowRequest "1" --> "1" ShowRequestStatus : has >
+    ShowRequest "1" --> "1" Customer : requested by >
+
+    entity ShowProposal <<entity>>
+    class Date <<value>>
+    class Time <<value>>
+    enum ShowProposalStatus <<value>> {
+        accepted
+        pending
+        rejected
+    }
+    class Feedback <<value>>
+    class Insurance <<value>>
+
+    ShowProposal "1" --> "1" Date : has >
+    ShowProposal "1" --> "1" Time : has >
+    ShowProposal "1" --> "1" ShowProposalStatus : has >
+    ShowProposal "1" --> "1..*" Drone : includes >
+    ShowProposal "1" --> "1" Feedback : has >
+    ShowProposal "1" --> "1" Insurance : has >
+    ShowProposal "1..*" --> "1" ShowRequest : belongs to >
+}
+
+@enduml

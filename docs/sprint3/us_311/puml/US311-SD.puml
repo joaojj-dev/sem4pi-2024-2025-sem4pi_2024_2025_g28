@@ -1,0 +1,74 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US311 - Add drones to a proposal
+
+actor "CRM Collaborator" as CRM
+participant "RegisterShowProposalUI" as UI
+participant "RegisterShowProposalController" as Controller
+participant "DroneRepository" as DroneRepo
+participant "ShowProposalRepository" as ProposalRepo
+participant "PersistenceContext" as Persistence
+
+activate CRM
+
+    CRM -> UI : Start registering a show proposal
+    activate UI
+
+    UI -> Controller : listAllShowRequests()
+    activate Controller
+
+    Controller -> Persistence : repositories().showRequests().findAll()
+    activate Persistence
+    Persistence --> Controller : List<ShowRequest>
+    deactivate Persistence
+
+    Controller --> UI : List<ShowRequest>
+    deactivate Controller
+
+    UI -> CRM : Display available Show Requests
+
+    CRM -> UI : Select Show Request
+
+    UI -> CRM : Request date, time, status
+    CRM -> UI : Provide proposal data
+
+    loop Request drone models and quantities until user inserts letter "q" to continue
+        UI -> CRM : Request drone model
+        CRM -> UI : Provide drone model
+
+        UI -> CRM : Request quantity of drones
+        CRM -> UI : Provide quantity
+
+        UI -> Controller : validateDroneQuantity(selectedDroneModel, quantity)
+        activate Controller
+        Controller -> DroneRepo : findByModel(selectedDroneModel)
+        activate DroneRepo
+        DroneRepo --> Controller : List<Drone>
+        deactivate DroneRepo
+        Controller --> UI : Validation result
+        deactivate Controller
+
+        UI -> CRM : Display validation result
+    end
+
+    CRM -> UI : Insert 'q' to finish
+
+    UI -> Controller : registerShowProposal(date, time, status, showRequest, drones)
+    activate Controller
+
+    Controller -> Persistence : repositories().showProposals().save(showProposal)
+    activate Persistence
+    Persistence --> Controller : Confirmation
+    deactivate Persistence
+
+    Controller --> UI : ShowProposal registered
+    deactivate Controller
+
+    UI --> CRM : Display confirmation of registration
+    deactivate UI
+
+@enduml
