@@ -1,0 +1,33 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence System Diagram (SSD) - US315 - Add Video to Show Proposal
+
+autonumber
+
+actor "CRM Collaborator" as CRM
+participant ":System" as System
+
+activate CRM
+
+    CRM -> System : asks to add video to a proposal
+    activate System
+
+    System --> CRM : asks to select a proposal
+    deactivate System
+
+    CRM -> System : selects one proposal
+    activate System
+
+    System --> CRM : asks to type the link to the simulation video
+    deactivate System
+
+    CRM -> System : type the link to the simulation video
+    activate System
+
+    System --> CRM : displays success message
+    deactivate System
+
+@enduml

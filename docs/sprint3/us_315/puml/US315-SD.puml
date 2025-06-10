@@ -1,0 +1,74 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US315 - Add Video to Show Proposal
+
+autonumber
+
+actor "CRM_Collaborator" as CRM
+participant "«presentation»\nAddVideoToProposalUI" as UI
+participant "«application»\nAddVideoToProposalService" as Service
+participant "«persistence»\nPersistenceContext" as PC
+participant "«factory»\nRepositoryFactory" as Factory
+database   "«repository»\nShowProposalRepository" as Repository
+participant "«domain»\nShowProposal" as Proposal
+
+activate CRM
+
+    CRM -> UI : asks to add video to a proposal
+    activate UI
+
+    UI -> Service : listAllProposals()
+    activate Service
+
+    Service -> Repository : findAll()
+    activate Repository
+
+    Repository --> Service : proposalList
+    deactivate Repository
+
+    Service --> UI : proposalList
+    deactivate Service
+
+    UI --> CRM : asks to select a proposal
+    deactivate UI
+
+    CRM -> UI : selects one proposal
+    activate UI
+
+    UI --> CRM : asks to type the link to the simulation video
+    deactivate UI
+
+    CRM -> UI : type the link to the simulation video
+    activate UI
+
+    UI -> Service : addVideoToProposal(proposalId, videoLink)
+    activate Service
+
+    Service -> Repository : ofIdentity(proposalId)
+    activate Repository
+
+    Repository --> Service : showProposal
+    deactivate Repository
+
+    Service -> Proposal : addVideoLink(videoLink)
+    activate Proposal
+
+    Proposal --> Service : success
+    deactivate Proposal
+
+    Service -> Repository : save(proposal)
+    activate Repository
+
+    Repository --> Service : savedProposal
+    deactivate Repository
+
+    Service --> UI : videoLinkAddedSuccessfully
+    deactivate Service
+
+    UI --> CRM : displays success message
+    deactivate UI
+
+@enduml

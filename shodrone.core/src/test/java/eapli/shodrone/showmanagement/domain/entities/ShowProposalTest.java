@@ -153,6 +153,22 @@ public class ShowProposalTest {
         assertThrows(IllegalArgumentException.class, () -> new ShowProposal(pastDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName));
     }
 
+    @Test
+    public void testAddVideoLink() {
+        LocalDate date = LocalDate.now().plusDays(1);
+        LocalTime time = LocalTime.of(14, 30);
+        ShowRequest showRequest = showRequestTemplate();
+        int totalDrones = 5;
+        String collaboratorName = "Test Collaborator";
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
+
+        String videoLink = "https://example.com/video";
+
+        proposal.addVideoLink(videoLink);
+
+        assertEquals(videoLink, proposal.videoLink());
+    }
+
 /*
     @Test
     public void testAddValidDroneModelsToProposal() {
