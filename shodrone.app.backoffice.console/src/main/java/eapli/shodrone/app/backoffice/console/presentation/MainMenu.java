@@ -108,6 +108,7 @@ public class MainMenu extends AbstractUI {
 	private static final int SEND_SHOW_PROPOSAL_OPTION = 2;
 	private static final int CONFIGURE_TEMPLATE_OPTION = 3;
 	private static final int ADD_FIGURE_TO_PROPOSAL_OPTION = 4;
+	private static final int ADD_VIDEO_TO_PROPOSAL_OPTION = 5;
 
 
 	//EDIT SHOW REQUEST
@@ -311,6 +312,7 @@ public class MainMenu extends AbstractUI {
 		menu.addItem(SEND_SHOW_PROPOSAL_OPTION, "Send Show Proposal", new SendShowProposalAction());
 		menu.addItem(CONFIGURE_TEMPLATE_OPTION, "Configure Proposal Template", new ConfigureTemplateAction());
 		menu.addItem(ADD_FIGURE_TO_PROPOSAL_OPTION, "Add Figure to Proposal", new AddFigureToShowProposalAction());
+		menu.addItem(ADD_VIDEO_TO_PROPOSAL_OPTION, "Add Video to Proposal", new AddVideoToProposalAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 		return menu;
 	}

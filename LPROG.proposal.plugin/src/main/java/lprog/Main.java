@@ -156,7 +156,15 @@ public class Main {
     private static List<ShowProposal> buscarShowProposalsDoCliente(Customer cliente) {
         ShowProposalRepository showProposalRepository = PersistenceContext.repositories().showProposals();
         List<ShowProposal> shows = (List<ShowProposal>) showProposalRepository.findAll();
-        return shows;
+        // Filtra só os shows do customer selecionado
+        String vat = cliente.vatNumber().toString();
+        List<ShowProposal> filtered = new ArrayList<>();
+        for (ShowProposal show : shows) {
+            if (show.showRequest().customer().vatNumber().toString().equals(vat)) {
+                filtered.add(show);
+            }
+        }
+        return filtered;
     }
 
     private static Map<String, String> preencherMapaComDadosDoShow(ShowProposal show) {
@@ -167,18 +175,18 @@ public class Main {
         data.put("[VAT Number]", show.showRequest().customer().vatNumber().toString());
         data.put("[proposal number]", show.id().toString());
         data.put("[date]", show.date().toString());
-        data.put("[CRM Manager Name]", "NOME_CRM_MANAGER"); // Ajusta conforme necessário
-        //data.put("[valor do seguro]", "VALOR_SEGURO"); // Ajusta conforme necessário
+        //data.put("[CRM Manager Name]", "NOME_CRM_MANAGER");
+        //data.put("[valor do seguro]", "VALOR_SEGURO");
         data.put("[link to show's simulation video]", show.videoLink());
         data.put("[show proposal number]", show.id().toString());
         data.put("[GPS coordinates of the location]", show.showRequest().place().toString());
         data.put("[date of the event]", show.date().toString());
         data.put("[time of the event]", show.time().toString());
         data.put("[duration]", String.valueOf(show.showRequest().duration()));
-        //data.put("[model]", "MODELO_DRONE"); // Ajusta conforme necessário
+        //data.put("[model]", "MODELO_DRONE");
         data.put("[quantity]", String.valueOf(show.totalDrones()));
-        //data.put("[position in show]", "POSICAO"); // Ajusta conforme necessário
-        //data.put("[figure name]", "NOME_FIGURA"); // Ajusta conforme necessário
+        //data.put("[position in show]", "POSICAO");
+        //data.put("[figure name]", "NOME_FIGURA");
         return data;
     }
 }
