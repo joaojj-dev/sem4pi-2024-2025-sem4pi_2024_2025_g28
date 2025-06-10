@@ -66,43 +66,49 @@ Como o cliente já mencionou que tem dúvidas relativamente à existência de st
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
-
-        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
-
+        String collaboratorName = "Test Collaborator";
+    
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
+    
         assertEquals(date, proposal.date());
         assertEquals(time, proposal.time());
         assertEquals(ShowProposalStatus.PENDING, proposal.status());
         assertEquals(showRequest, proposal.showRequest());
         assertEquals(totalDrones, proposal.totalDrones());
+        assertEquals(collaboratorName, proposal.collaboratorName());
     }
-
+    
     @Test
     public void testInvalidShowProposal() {
         LocalDate date = LocalDate.of(2025, 5, 23);
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
-
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(null, time, ShowProposalStatus.PENDING, showRequest, totalDrones));
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, null, ShowProposalStatus.PENDING, showRequest, totalDrones));
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, null, showRequest, totalDrones));
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, null, totalDrones));
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, 0));
+        String collaboratorName = "Test Collaborator";
+    
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(null, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, null, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, null, showRequest, totalDrones, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, null, totalDrones, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, 0, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, null));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, ""));
     }
-
+    
     @Test
     public void testEquality() {
         LocalDate date = LocalDate.now().plusDays(1);
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
-
-        ShowProposal proposal1 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
-        ShowProposal proposal2 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
-
+        String collaboratorName = "Test Collaborator";
+    
+        ShowProposal proposal1 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
+        ShowProposal proposal2 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
+    
         assertEquals(proposal1, proposal2);
     }
-
+    
     @Test
     public void testInequality() {
         LocalDate date1 = LocalDate.now().plusDays(1);
@@ -120,33 +126,37 @@ Como o cliente já mencionou que tem dúvidas relativamente à existência de st
         );
         int totalDrones1 = 5;
         int totalDrones2 = 3;
-
-        ShowProposal proposal1 = new ShowProposal(date1, time, ShowProposalStatus.ACCEPTED, showRequest1, totalDrones1);
-        ShowProposal proposal2 = new ShowProposal(date2, time, ShowProposalStatus.REJECTED, showRequest2, totalDrones2);
-
+        String collaboratorName1 = "Collaborator 1";
+        String collaboratorName2 = "Collaborator 2";
+    
+        ShowProposal proposal1 = new ShowProposal(date1, time, ShowProposalStatus.ACCEPTED, showRequest1, totalDrones1, collaboratorName1);
+        ShowProposal proposal2 = new ShowProposal(date2, time, ShowProposalStatus.REJECTED, showRequest2, totalDrones2, collaboratorName2);
+    
         assertNotEquals(proposal1, proposal2);
     }
-
+    
     @Test
     public void testValidFutureDate() {
         LocalDate futureDate = LocalDate.now().plusDays(1);
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
-
-        ShowProposal proposal = new ShowProposal(futureDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
-
+        String collaboratorName = "Test Collaborator";
+    
+        ShowProposal proposal = new ShowProposal(futureDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
+    
         assertEquals(futureDate, proposal.date());
     }
-
+    
     @Test
     public void testPastDateThrowsException() {
         LocalDate pastDate = LocalDate.now().minusDays(1);
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
-
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(pastDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones));
+        String collaboratorName = "Test Collaborator";
+    
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(pastDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName));
     }
 ```
 

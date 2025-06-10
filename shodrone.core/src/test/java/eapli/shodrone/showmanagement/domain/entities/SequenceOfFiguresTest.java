@@ -42,7 +42,8 @@ public class SequenceOfFiguresTest {
         Date date = new Date(1, 1, 2026);
         Time time = new Time(14, 30);
         ShowRequest showRequest = showRequestTemplate();
-        return new ShowProposal(date.toLocalDate(), time.toLocalTime(), ShowProposalStatus.PENDING, showRequest, 5);
+        String collaboratorName = "Test Collaborator";
+        return new ShowProposal(date.toLocalDate(), time.toLocalTime(), ShowProposalStatus.PENDING, showRequest, 5, collaboratorName);
     }
 
     private List<Figure> createFigures() {

@@ -8,6 +8,7 @@ import eapli.shodrone.dronemanagement.domain.DroneModel;
 import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.showmanagement.application.RegisterShowProposalController;
 import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
+import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
 import eapli.shodrone.showmanagement.domain.valueObjects.Date;
 import eapli.shodrone.showmanagement.domain.valueObjects.Time;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
@@ -140,8 +141,10 @@ public class RegisterShowProposalUI extends AbstractUI {
 
         try {
             int totalDrones = dronesInProposal.values().stream().mapToInt(Integer::intValue).sum();
-            controller.registerShowProposal(localDate, localTime, status, selectedRequest, totalDrones);
-            System.out.println("Show Proposal registered successfully!");
+
+            ShowProposal showProposal = controller.registerShowProposal(localDate, localTime, status, selectedRequest, totalDrones);
+
+            System.out.printf("Show Proposal registered successfully! Insurance price: %.2f%n", (double) showProposal.insurance());
         } catch (Exception e) {
             System.out.println("Error registering Show Proposal: " + e.getMessage());
         }

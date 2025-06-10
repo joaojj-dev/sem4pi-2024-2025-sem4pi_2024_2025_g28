@@ -13,6 +13,8 @@ import java.util.Objects;
 @Entity
 public class ShowProposal implements AggregateRoot<Long> {
 
+    private static final double BASE_INSURANCE_PRICE = 50.0;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -41,10 +43,19 @@ public class ShowProposal implements AggregateRoot<Long> {
     @Column(name = "feedback")
     private String feedback;
 
+    @Column(name = "collaborator_name", nullable = false)
+    private String collaboratorName;
+
+    @Column(name = "insurance")
+    int insurance;
+
     protected ShowProposal() {
     }
 
-    public ShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones) {
+    public ShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones, String collaboratorName) {
+        if (collaboratorName == null || collaboratorName.isBlank()) {
+            throw new IllegalArgumentException("Collaborator name cannot be null or blank");
+        }
         if (date == null || !date.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("Date must be in the future and cannot be null");
         }
@@ -53,11 +64,13 @@ public class ShowProposal implements AggregateRoot<Long> {
         if (showRequest == null) throw new IllegalArgumentException("ShowRequest cannot be null");
         if (totalDrones <= 0) throw new IllegalArgumentException("Total drones must be greater than zero");
 
+        this.collaboratorName = collaboratorName;
         this.date = date;
         this.time = time;
         this.status = status;
         this.showRequest = showRequest;
         this.totalDrones = totalDrones;
+        this.insurance = (int) (BASE_INSURANCE_PRICE * totalDrones);
     }
 
     public LocalDate date() {
@@ -94,6 +107,14 @@ public class ShowProposal implements AggregateRoot<Long> {
 
     public String feedback() {
         return feedback;
+    }
+
+    public String collaboratorName() {
+        return collaboratorName;
+    }
+
+    public int insurance() {
+        return insurance;
     }
 
     public void addVideoLink(String videoLink) {

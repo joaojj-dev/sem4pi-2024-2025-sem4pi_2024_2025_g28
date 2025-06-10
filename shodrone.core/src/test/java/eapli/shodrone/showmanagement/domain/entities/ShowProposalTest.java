@@ -3,18 +3,12 @@ package eapli.shodrone.showmanagement.domain.entities;
 import eapli.framework.general.domain.model.Designation;
 import eapli.framework.infrastructure.authz.domain.model.*;
 import eapli.shodrone.customermanagement.domain.*;
-import eapli.shodrone.dronemanagement.domain.DroneModel;
-import eapli.shodrone.dronemanagement.domain.Manufacturer;
-import eapli.shodrone.dronemanagement.domain.ModelName;
-import eapli.shodrone.dronemanagement.domain.ProgrammingLanguage;
 import eapli.shodrone.showmanagement.domain.valueObjects.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.HashMap;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,18 +32,6 @@ class TemplatePasswordEncoder implements PasswordEncoder {
 }
 
 public class ShowProposalTest {
-
-    private SystemUser userTemplate() {
-        PasswordPolicy policy = new TemplatePasswordPolicy();
-        PasswordEncoder encoder = new TemplatePasswordEncoder();
-        return new SystemUserBuilder(policy, encoder)
-                .withUsername("user1")
-                .withPassword("Password1")
-                .withName("User", "Test")
-                .withEmail("user@test.com")
-                .build();
-    }
-
     private Customer customerTemplate() {
         return new Customer(
                 Designation.valueOf("customer n1"),
@@ -78,14 +60,16 @@ public class ShowProposalTest {
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
+        String collaboratorName = "Test Collaborator";
 
-        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+        ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
 
         assertEquals(date, proposal.date());
         assertEquals(time, proposal.time());
         assertEquals(ShowProposalStatus.PENDING, proposal.status());
         assertEquals(showRequest, proposal.showRequest());
         assertEquals(totalDrones, proposal.totalDrones());
+        assertEquals(collaboratorName, proposal.collaboratorName());
     }
 
     @Test
@@ -94,12 +78,15 @@ public class ShowProposalTest {
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
+        String collaboratorName = "Test Collaborator";
 
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(null, time, ShowProposalStatus.PENDING, showRequest, totalDrones));
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, null, ShowProposalStatus.PENDING, showRequest, totalDrones));
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, null, showRequest, totalDrones));
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, null, totalDrones));
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, 0));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(null, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, null, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, null, showRequest, totalDrones, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, null, totalDrones, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, 0, collaboratorName));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, null));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, ""));
     }
 
     @Test
@@ -108,9 +95,10 @@ public class ShowProposalTest {
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
+        String collaboratorName = "Test Collaborator";
 
-        ShowProposal proposal1 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
-        ShowProposal proposal2 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+        ShowProposal proposal1 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
+        ShowProposal proposal2 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
 
         assertEquals(proposal1, proposal2);
     }
@@ -132,9 +120,11 @@ public class ShowProposalTest {
         );
         int totalDrones1 = 5;
         int totalDrones2 = 3;
+        String collaboratorName1 = "Collaborator 1";
+        String collaboratorName2 = "Collaborator 2";
 
-        ShowProposal proposal1 = new ShowProposal(date1, time, ShowProposalStatus.ACCEPTED, showRequest1, totalDrones1);
-        ShowProposal proposal2 = new ShowProposal(date2, time, ShowProposalStatus.REJECTED, showRequest2, totalDrones2);
+        ShowProposal proposal1 = new ShowProposal(date1, time, ShowProposalStatus.ACCEPTED, showRequest1, totalDrones1, collaboratorName1);
+        ShowProposal proposal2 = new ShowProposal(date2, time, ShowProposalStatus.REJECTED, showRequest2, totalDrones2, collaboratorName2);
 
         assertNotEquals(proposal1, proposal2);
     }
@@ -145,8 +135,9 @@ public class ShowProposalTest {
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
+        String collaboratorName = "Test Collaborator";
 
-        ShowProposal proposal = new ShowProposal(futureDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones);
+        ShowProposal proposal = new ShowProposal(futureDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName);
 
         assertEquals(futureDate, proposal.date());
     }
@@ -157,9 +148,11 @@ public class ShowProposalTest {
         LocalTime time = LocalTime.of(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         int totalDrones = 5;
+        String collaboratorName = "Test Collaborator";
 
-        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(pastDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones));
+        assertThrows(IllegalArgumentException.class, () -> new ShowProposal(pastDate, time, ShowProposalStatus.PENDING, showRequest, totalDrones, collaboratorName));
     }
+
 /*
     @Test
     public void testAddValidDroneModelsToProposal() {
