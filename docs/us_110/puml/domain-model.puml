@@ -123,10 +123,16 @@ package "Show Aggregate" {
         pending
         rejected
     }
+    class NumberDrones <<value>>
+    class SimulationVideo <<value>>
+    class Feedback <<value>>
 
     ShowProposal "1" --> "1" Date : has >
     ShowProposal "1" --> "1" Time : has >
     ShowProposal "1" --> "1" ShowProposalStatus : has >
+    ShowProposal "1" --> "1" NumberDrones : has >
+    ShowProposal "1" --> "1" SimulationVideo : has >
+    ShowProposal "1" --> "1" Feedback : has >
 
     ShowProposal "1..*" --> "1" ShowRequest : belongs to >
 
