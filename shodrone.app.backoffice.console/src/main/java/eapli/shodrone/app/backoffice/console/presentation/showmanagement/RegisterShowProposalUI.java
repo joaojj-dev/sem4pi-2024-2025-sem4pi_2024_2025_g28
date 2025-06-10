@@ -3,25 +3,22 @@ package eapli.shodrone.app.backoffice.console.presentation.showmanagement;
 import eapli.framework.presentation.console.AbstractUI;
 import eapli.framework.io.util.Console;
 import eapli.shodrone.dronemanagement.application.ListDroneModelController;
-import eapli.shodrone.dronemanagement.application.GetDroneModelController;
+import eapli.shodrone.dronemanagement.domain.Drone;
 import eapli.shodrone.dronemanagement.domain.DroneModel;
-import eapli.shodrone.dronemanagement.repositories.DroneRepository;
 import eapli.shodrone.showmanagement.application.RegisterShowProposalController;
 import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
-import eapli.shodrone.showmanagement.domain.valueObjects.Date;
-import eapli.shodrone.showmanagement.domain.valueObjects.Time;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
 import persistence.PersistenceContext;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.*;
 
 public class RegisterShowProposalUI extends AbstractUI {
 
     private final RegisterShowProposalController controller = new RegisterShowProposalController();
     private final ListDroneModelController listDroneModelController = new ListDroneModelController();
-    private final GetDroneModelController getDroneModelController = new GetDroneModelController();
-    private final DroneRepository droneRepository = PersistenceContext.repositories().drones();
 
     @Override
     protected boolean doShow() {
@@ -48,7 +45,7 @@ public class RegisterShowProposalUI extends AbstractUI {
 
         ShowRequest selectedRequest = showRequests.get(requestIndex);
 
-        java.time.LocalDate localDate;
+        LocalDate localDate;
         while (true) {
             final String dateStr = Console.readLine("Date (DD-MM-YYYY):");
             try {
@@ -56,10 +53,9 @@ public class RegisterShowProposalUI extends AbstractUI {
                 int day = Integer.parseInt(dateParts[0]);
                 int month = Integer.parseInt(dateParts[1]);
                 int year = Integer.parseInt(dateParts[2]);
-                Date date = new Date(day, month, year);
 
-                localDate = java.time.LocalDate.of(date.year(), date.month(), date.day());
-                if (localDate.isAfter(java.time.LocalDate.now())) {
+                localDate = LocalDate.of(year, month, day);
+                if (localDate.isAfter(LocalDate.now())) {
                     break;
                 } else {
                     System.out.println("Error: The date must be in the future.");
@@ -70,14 +66,13 @@ public class RegisterShowProposalUI extends AbstractUI {
         }
 
         final String timeStr = Console.readLine("Time (HH:MM):");
-        java.time.LocalTime localTime;
+        LocalTime localTime;
         try {
             String[] timeParts = timeStr.split(":");
             int hour = Integer.parseInt(timeParts[0]);
             int minute = Integer.parseInt(timeParts[1]);
-            Time time = new Time(hour, minute);
 
-            localTime = java.time.LocalTime.of(time.hour(), time.minute());
+            localTime = LocalTime.of(hour, minute);
         } catch (Exception e) {
             System.out.println("Error: Invalid time format.");
             return false;
@@ -95,7 +90,7 @@ public class RegisterShowProposalUI extends AbstractUI {
         }
         ShowProposalStatus status = statuses[statusIndex];
 
-        Map<DroneModel, Integer> dronesInProposal = new HashMap<>();
+        List<Drone> drones = new ArrayList<>();
         while (true) {
             System.out.println("Available Drone Models:");
             List<DroneModel> droneModels = new ArrayList<>();
@@ -123,26 +118,24 @@ public class RegisterShowProposalUI extends AbstractUI {
                 }
 
                 DroneModel selectedModel = droneModels.get(modelIndex);
-                int activeDrones = droneRepository.findByModel(selectedModel).size();
+                List<Drone> availableDrones = PersistenceContext.repositories().drones().findByModel(selectedModel);
 
-                System.out.printf("Active drones available for %s: %d%n", selectedModel, activeDrones);
+                System.out.printf("Active drones available for %s: %d%n", selectedModel, availableDrones.size());
                 int quantity = Console.readInteger("Enter the number of drones to use:");
 
-                if (quantity <= 0 || quantity > activeDrones) {
+                if (quantity <= 0 || quantity > availableDrones.size()) {
                     System.out.println("Invalid quantity. Must be greater than 0 and less than or equal to the active drones.");
                     continue;
                 }
 
-                dronesInProposal.put(selectedModel, quantity);
+                drones.addAll(availableDrones.subList(0, quantity));
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid number.");
             }
         }
 
         try {
-            int totalDrones = dronesInProposal.values().stream().mapToInt(Integer::intValue).sum();
-
-            ShowProposal showProposal = controller.registerShowProposal(localDate, localTime, status, selectedRequest, totalDrones);
+            ShowProposal showProposal = controller.registerShowProposal(localDate, localTime, status, selectedRequest, drones);
 
             System.out.printf("Show Proposal registered successfully! Insurance price: %.2f%n", (double) showProposal.insurance());
         } catch (Exception e) {

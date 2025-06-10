@@ -7,6 +7,7 @@ import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
 import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
+import eapli.shodrone.dronemanagement.domain.Drone;
 import persistence.PersistenceContext;
 
 import java.time.LocalDate;
@@ -25,9 +26,12 @@ public class RegisterShowProposalController {
         return showRequests;
     }
 
-    public ShowProposal registerShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones) {
+    public ShowProposal registerShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, List<Drone> drones) {
         String collaboratorName = getCurrentCollaboratorName();
-        ShowProposal showProposal = new ShowProposal(date, time, status, showRequest, totalDrones, collaboratorName);
+        if (drones == null || drones.isEmpty()) {
+            throw new IllegalArgumentException("A lista de drones não pode ser nula ou vazia.");
+        }
+        ShowProposal showProposal = new ShowProposal(date, time, status, showRequest, drones, collaboratorName);
         showProposalRepository.save(showProposal);
         return showProposal;
     }

@@ -1,6 +1,7 @@
 package eapli.shodrone.showmanagement.domain.entities;
 
 import eapli.framework.domain.model.AggregateRoot;
+import eapli.shodrone.dronemanagement.domain.Drone;
 import eapli.shodrone.showmanagement.domain.valueObjects.ShowProposalStatus;
 import jakarta.persistence.*;
 
@@ -31,8 +32,9 @@ public class ShowProposal implements AggregateRoot<Long> {
     @ManyToOne(optional = false)
     private ShowRequest showRequest;
 
-    @Column(name = "total_drones")
-    private int totalDrones;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "show_proposal_id")
+    private List<Drone> drones = new ArrayList<>();
 
     @Column(name = "video_link")
     private String videoLink;
@@ -47,12 +49,12 @@ public class ShowProposal implements AggregateRoot<Long> {
     private String collaboratorName;
 
     @Column(name = "insurance")
-    int insurance;
+    private int insurance;
 
     protected ShowProposal() {
     }
 
-    public ShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, int totalDrones, String collaboratorName) {
+    public ShowProposal(LocalDate date, LocalTime time, ShowProposalStatus status, ShowRequest showRequest, List<Drone> drones, String collaboratorName) {
         if (collaboratorName == null || collaboratorName.isBlank()) {
             throw new IllegalArgumentException("Collaborator name cannot be null or blank");
         }
@@ -62,15 +64,15 @@ public class ShowProposal implements AggregateRoot<Long> {
         if (time == null) throw new IllegalArgumentException("Time cannot be null");
         if (status == null) throw new IllegalArgumentException("Status cannot be null");
         if (showRequest == null) throw new IllegalArgumentException("ShowRequest cannot be null");
-        if (totalDrones <= 0) throw new IllegalArgumentException("Total drones must be greater than zero");
+        if (drones == null || drones.isEmpty()) throw new IllegalArgumentException("Drones list cannot be null or empty");
 
         this.collaboratorName = collaboratorName;
         this.date = date;
         this.time = time;
         this.status = status;
         this.showRequest = showRequest;
-        this.totalDrones = totalDrones;
-        this.insurance = (int) (BASE_INSURANCE_PRICE * totalDrones);
+        this.drones = drones;
+        this.insurance = (int) (BASE_INSURANCE_PRICE * drones.size());
     }
 
     public LocalDate date() {
@@ -89,8 +91,8 @@ public class ShowProposal implements AggregateRoot<Long> {
         return showRequest;
     }
 
-    public int totalDrones() {
-        return totalDrones;
+    public List<Drone> drones() {
+        return drones;
     }
 
     public Long id() {
@@ -140,11 +142,11 @@ public class ShowProposal implements AggregateRoot<Long> {
         if (this == other) return true;
         if (!(other instanceof ShowProposal)) return false;
         ShowProposal that = (ShowProposal) other;
-        return totalDrones == that.totalDrones &&
-                Objects.equals(date, that.date) &&
+        return Objects.equals(date, that.date) &&
                 Objects.equals(time, that.time) &&
                 status == that.status &&
                 Objects.equals(showRequest, that.showRequest) &&
+                Objects.equals(drones, that.drones) &&
                 Objects.equals(sequencesOfFigures, that.sequencesOfFigures);
     }
 
@@ -162,7 +164,7 @@ public class ShowProposal implements AggregateRoot<Long> {
                 Objects.equals(time, that.time) &&
                 status == that.status &&
                 Objects.equals(showRequest, that.showRequest) &&
-                totalDrones == that.totalDrones;
+                Objects.equals(drones, that.drones);
     }
 
     @Override
@@ -172,6 +174,6 @@ public class ShowProposal implements AggregateRoot<Long> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(date, time, status, showRequest, totalDrones);
+        return Objects.hash(date, time, status, showRequest, drones);
     }
 }
