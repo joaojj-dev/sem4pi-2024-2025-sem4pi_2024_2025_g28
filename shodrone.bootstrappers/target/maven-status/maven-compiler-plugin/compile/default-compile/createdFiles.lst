@@ -1,8 +1,0 @@
-bootstrapers/AbstractUserBootstrapper.class
-bootstrapers/demo/BackofficeUsersBootstrapper.class
-smoketests/DemoSmokeTester.class
-bootstrapers/ShodroneBootstrapper.class
-bootstrapers/demo/DemoBootstrapper.class
-bootstrapers/demo/UtenteBootstrapper.class
-bootstrapers/TestDataConstants.class
-bootstrapers/MasterUsersBootstrapper.class

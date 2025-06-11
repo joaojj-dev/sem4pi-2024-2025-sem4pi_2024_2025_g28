@@ -13,7 +13,6 @@ import plugin.impl.ShowProposalValidator;
 
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
-import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

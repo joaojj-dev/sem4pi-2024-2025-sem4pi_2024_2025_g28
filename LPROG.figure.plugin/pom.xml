@@ -15,7 +15,6 @@
 
     <build>
         <plugins>
-            <!-- Plugin ANTLR -->
             <plugin>
                 <groupId>org.antlr</groupId>
                 <artifactId>antlr4-maven-plugin</artifactId>
@@ -54,7 +53,6 @@
                 </executions>
             </plugin>
 
-            <!-- Compilador Java -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
