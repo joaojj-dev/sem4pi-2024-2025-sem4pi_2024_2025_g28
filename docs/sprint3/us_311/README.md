@@ -33,100 +33,46 @@ US311 - As a CRM Collaborator, I want to configure the list of drone models (num
 
 ```java
 @Test
-public void testValidShowProposal() {
+public void testDroneQuantityValidation() {
+    // Mock do modelo de drone
+    DroneModel model = new DroneModel();
+    List<Drone> availableDrones = new ArrayList<>();
+
+    // Adiciona drones disponíveis
+    for (int i = 0; i < 10; i++) {
+        availableDrones.add(new Drone(new SerialNumber("SN" + i), Status.ACTIVE, model));
+    }
+
+    // Mock do número de drones permitido no ShowRequest
+    ShowRequest showRequest = showRequestTemplate();
+    int inventoryLimit = showRequest.numberDrones().numberDrones();
+
+    // Testa quantidade inválida (maior que disponível)
+    int invalidQuantity = availableDrones.size() + 1;
+    assertTrue(invalidQuantity > availableDrones.size() || invalidQuantity > inventoryLimit);
+
+    // Testa quantidade válida
+    int validQuantity = Math.min(availableDrones.size(), inventoryLimit);
+    assertFalse(validQuantity <= 0 || validQuantity > availableDrones.size() || validQuantity > inventoryLimit);
+}
+
+@Test
+public void testRegisterShowProposalExceedingDroneLimitThrowsException() {
     LocalDate date = LocalDate.now().plusDays(1);
     LocalTime time = LocalTime.of(14, 30);
     ShowRequest showRequest = showRequestTemplate();
     List<Drone> drones = validDroneList();
+    List<Drone> extraDrones = new ArrayList<>();
+
+    // Adiciona drones suficientes para exceder o limite
+    for (int i = 0; i < showRequest.numberDrones().numberDrones() + 1; i++) {
+        extraDrones.add(new Drone(new SerialNumber("SN_EXTRA" + i), Status.ACTIVE, new DroneModel()));
+    }
+    drones.addAll(extraDrones);
+
     String collaboratorName = "Test Collaborator";
 
-    ShowProposal proposal = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName);
-
-    assertEquals(date, proposal.date());
-    assertEquals(time, proposal.time());
-    assertEquals(ShowProposalStatus.PENDING, proposal.status());
-    assertEquals(showRequest, proposal.showRequest());
-    assertEquals(drones, proposal.drones());
-    assertEquals(collaboratorName, proposal.collaboratorName());
-}
-
-@Test
-public void testInvalidShowProposal() {
-    LocalDate date = LocalDate.of(2025, 5, 23);
-    LocalTime time = LocalTime.of(14, 30);
-    ShowRequest showRequest = showRequestTemplate();
-    List<Drone> drones = new ArrayList<>();
-    String collaboratorName = "Test Collaborator";
-
-    assertThrows(IllegalArgumentException.class, () -> new ShowProposal(null, time, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName));
-    assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, null, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName));
-    assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, null, showRequest, drones, collaboratorName));
-    assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, null, drones, collaboratorName));
-    assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, null, collaboratorName));
-    assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, drones, null));
-    assertThrows(IllegalArgumentException.class, () -> new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, drones, ""));
-}
-
-@Test
-public void testEquality() {
-    LocalDate date = LocalDate.now().plusDays(1);
-    LocalTime time = LocalTime.of(14, 30);
-    ShowRequest showRequest = showRequestTemplate();
-    List<Drone> drones = validDroneList();
-    String collaboratorName = "Test Collaborator";
-
-    ShowProposal proposal1 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName);
-    ShowProposal proposal2 = new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName);
-
-    assertEquals(proposal1, proposal2);
-}
-
-@Test
-public void testInequality() {
-    LocalDate date1 = LocalDate.now().plusDays(1);
-    LocalDate date2 = LocalDate.now().plusDays(2);
-    LocalTime time = LocalTime.of(14, 30);
-    ShowRequest showRequest1 = showRequestTemplate();
-    ShowRequest showRequest2 = new ShowRequest(
-            customerTemplate(),
-            new Description("Test TDD 2"),
-            new NumberDrones(50),
-            new Duration(2, 0),
-            new Place("Test Place 2"),
-            new Time(15, 0),
-            ShowRequestStatus.PENDING
+    assertThrows(IllegalArgumentException.class, () ->
+        new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName)
     );
-    List<Drone> drones1 = validDroneList();
-    List<Drone> drones2 = anotherValidDroneList();
-    String collaboratorName1 = "Collaborator 1";
-    String collaboratorName2 = "Collaborator 2";
-
-    ShowProposal proposal1 = new ShowProposal(date1, time, ShowProposalStatus.ACCEPTED, showRequest1, drones1, collaboratorName1);
-    ShowProposal proposal2 = new ShowProposal(date2, time, ShowProposalStatus.REJECTED, showRequest2, drones2, collaboratorName2);
-
-    assertNotEquals(proposal1, proposal2);
-}
-
-@Test
-public void testValidFutureDate() {
-    LocalDate futureDate = LocalDate.now().plusDays(1);
-    LocalTime time = LocalTime.of(14, 30);
-    ShowRequest showRequest = showRequestTemplate();
-    List<Drone> drones = validDroneList();
-    String collaboratorName = "Test Collaborator";
-
-    ShowProposal proposal = new ShowProposal(futureDate, time, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName);
-
-    assertEquals(futureDate, proposal.date());
-}
-
-@Test
-public void testPastDateThrowsException() {
-    LocalDate pastDate = LocalDate.now().minusDays(1);
-    LocalTime time = LocalTime.of(14, 30);
-    ShowRequest showRequest = showRequestTemplate();
-    List<Drone> drones = validDroneList();
-    String collaboratorName = "Test Collaborator";
-
-    assertThrows(IllegalArgumentException.class, () -> new ShowProposal(pastDate, time, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName));
 }

@@ -123,8 +123,9 @@ public class RegisterShowProposalUI extends AbstractUI {
                 System.out.printf("Active drones available for %s: %d%n", selectedModel, availableDrones.size());
                 int quantity = Console.readInteger("Enter the number of drones to use:");
 
-                if (quantity <= 0 || quantity > availableDrones.size()) {
-                    System.out.println("Invalid quantity. Must be greater than 0 and less than or equal to the active drones.");
+                int inventoryLimit = selectedRequest.numberDrones().numberDrones();
+                if (quantity <= 0 || quantity > availableDrones.size() || drones.size() + quantity > inventoryLimit) {
+                    System.out.println("Invalid quantity. Must be greater than 0, less than or equal to the active drones, and within the inventory limit.");
                     continue;
                 }
 

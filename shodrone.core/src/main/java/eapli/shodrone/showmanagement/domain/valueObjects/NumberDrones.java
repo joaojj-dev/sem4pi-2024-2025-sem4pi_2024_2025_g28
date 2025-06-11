@@ -21,6 +21,10 @@ public class NumberDrones {
         return numberDrones;
     }
 
+    public int value() {
+        return this.numberDrones;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

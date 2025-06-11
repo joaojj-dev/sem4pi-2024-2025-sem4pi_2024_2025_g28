@@ -66,6 +66,11 @@ public class ShowProposal implements AggregateRoot<Long> {
         if (showRequest == null) throw new IllegalArgumentException("ShowRequest cannot be null");
         if (drones == null || drones.isEmpty()) throw new IllegalArgumentException("Drones list cannot be null or empty");
 
+        int inventoryLimit = showRequest.numberDrones().numberDrones();
+        if (drones.size() > inventoryLimit) {
+            throw new IllegalArgumentException("Number of drones exceeds the inventory limit");
+        }
+
         this.collaboratorName = collaboratorName;
         this.date = date;
         this.time = time;
