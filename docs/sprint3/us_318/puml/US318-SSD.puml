@@ -4,35 +4,33 @@ skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-title System Sequence Diagram (SSD) - US233 - Add Figure to the Catalogue
+title System Sequence Diagram (SSD) - US318 - Templates for Show Proposals
 
 autonumber
 
-actor ShowDesigner as SHD
+actor CRMManager as CRMM
 
 participant ":System" as System
 
-activate SHD
+activate CRMM
 
-    SHD -> System : asks to add figure to the catalogue
+    CRMM -> System : asks to configure template for a show proposal
     activate System
 
-        System --> SHD : requests data (category, description, code, version)
+        System --> CRMM : shows a list with templates and requests to select one
     deactivate System
 
-    SHD -> System : types figure data
+    CRMM -> System : selects one template
 
     activate System
-
-        alt Figure is Public (isPublic == true)
-            System -> System : create Figure without customer assigned
-            System -> System : add the active figure to the catalogue
-        else Figure is Private (isPublic == false)
-            System -> System : create a picture including details of the customer who ordered the Figure
-            System -> System : add the private figure to the catalogue
+        System -> System : validates the selected template
+        alt Template is Valid
+            System -> System : register the template name in the database
+        else Template is not Valid
+            System -> System : does not register the template name in the database
         end
 
-        System --> SHD : creates the new figure in the catalogue and display its details
+        System --> CRMM : displays operation success
     deactivate System
 
 
