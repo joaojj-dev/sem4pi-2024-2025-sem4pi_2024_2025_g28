@@ -137,6 +137,10 @@ public class ShodroneBootstrapper implements Action {
 		Customer customer = customerRepository.findAll().iterator().next(); // ou seleciona o cliente pretendido
 		SystemUser user = userRepository.findAll().iterator().next(); // ou seleciona o utilizador pretendido
 		registerFigure("Categoria TDD", "Figura de Teste", "F001", "v1", true, null, user);
+		registerFigure("Categoria TDD", "Figura de Teste 2", "F002", "v2", true, null, user);
+		registerFigure("Categoria TDD", "Figura de Teste 3", "F003", "v3", false, customer, user);
+		registerFigure("Categoria TDD", "Figura de Teste 4", "F004", "v4", true, customer, user);
+		registerFigure("Categoria TDD", "Figura de Teste 5", "F005", "v5", false, null, user);
 		registerShowRequests();
 
 		// execute all bootstrapping
