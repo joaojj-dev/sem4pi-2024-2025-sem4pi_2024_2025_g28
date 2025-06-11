@@ -100,6 +100,10 @@ public class ShowProposal implements AggregateRoot<Long> {
         return drones;
     }
 
+    public int totalDrones() {
+        return this.drones.size();
+    }
+
     public Long id() {
         return this.id;
     }
