@@ -69,10 +69,20 @@ package "Drone Aggregate" {
 
 package "Maintenance Type Aggregate" {
     entity "Maintenance Type" <<entity, root>>
-    entity "Maintenance Record" <<value>>
+    entity Description <<value>>
+    entity Editable <<value>>
 
-    "Maintenance Type" "1" --> "*" "Maintenance Record" : has >
-    "Maintenance Record" "1" --> "1" "Drone" : has >
+    "Maintenance Type" "1" --> "1" Description : has >
+    "Maintenance Type" "1" --> "1" Editable : has >
+}
+
+package "Maintenance Record Aggregate" {
+    entity "Maintenance Record" <<entity, root>>
+    entity "Maintenance Date" <<value>>
+
+    "Maintenance Type" "1" <-- "1" "Maintenance Record" : has <
+    "Maintenance Record" "*" <-- "1" "Drone" : has <
+    "Maintenance Record" "1" --> "1" "Maintenance Date" : has >
 }
 
 package "Figure Aggregate" {

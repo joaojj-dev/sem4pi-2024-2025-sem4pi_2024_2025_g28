@@ -20,6 +20,6 @@ public class ListMaintenanceTypeUI extends AbstractUI {
 
     @Override
     public String headline() {
-        return "Maintenance Types";
+        return "Maintenance Types:";
     }
 }

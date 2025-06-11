@@ -3,11 +3,7 @@ package eapli.shodrone.dronemanagement.domain;
 import eapli.framework.domain.model.AggregateRoot;
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Setter;
-
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -23,10 +19,6 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
     @Column
     private final String maintenanceTypeDescription;
 
-    @Getter
-    @OneToMany(mappedBy = "maintenanceType", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<MaintenanceLog> records = new ArrayList<>();
-
     public MaintenanceType(){
         this.maintenanceTypeDescription = "No Description";
     }
@@ -41,40 +33,18 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
         this.maintenanceTypeDescription = description;
     }
 
-    public void addLog(MaintenanceLog log) {
-        this.records.add(log);
-        this.isEditable = false;
-    };
-
     public String Description() {
         return this.maintenanceTypeDescription;
     }
 
-    public void removeLog(int index) {
-        this.records.remove(index);
+    public void Edited() {
+        this.isEditable = false;
     }
 
-    public MaintenanceLog latestLog() {
-        return this.records.get(this.records.size() - 1);
-    }
-
-    public Iterable<MaintenanceLog> ListLogs() {
-        return this.records;
-    }
-
-    public int numLogs() {
-        return this.records.size();
-    }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.maintenanceTypeDescription).append("{\n");
-        for (MaintenanceLog log : this.records) {
-            sb.append(log).append("\n");
-        }
-        sb.append("}");
-        return sb.toString();
+        return this.maintenanceTypeDescription + "|" + identity();
     }
 
     @Override

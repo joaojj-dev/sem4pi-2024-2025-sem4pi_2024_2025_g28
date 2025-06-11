@@ -54,14 +54,14 @@ The plugin used to validate the proposal document must be previously registered 
 
 ## 2.2 System Sequence Diagram (SSD)
 
-<!--![System Sequence Diagram](svg/US318-SSD.svg)-->
+![System Sequence Diagram](svg/US318-SSD.svg)
 
 
 # 3. Design
 
 ## 3.1 Sequence Diagram
 
-<!--![Sequence Diagram](svg/US318-SD.svg)-->
+![Sequence Diagram](svg/US318-SD.svg)
 
 ## 3.2 Tests
 ### Unit Tests

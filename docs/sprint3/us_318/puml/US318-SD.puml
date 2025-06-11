@@ -3,71 +3,63 @@ skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-title Sequence Diagram (SD) - US233 - Add Figure to the Catalogue
+title Sequence Diagram (SD) - US318 - Templates for Show Proposals
 
 autonumber
 
-actor "ShowDesigner" as SHD
-participant "<<presentation>>\nAddFigureUI" as UI
-participant "<<application>>\nAddFigureController" as CTRL
-participant "<<domain>>\nFigure" as Figure
-participant "<<persistence>>\nPersistenceContext" as Persistence
-participant "<<repository>>\nFigureRepository" as FigureRepo
-participant "<<repository>>\nCategoryRepository" as CategoryRepo
+actor "CRMManager" as CRMM
+participant "«presentation»\nConfigureTemplateUI" as UI
+participant "«application»\nConfigureTemplateController" as CTRL
+participant "«application»\nProposalTemplateService" as Service
+database "«repository»\nProposalTemplateRepository" as Repo
 
-activate SHD
+activate CRMM
 
-    SHD -> UI : asks to add figure to the catalogue
+    CRMM -> UI : asks to configure template for a show proposal
     activate UI
 
-    UI -> UI : asks if figure is for a customer
-    alt Figure is Private (isPublic == false)
-        UI -> UI : lists active customers
-        UI -> SHD : requests customer selection
-        deactivate UI
-        SHD -> UI : selects customer
-        activate UI
-        UI -> UI : selectedCustomer = Customer
-    else Figure is Public (isPublic == true)
-        UI -> UI : selectedCustomer = null
-    end
+    UI -> UI : insertTemplate()
 
-    UI -> UI : lists active categories
-    UI -> SHD : requests data (category, description, code, version)
+    UI --> CRMM : shows a list with templates and requests to select one
     deactivate UI
-    SHD -> UI : types figure data
+
+    CRMM -> UI : selects template
     activate UI
 
-    UI -> CTRL : addFigure(code, description, categoryName, version, isPublic, selectedCustomer)
-    activate CTRL
+    UI -> Service : isTemplateRegistered(fileName)
+    activate Service
 
-        CTRL -> CategoryRepo : ofIdentity(categoryName)
-        activate CategoryRepo
-        CategoryRepo --> CTRL : category
-        deactivate CategoryRepo
-        CTRL -> FigureRepo : existsDuplicate(categoryName, code, description, version)
-        activate FigureRepo
-        FigureRepo --> CTRL : boolean
-        deactivate FigureRepo
-        CTRL -> Persistence : get current SystemUser
-        activate Persistence
-        Persistence --> CTRL : SystemUser
-        deactivate Persistence
-        CTRL -> Figure : new(category, description, code, version, isPublic, selectedCustomer, SystemUser)
-        activate Figure
-        Figure --> CTRL : Figure
-        deactivate Figure
+    Service -> Repo : findAll()
+    activate Repo
+    Repo --> Service : boolean
+    deactivate Repo
+    Service --> UI : boolean
+    deactivate Service
 
-        CTRL -> FigureRepo : save(Figure)
-        activate FigureRepo
-        FigureRepo --> CTRL : Figure
-        deactivate FigureRepo
-    CTRL --> UI : Figure
-    deactivate CTRL
 
-    UI --> SHD : creates the new figure in the catalogue and display its details
+    alt Template is Valid
+        UI -> CTRL : registerTemplate(fileName)
+        activate CTRL
 
-deactivate UI
-deactivate SHD
+        CTRL -> Service : registerTemplate(fileName)
+        activate Service
+
+        Service -> Repo : save(fileName)
+        activate Repo
+        Repo --> Service : success
+        deactivate Repo
+        Service --> CTRL : success
+        deactivate Service
+
+        CTRL --> UI : success
+        deactivate CTRL
+
+        UI --> CRMM : shows success message
+    else Template is not Valid
+        UI --> CRMM : shows already registered message
+    end
+    deactivate UI
+
+deactivate CRMM
 
 @enduml
