@@ -12,25 +12,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class TemplatePasswordPolicy implements PasswordPolicy {
-    @Override
-    public boolean isSatisfiedBy(String rawPassword) {
-        return true;
-    }
-}
-
-class TemplatePasswordEncoder implements PasswordEncoder {
-    @Override
-    public String encode(CharSequence rawPassword) {
-        return rawPassword.toString();
-    }
-
-    @Override
-    public boolean matches(CharSequence rawPassword, String encodedPassword) {
-        return rawPassword.toString().equals(encodedPassword);
-    }
-}
-
 class FigureTest {
     private SystemUser userTemplate() {
         PasswordPolicy policy = new TemplatePasswordPolicy();

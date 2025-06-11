@@ -4,13 +4,13 @@ import eapli.framework.general.domain.model.Designation;
 import eapli.framework.infrastructure.authz.domain.model.SystemUser;
 import eapli.framework.infrastructure.authz.domain.model.SystemUserBuilder;
 import eapli.shodrone.customermanagement.domain.*;
-import eapli.shodrone.figuremanagement.domain.Category;
-import eapli.shodrone.figuremanagement.domain.Code;
+import eapli.shodrone.dronemanagement.domain.Drone;
+import eapli.shodrone.figuremanagement.domain.*;
 import eapli.shodrone.figuremanagement.domain.Description;
-import eapli.shodrone.figuremanagement.domain.Figure;
 import eapli.shodrone.showmanagement.domain.valueObjects.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -43,7 +43,11 @@ public class SequenceOfFiguresTest {
         Time time = new Time(14, 30);
         ShowRequest showRequest = showRequestTemplate();
         String collaboratorName = "Test Collaborator";
-        return new ShowProposal(date.toLocalDate(), time.toLocalTime(), ShowProposalStatus.PENDING, showRequest, 5, collaboratorName);
+
+        List<Drone> drones = new ArrayList<>();
+        drones.add(new Drone());
+
+        return new ShowProposal(date.toLocalDate(), time.toLocalTime(), ShowProposalStatus.PENDING, showRequest, drones, collaboratorName);
     }
 
     private List<Figure> createFigures() {
