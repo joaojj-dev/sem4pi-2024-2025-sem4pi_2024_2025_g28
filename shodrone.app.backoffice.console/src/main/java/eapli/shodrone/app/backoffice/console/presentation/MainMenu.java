@@ -83,6 +83,8 @@ public class MainMenu extends AbstractUI {
 	private static final int REMOVE_DRONE_OPTION = 4;
 	private static final int LIST_DRONES_OPTION = 5;
 	private static final int LIST_DRONE_MODELS_OPTION = 6;
+	private static final int ADD_MAINTENANCE_TYPE_OPTION = 7;
+	private static final int LIST_MAINTENANCE_TYPE_OPTION = 8;
 
 	// FIGURE
 	//crm collaborator
@@ -107,9 +109,7 @@ public class MainMenu extends AbstractUI {
 	private static final int REGISTER_SHOW_PROPOSAL_OPTION = 1;
 	private static final int SEND_SHOW_PROPOSAL_OPTION = 2;
 	private static final int CONFIGURE_TEMPLATE_OPTION = 3;
-	private static final int ADD_FIGURE_TO_PROPOSAL_OPTION = 4;
-	private static final int ADD_VIDEO_TO_PROPOSAL_OPTION = 5;
-
+	private static final int ADD_VIDEO_TO_PROPOSAL_OPTION = 4;
 
 	//EDIT SHOW REQUEST
 
@@ -295,13 +295,15 @@ public class MainMenu extends AbstractUI {
 	private Menu buildDronesMenu() {
 		final var menu = new Menu("Drones >");
 
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 		menu.addItem(ADD_DRONE_MODEL_OPTION, "Add Drone Model", new AddDroneModelAction());
 		menu.addItem(REMOVE_DRONE_MODEL_OPTION, "Remove Drone Model", new RemoveDroneModelAction());
 		menu.addItem(ADD_DRONE_OPTION, "Add Drone", new AddDroneAction());
 		menu.addItem(REMOVE_DRONE_OPTION, "Remove Drone", new RemoveDroneAction());
 		menu.addItem(LIST_DRONES_OPTION, "List Drones", new ListDroneAction());
 		menu.addItem(LIST_DRONE_MODELS_OPTION, "List Drone Models", new ListDroneModelAction());
-		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+		menu.addItem(ADD_MAINTENANCE_TYPE_OPTION, "Add Maintenance Type", new AddMaintenanceTypeAction());
+		menu.addItem(LIST_MAINTENANCE_TYPE_OPTION, "List Maintenance Type", new ListMaintenanceTypeAction());
 
 		return menu;
 	}
@@ -311,7 +313,6 @@ public class MainMenu extends AbstractUI {
 		menu.addItem(REGISTER_SHOW_PROPOSAL_OPTION, "Register Show Proposal", new RegisterShowProposalAction());
 		menu.addItem(SEND_SHOW_PROPOSAL_OPTION, "Send Show Proposal", new SendShowProposalAction());
 		menu.addItem(CONFIGURE_TEMPLATE_OPTION, "Configure Proposal Template", new ConfigureTemplateAction());
-		menu.addItem(ADD_FIGURE_TO_PROPOSAL_OPTION, "Add Figure to Proposal", new AddFigureToShowProposalAction());
 		menu.addItem(ADD_VIDEO_TO_PROPOSAL_OPTION, "Add Video to Proposal", new AddVideoToProposalAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
 		return menu;
