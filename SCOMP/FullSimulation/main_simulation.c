@@ -10,24 +10,24 @@
 #include <string.h>
 #include <time.h>
 
+// Adiciona o protótipo da função do cliente de colisão
+void send_collision_event(int drone1, int drone2, int x, int y, int z, int t);
+
 #define MAX_DRONES 200
 #define MAX_COLISOES 1000
 #define SHM_NAME "/sim_shm"
 #define ENV_SHM_NAME "/env_shm"
 
-// Struct para posição do drone
 typedef struct {
     int x, y, z;
     int ativo;
 } DronePosition;
 
-// Evento de colisão
 typedef struct {
     int drone1, drone2;
     int x, y, z, t;
 } CollisionEvent;
 
-// Dados partilhados
 typedef struct {
     pthread_mutex_t mutex;
     pthread_cond_t cond;
@@ -43,9 +43,8 @@ typedef struct {
     int sim_terminada;
 } SharedData;
 
-int *wind; // vetor de vento (3 ints em shared memory)
+int *wind;
 
-// Lê vetor de vento de environment.txt a cada 100ms
 void* ambiente_thread(void* arg) {
     (void)arg;
     while (1) {
@@ -101,6 +100,8 @@ void* colisao_thread(void* arg) {
                             data->posicoes[i].x,
                             data->posicoes[i].y,
                             data->posicoes[i].z);
+                        // Envia evento para o servidor Java
+                        send_collision_event(i+1, j+1, data->posicoes[i].x, data->posicoes[i].y, data->posicoes[i].z, t+1);
                         pthread_cond_signal(&data->cond);
                     }
                 }
@@ -163,12 +164,10 @@ int main() {
     printf("Max Z: "); scanf("%d", &maxZ);
     printf("Maximum colisions before ending simulation: "); scanf("%d", &max_col);
 
-    // Criar memória partilhada
     int fd = shm_open(SHM_NAME, O_CREAT|O_RDWR, 0666);
     ftruncate(fd, sizeof(SharedData));
     SharedData *data = mmap(NULL, sizeof(SharedData), PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);
 
-    // Init mutex/cond
     pthread_mutexattr_t mattr; pthread_mutexattr_init(&mattr);
     pthread_mutexattr_setpshared(&mattr, PTHREAD_PROCESS_SHARED);
     pthread_mutex_init(&data->mutex, &mattr);
@@ -190,7 +189,6 @@ int main() {
     data->terminar = max_col;
     data->sim_terminada = 0;
 
-    // Shared memory para vento
     int env_fd = shm_open(ENV_SHM_NAME, O_CREAT|O_RDWR, 0666);
     ftruncate(env_fd, sizeof(int)*3);
     wind = mmap(NULL, sizeof(int)*3, PROT_READ|PROT_WRITE, MAP_SHARED, env_fd, 0);
@@ -206,7 +204,6 @@ int main() {
             drone_processo(i, data);
     }
 
-    // Loop do controlador (1 passo por segundo)
     for (int step = 0; step < steps; step++) {
         pthread_mutex_lock(&data->mutex);
         data->tempo_atual = step;

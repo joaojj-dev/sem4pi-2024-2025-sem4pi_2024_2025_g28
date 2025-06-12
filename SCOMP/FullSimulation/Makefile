@@ -1,16 +1,17 @@
-CC = gcc
-CFLAGS = -Wall -pthread -lrt
-TARGET = main_simulation
+CC=gcc
+CFLAGS=-Wall -pthread
+LDFLAGS=-lrt
+
+SRCS=main_simulation.c collision_client.c
+TARGET=simulacao
 
 all: $(TARGET)
 
-$(TARGET): main_simulation.c
-	$(CC) $(CFLAGS) -o $(TARGET) main_simulation.c
+$(TARGET): $(SRCS)
+	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET) $(LDFLAGS)
 
 run: $(TARGET)
 	./$(TARGET)
 
 clean:
-	rm -f $(TARGET) relatorio.txt
-
-.PHONY: all clean run
+	rm -f $(TARGET) *.o
