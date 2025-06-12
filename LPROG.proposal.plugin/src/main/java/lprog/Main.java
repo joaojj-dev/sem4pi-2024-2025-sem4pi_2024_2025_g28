@@ -2,7 +2,9 @@ package lprog;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import eapli.shodrone.dronemanagement.domain.Drone;
+import eapli.shodrone.showmanagement.domain.ProposalTemplate;
 import eapli.shodrone.showmanagement.domain.entities.SequenceOfFigures;
+import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
@@ -20,6 +22,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
@@ -27,11 +30,23 @@ public class Main {
             PluginLoader loader = new PluginLoader();
             loader.registerPlugin(new ProposalTemplatePlugin());
 
-            Path resourcesPath = Paths.get("LPROG.proposal.plugin/src/main/proposalTemplates");
+            Path resourcesPath = Paths.get("shodrone.core/src/main/proposalTemplates");
+
+            // Buscar nomes registados na BD
+            ProposalTemplateRepository templateRepo = PersistenceContext.repositories().proposalTemplates();
+            Set<String> nomesBD = new HashSet<>();
+            for (ProposalTemplate t : templateRepo.findAll()) {
+                nomesBD.add(t.content());
+            }
+
+            // Listar apenas ficheiros .txt, sem "showgen" e registados na BD
             List<String> files = Files.list(resourcesPath)
                     .filter(Files::isRegularFile)
                     .map(path -> path.getFileName().toString())
-                    .toList();
+                    .filter(nome -> nome.endsWith(".txt"))
+                    .filter(nome -> !nome.contains("showgen"))
+                    .filter(nomesBD::contains)
+                    .collect(Collectors.toList());
 
             if (files.isEmpty()) {
                 System.out.println("No file found on folder proposalTemplates.");
@@ -133,13 +148,11 @@ public class Main {
             ProposalTemplateFillVisitor fillVisitor = new ProposalTemplateFillVisitor(data);
             StringBuilder filledDoc = fillVisitor.visit(tree);
 
-            // Guardar o ficheiro gerado
-            String outputFile;
-            if (selectedFile.endsWith(".txt")) {
-                outputFile = resourcesPath.resolve(selectedFile.substring(0, selectedFile.length() - 4) + "_showgen.txt").toString();
-            } else {
-                outputFile = resourcesPath.resolve(selectedFile + "_showgen.txt").toString();
-            }
+            // Guardar o ficheiro gerado com _showgen<ID>
+            String baseName = selectedFile.endsWith(".txt")
+                    ? selectedFile.substring(0, selectedFile.length() - 4)
+                    : selectedFile;
+            String outputFile = resourcesPath.resolve(baseName + "_showgen" + show.id() + ".txt").toString();
             Files.writeString(Paths.get(outputFile), filledDoc.toString());
             System.out.println("Show Proposal document generated in: " + outputFile);
 
