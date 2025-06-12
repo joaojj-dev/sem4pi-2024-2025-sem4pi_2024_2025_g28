@@ -1,6 +1,8 @@
 package lprog;
 
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
+import eapli.shodrone.dronemanagement.domain.Drone;
+import eapli.shodrone.showmanagement.domain.entities.SequenceOfFigures;
 import eapli.shodrone.showmanagement.repositories.ShowProposalRepository;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
@@ -168,24 +170,46 @@ public class Main {
 
     private static Map<String, String> preencherMapaComDadosDoShow(ShowProposal show) {
         Map<String, String> data = new HashMap<>();
-        // Exemplo de preenchimento (ajusta conforme os teus getters e placeholders)
         data.put("[Company name]", show.showRequest().customer().name().toString());
         data.put("[Address with postal code and country]", show.showRequest().customer().address().toString());
         data.put("[VAT Number]", show.showRequest().customer().vatNumber().toString());
         data.put("[proposal number]", show.id().toString());
         data.put("[date]", show.date().toString());
-        //data.put("[CRM Manager Name]", "NOME_CRM_MANAGER");
-        //data.put("[valor do seguro]", "VALOR_SEGURO");
+        data.put("[CRM Manager Name]", show.collaboratorName());
+        data.put("[valor do seguro]", String.valueOf(show.insurance()));
         data.put("[link to show's simulation video]", show.videoLink());
         data.put("[show proposal number]", show.id().toString());
         data.put("[GPS coordinates of the location]", show.showRequest().place().toString());
         data.put("[date of the event]", show.date().toString());
         data.put("[time of the event]", show.time().toString());
         data.put("[duration]", String.valueOf(show.showRequest().duration()));
-        //data.put("[model]", "MODELO_DRONE");
-        data.put("[quantity]", String.valueOf(show.totalDrones()));
-        //data.put("[position in show]", "POSICAO");
-        //data.put("[figure name]", "NOME_FIGURA");
+
+        // Agrupar drones por modelo
+        Map<String, Integer> modeloQtd = new LinkedHashMap<>();
+        for (Drone drone : show.drones()) {
+            String nomeModelo = drone.droneModel().ModelName().toString();
+            modeloQtd.put(nomeModelo, modeloQtd.getOrDefault(nomeModelo, 0) + 1);
+        }
+        // Preencher modelos (todos)
+        StringBuilder modelos = new StringBuilder();
+        for (Map.Entry<String, Integer> entry : modeloQtd.entrySet()) {
+            modelos.append(entry.getKey()).append(" – ").append(entry.getValue()).append(" unidades.\n");
+        }
+        data.put("[model]", modelos.toString().trim());
+        data.put("[quantity]", String.valueOf(show.drones().size()));
+
+        StringBuilder posicoes = new StringBuilder();
+        StringBuilder descricoes = new StringBuilder();
+        for (SequenceOfFigures seq : show.sequencesOfFigures()) {
+            String sequence = seq.sequence().toString();
+            for (var fig : seq.figures()) {
+                posicoes.append(sequence).append("\n");
+                descricoes.append(fig.description().toString()).append("\n");
+            }
+        }
+        data.put("[position in show]", posicoes.toString().trim());
+        data.put("[figure name]", descricoes.toString().trim());
+
         return data;
     }
 }

@@ -66,13 +66,13 @@ public class ShowProposalValidator {
         }
 
         // CRM Manager Name
-        /*String crmManager = data.get("[CRM Manager Name]");
+        String crmManager = data.get("[CRM Manager Name]");
         if (crmManager == null || crmManager.trim().isEmpty()) {
             throw new IllegalArgumentException("CRM Manager Name cannot be empty");
-        }*/
+        }
 
         // [valor do seguro]
-        /*String valorSeguro = data.get("[valor do seguro]");
+        String valorSeguro = data.get("[valor do seguro]");
         if (valorSeguro != null) { // Só valida se existir no mapa
             try {
                 double valor = Double.parseDouble(valorSeguro);
@@ -80,7 +80,7 @@ public class ShowProposalValidator {
             } catch (NumberFormatException e) {
                 throw new IllegalArgumentException("Insurance value must be a valid number");
             }
-        }*/
+        }
 
         // [link to show's simulation video]
         String videoLink = data.get("[link to show's simulation video]");
@@ -95,10 +95,10 @@ public class ShowProposalValidator {
         }
 
         // [time of the event]
-        /*String time = data.get("[time of the event]");
-        if (time == null || !time.matches("\\d{2}:\\d{2}:\\d{2}\\.\\d{6,}")) {
-            throw new IllegalArgumentException("Time of the event must follow the format HH:mm:ss.SSSSSS and not be empty");
-        }*/
+        String time = data.get("[time of the event]");
+        if (time == null || !time.matches("\\d{2}:\\d{2}(:\\d{2})?")) {
+            throw new IllegalArgumentException("Time of the event must follow the format HH:mm or HH:mm:ss and not be empty");
+        }
 
         // [duration]
         String duration = data.get("[duration]");
@@ -107,10 +107,10 @@ public class ShowProposalValidator {
         }
 
         // [model]
-        /*String model = data.get("[model]");
+        String model = data.get("[model]");
         if (model == null || model.trim().isEmpty()) {
             throw new IllegalArgumentException("Model cannot be empty");
-        }*/
+        }
 
         // [quantity]
         String quantity = data.get("[quantity]");
@@ -119,16 +119,25 @@ public class ShowProposalValidator {
         }
 
         // [position in show]
-        /*String position = data.get("[position in show]");
-        if (!isValidPositiveNumber(position)) {
-            throw new IllegalArgumentException("Position in show must be a positive number and not zero");
-        }*/
+        String positions = data.get("[position in show]");
+        if (positions != null && !positions.trim().isEmpty()) {
+            for (String pos : positions.split("\\r?\\n")) {
+                if (pos.trim().isEmpty()) {
+                    throw new IllegalArgumentException("Position in show cannot be empty");
+                }
+            }
+        }
 
         // [figure name]
-        /*String figureName = data.get("[figure name]");
-        if (figureName == null || figureName.trim().isEmpty()) {
+        String figureNames = data.get("[figure name]");
+        if (figureNames == null || figureNames.trim().isEmpty()) {
             throw new IllegalArgumentException("Figure name cannot be empty");
-        }*/
+        }
+        for (String name : figureNames.split("\\r?\\n")) {
+            if (name.trim().isEmpty()) {
+                throw new IllegalArgumentException("Figure name line cannot be empty");
+            }
+        }
     }
 
     private static boolean isValidPositiveNumber(String value) {
