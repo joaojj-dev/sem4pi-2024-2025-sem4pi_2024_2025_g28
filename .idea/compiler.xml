@@ -7,6 +7,7 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="lprog-figure" />
         <module name="LPROG.figure.plugin" />
         <module name="LPROG.proposal.plugin" />
         <module name="lprog-proposal" />
