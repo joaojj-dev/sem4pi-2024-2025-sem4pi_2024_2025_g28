@@ -6,6 +6,10 @@ import eapli.shodrone.dronemanagement.domain.Drone;
 import eapli.shodrone.dronemanagement.domain.SerialNumber;
 import eapli.shodrone.dronemanagement.domain.DroneModel;
 import eapli.shodrone.dronemanagement.domain.Status;
+import eapli.shodrone.figuremanagement.domain.Category;
+import eapli.shodrone.figuremanagement.domain.Code;
+import eapli.shodrone.figuremanagement.domain.Figure;
+import eapli.shodrone.figuremanagement.domain.Version;
 import eapli.shodrone.showmanagement.domain.valueObjects.*;
 import org.junit.jupiter.api.Test;
 
@@ -167,4 +171,6 @@ public class ShowProposalTest {
         int validQuantity = Math.min(availableDrones.size(), inventoryLimit);
         assertFalse(validQuantity <= 0 || validQuantity > availableDrones.size() || validQuantity > inventoryLimit);
     }
+
+
 }

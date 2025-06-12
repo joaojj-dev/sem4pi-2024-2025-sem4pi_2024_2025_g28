@@ -1,0 +1,35 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US312 - Add Figure to Show Proposal
+
+autonumber
+
+actor CRM_Collaborator
+participant ":System" as System
+
+activate CRM_Collaborator
+
+    CRM_Collaborator -> System : requests to add a figure to a show proposal
+    activate System
+
+        System --> CRM_Collaborator : displays list of available show proposals
+
+    deactivate System
+    CRM_Collaborator -> System : selects a show proposal
+    activate System
+
+        System --> CRM_Collaborator : displays list of active figures
+
+    deactivate System
+    CRM_Collaborator -> System : selects a figure
+    activate System
+
+        System --> CRM_Collaborator : confirms figure successfully added
+        deactivate System
+
+deactivate CRM_Collaborator
+
+@enduml

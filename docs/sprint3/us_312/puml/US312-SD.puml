@@ -1,0 +1,95 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US231 - Add Figure to Show Proposal
+
+autonumber
+
+actor "CRM_Collaborator" as CRM
+participant "«presentation»\nAddFigureToProposalUI" as UI
+participant "«application»\nAddFigureToShowProposalController" as CTRL
+participant "«application»\nAddFigureToShowProposalService" as SERVICE
+participant "«domain»\nShowProposal" as Proposal
+participant "«domain»\nFigure" as Figure
+participant "«persistence»\nPersistenceContext" as PC
+participant "«factory»\nRepositoryFactory" as Factory
+database "«repository»\nShowProposalRepository" as ProposalRepo
+database "«repository»\nFigureRepository" as FigureRepo
+
+activate CRM
+
+    CRM -> UI : request to add a figure to a proposal
+    activate UI
+
+    UI -> CTRL : listAllShowProposals()
+    activate CTRL
+
+    CTRL -> ProposalRepo : findAll()
+    activate ProposalRepo
+    ProposalRepo --> CTRL : allShowProposals
+    deactivate ProposalRepo
+
+    CTRL --> UI : allShowProposals
+    deactivate CTRL
+
+    UI --> CRM : prompts to select a proposal
+    deactivate UI
+
+    CRM -> UI : selects a proposal
+    activate UI
+
+    UI -> CTRL : listAllFigures()
+    activate CTRL
+
+    CTRL -> FigureRepo : findAll()
+    activate FigureRepo
+    FigureRepo --> CTRL : allFigures
+    deactivate FigureRepo
+
+    CTRL --> UI : allFigures
+    deactivate CTRL
+
+    UI --> CRM : prompts to select a figure
+    deactivate UI
+
+    CRM -> UI : selects a figure
+    activate UI
+
+    UI -> CTRL : addFigureToProposal(proposalId, figureId)
+    activate CTRL
+
+    CTRL -> SERVICE : addFigureToProposal(proposalId, figureId)
+    activate SERVICE
+
+    SERVICE -> ProposalRepo : ofIdentity(proposalId)
+    activate ProposalRepo
+    ProposalRepo --> SERVICE : showProposal
+    deactivate ProposalRepo
+
+    SERVICE -> FigureRepo : ofIdentity(figureId)
+    activate FigureRepo
+    FigureRepo --> SERVICE : figure
+    deactivate FigureRepo
+
+    SERVICE -> Proposal : addFigureToSequence(figure)
+    activate Proposal
+    Proposal --> SERVICE : success
+    deactivate Proposal
+
+    SERVICE -> ProposalRepo : save(showProposal)
+    activate ProposalRepo
+    ProposalRepo --> SERVICE : savedProposal
+    deactivate ProposalRepo
+
+    SERVICE --> CTRL : savedProposal
+    deactivate SERVICE
+
+    CTRL --> UI : figure added successfully
+    deactivate CTRL
+
+    UI --> CRM : confirm success
+    deactivate UI
+
+@enduml
