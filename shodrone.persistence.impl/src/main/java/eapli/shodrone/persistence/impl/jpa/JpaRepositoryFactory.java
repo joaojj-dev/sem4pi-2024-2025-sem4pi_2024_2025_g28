@@ -128,6 +128,6 @@ public class JpaRepositoryFactory implements RepositoryFactory {
 
     @Override
     public ProposalTemplateRepository proposalTemplates() {
-        return new JpaProposalTemplateRepository("shodronePU");
+        return new JpaProposalTemplateRepository("eapli.shodrone");
     }
 }

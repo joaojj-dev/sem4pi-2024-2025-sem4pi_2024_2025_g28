@@ -26,6 +26,7 @@
     <option name="ignoredFiles">
       <set>
         <option value="$PROJECT_DIR$/backoffice.console/pom.xml" />
+        <option value="$PROJECT_DIR$/lprog-proposal-antlr/pom.xml" />
         <option value="$PROJECT_DIR$/shodrone.app1/pom.xml" />
         <option value="$PROJECT_DIR$/shodrone.app2/pom.xml" />
       </set>
