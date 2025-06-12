@@ -4,36 +4,36 @@ skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-title System Sequence Diagram (SSD) - US233 - Add Figure to the Catalogue
+title System Sequence Diagram (SSD) - US316 - Send Show Proposal to the Customer
 
 autonumber
 
-actor ShowDesigner as SHD
+actor CRMCollaborator as CRMCOL
 
 participant ":System" as System
 
-activate SHD
+activate CRMCOL
 
-    SHD -> System : asks to add figure to the catalogue
+    CRMCOL -> System : asks to send show proposal to the customer
     activate System
-
-        System --> SHD : requests data (category, description, code, version)
+        System -> System : get available customers
+        System --> CRMCOL : requests to select one customer
     deactivate System
 
-    SHD -> System : types figure data
+    CRMCOL -> System : selects a customer
 
     activate System
 
-        alt Figure is Public (isPublic == true)
-            System -> System : create Figure without customer assigned
-            System -> System : add the active figure to the catalogue
-        else Figure is Private (isPublic == false)
-            System -> System : create a picture including details of the customer who ordered the Figure
-            System -> System : add the private figure to the catalogue
+        alt Customer has document(s) generated with its Show Proposals
+            System -> CRMCOL : requests to select a document
+        deactivate System
+            CRMCOL -> System : selects a document
+        activate System
+            System -> System : sends the selected document to the customer
+        else Customer has no document generated with its Show Proposals
+            System -> System : notifies the user that for the selected customer there are no \ndocuments generated with its Show Proposals
         end
-
-        System --> SHD : creates the new figure in the catalogue and display its details
+        System --> CRMCOL : displays operation success
     deactivate System
-
 
 @enduml
