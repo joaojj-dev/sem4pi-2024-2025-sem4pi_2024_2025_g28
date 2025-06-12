@@ -1,6 +1,3 @@
-// main_simulation.c
-// Simulação integrada para US361, US362, US363, US366
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -77,7 +74,7 @@ void* colisao_thread(void* arg) {
         int t = data->tempo_atual;
         int colisoes_step = 0;
         printf("\n--- Time Step %d ---\n", t + 1);
-        printf("Vento atual: (%d, %d, %d)\n", wind[0], wind[1], wind[2]);
+        printf("Current Wind: (%d, %d, %d)\n", wind[0], wind[1], wind[2]);
         for (int i = 0; i < data->num_drones; i++) {
             DronePosition p = data->posicoes[i];
             if (p.ativo) {
@@ -99,7 +96,7 @@ void* colisao_thread(void* arg) {
                             t+1
                         };
                         colisoes_step++;
-                        printf(">>> COLISAO DETETADA: Drone %d e Drone %d em (%d,%d,%d)\n",
+                        printf(">>> COLISION DETECTED: Drone %d and Drone %d at (%d,%d,%d)\n",
                             i+1, j+1,
                             data->posicoes[i].x,
                             data->posicoes[i].y,
@@ -109,7 +106,7 @@ void* colisao_thread(void* arg) {
                 }
             }
         }
-        printf("Total de colisoes ate agora: %d (Neste step: %d)\n", data->total_colisoes, colisoes_step);
+        printf("Total colisions until now: %d (Current Step: %d)\n", data->total_colisoes, colisoes_step);
         pthread_mutex_unlock(&data->mutex);
         sleep(1);
     }
@@ -118,7 +115,7 @@ void* colisao_thread(void* arg) {
 
 void* relatorio_thread(void* arg) {
     SharedData *data = (SharedData*)arg;
-    FILE *f = fopen("relatorio.txt", "w");
+    FILE *f = fopen("report.txt", "w");
     int last = 0;
     while (1) {
         pthread_mutex_lock(&data->mutex);
@@ -126,11 +123,11 @@ void* relatorio_thread(void* arg) {
             pthread_cond_wait(&data->cond, &data->mutex);
         while (last < data->total_colisoes) {
             CollisionEvent *e = &data->colisoes[last++];
-            fprintf(f, "COLISAO: Drone %d e %d em (%d,%d,%d) [t=%d]\n",
+            fprintf(f, "COLISION: Drone %d and %d at (%d,%d,%d) [t=%d]\n",
                     e->drone1, e->drone2, e->x, e->y, e->z, e->t);
         }
         if (data->sim_terminada) {
-            fprintf(f, "\nSimulacao terminada. Total de colisoes: %d\n", data->total_colisoes);
+            fprintf(f, "\nSimulation finished. Total colisions: %d\n", data->total_colisoes);
             fclose(f);
             pthread_mutex_unlock(&data->mutex);
             return NULL;
@@ -156,15 +153,15 @@ void drone_processo(int id, SharedData *data) {
 
 int main() {
     int num_drones, steps, minX, maxX, minY, maxY, minZ, maxZ, max_col;
-    printf("Num drones: "); scanf("%d", &num_drones);
-    printf("Num steps: "); scanf("%d", &steps);
+    printf("Number of drones: "); scanf("%d", &num_drones);
+    printf("Number of time steps: "); scanf("%d", &steps);
     printf("Min X: "); scanf("%d", &minX);
     printf("Max X: "); scanf("%d", &maxX);
     printf("Min Y: "); scanf("%d", &minY);
     printf("Max Y: "); scanf("%d", &maxY);
     printf("Min Z: "); scanf("%d", &minZ);
     printf("Max Z: "); scanf("%d", &maxZ);
-    printf("Max colisoes antes de terminar: "); scanf("%d", &max_col);
+    printf("Maximum colisions before ending simulation: "); scanf("%d", &max_col);
 
     // Criar memória partilhada
     int fd = shm_open(SHM_NAME, O_CREAT|O_RDWR, 0666);
@@ -234,6 +231,6 @@ int main() {
     munmap(data, sizeof(SharedData)); shm_unlink(SHM_NAME);
     munmap(wind, sizeof(int)*3); shm_unlink(ENV_SHM_NAME);
 
-    printf("Simulacao concluida com sucesso. Verifique o ficheiro 'relatorio.txt' para detalhes.");
+    printf("Simulation concluded with sucess. Verify the file 'report.txt' for details.");
     return 0;
 }
