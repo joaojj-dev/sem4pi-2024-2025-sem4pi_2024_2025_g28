@@ -5,6 +5,11 @@ import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 public class ProposalTemplateService {
@@ -34,5 +39,22 @@ public class ProposalTemplateService {
     public boolean isTemplateRegistered(String fileName) {
         return StreamSupport.stream(repository.findAll().spliterator(), false)
                 .anyMatch(template -> template.content().equals(fileName));
+    }
+
+    public List<String> listarTemplatesDisponiveisParaRegisto() {
+        Path templatesPath = Paths.get(TEMPLATE_FOLDER);
+        Set<String> nomesBD = StreamSupport.stream(repository.findAll().spliterator(), false)
+                .map(ProposalTemplate::content)
+                .collect(Collectors.toSet());
+        try {
+            return Files.list(templatesPath)
+                    .filter(Files::isRegularFile)
+                    .map(path -> path.getFileName().toString())
+                    .filter(nome -> nome.endsWith(".txt"))
+                    .filter(nome -> !nome.contains("showgen"))
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            throw new RuntimeException("Erro ao listar templates disponíveis para registo", e);
+        }
     }
 }

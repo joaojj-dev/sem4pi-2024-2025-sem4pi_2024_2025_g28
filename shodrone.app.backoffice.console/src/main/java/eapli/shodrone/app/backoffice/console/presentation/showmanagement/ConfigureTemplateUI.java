@@ -7,6 +7,7 @@ import eapli.shodrone.showmanagement.application.ProposalTemplateService;
 import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 
 import java.io.File;
+import java.util.List;
 
 public class ConfigureTemplateUI extends AbstractUI {
 
@@ -24,32 +25,25 @@ public class ConfigureTemplateUI extends AbstractUI {
 
     private void insertTemplate() {
         try {
-            File folder = new File("shodrone.core/src/main/proposalTemplates");
-            File[] files = folder.listFiles((dir, name) -> name.endsWith(".txt"));
+            List<String> availableTemplates = service.listarTemplatesDisponiveisParaRegisto();
 
-            if (files == null || files.length == 0) {
+            if (availableTemplates.isEmpty()) {
                 System.out.println("No templates available to register.");
                 return;
             }
 
             System.out.println("Available templates:");
-            for (int i = 0; i < files.length; i++) {
-                System.out.println((i + 1) + ". " + files[i].getName());
+            for (int i = 0; i < availableTemplates.size(); i++) {
+                System.out.println((i + 1) + ". " + availableTemplates.get(i));
             }
 
             int option = Console.readInteger("Choose a template to register (by number):");
-            if (option < 1 || option > files.length) {
+            if (option < 1 || option > availableTemplates.size()) {
                 System.out.println("Invalid option.");
                 return;
             }
 
-            String fileName = files[option - 1].getName();
-
-            boolean alreadyRegistered = service.isTemplateRegistered(fileName);
-            if (alreadyRegistered) {
-                System.out.println("Template '" + fileName + "' is already registered int the system.");
-                return;
-            }
+            String fileName = availableTemplates.get(option - 1);
 
             new ConfigureTemplateController(service).registerTemplate(fileName);
             System.out.println("Template '" + fileName + "' inserted successfully.");
