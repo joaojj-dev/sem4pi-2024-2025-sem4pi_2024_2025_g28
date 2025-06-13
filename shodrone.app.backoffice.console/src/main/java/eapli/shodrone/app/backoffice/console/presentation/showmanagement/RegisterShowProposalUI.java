@@ -65,17 +65,19 @@ public class RegisterShowProposalUI extends AbstractUI {
             }
         }
 
-        final String timeStr = Console.readLine("Time (HH:MM):");
         LocalTime localTime;
-        try {
-            String[] timeParts = timeStr.split(":");
-            int hour = Integer.parseInt(timeParts[0]);
-            int minute = Integer.parseInt(timeParts[1]);
+        while (true) {
+            final String timeStr = Console.readLine("Time (HH:MM):");
+            try {
+                String[] timeParts = timeStr.split(":");
+                int hour = Integer.parseInt(timeParts[0]);
+                int minute = Integer.parseInt(timeParts[1]);
 
-            localTime = LocalTime.of(hour, minute);
-        } catch (Exception e) {
-            System.out.println("Error: Invalid time format.");
-            return false;
+                localTime = LocalTime.of(hour, minute);
+                break;
+            } catch (Exception e) {
+                System.out.println("Error: Invalid time format. Please use HH:MM.");
+            }
         }
 
         ShowProposalStatus[] statuses = ShowProposalStatus.values();

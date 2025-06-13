@@ -160,4 +160,32 @@ Como o cliente já mencionou que tem dúvidas relativamente à existência de st
     }
 ```
 
+### Acceptance Criteria Tests
+
+![Date Must Be in The Future Test](DateMustBeInTheFutureTest.png)
+
+<br>
+
+![Time Must Be Valid Test](TimeMustBeValidTest.png)
+
+### Show Proposal Registered Successfully
+
+![ShowProposal Registered Successfully](ShowProposalRegisteredSuccessfully.png)
+
 # 4. Patterns Adopted
+
+|        Design Pattern        | Where It Was Applied                                                    | Benefits                                                                   |
+|:----------------------------:|:------------------------------------------------------------------------|:---------------------------------------------------------------------------|
+|     **Factory Pattern**      | `JpaRepositoryFactory`                                                  | Centralized creation of repositories; facilitates testing and substitution |
+|    **Repository Pattern**    | `ShowProposalRepository`, `ShowRequestRepository`, `DroneRepository`    | Abstracts data access; promotes decoupling and reuse                       |
+|     **Command (Action)**     | `RegisterShowProposalAction`                                            | Encapsulates UI actions as reusable objects                                |
+|    **Information Expert**    | `ShowProposal`                                                          | Responsible for data and logic related to the proposal                     |
+|         **Creator**          | `RegisterShowProposalController`                                        | Controls creation of the `ShowProposal` object                             |
+|        **Controller**        | `RegisterShowProposalController`                                        | Coordinates the flow of the use case                                       |
+|       **Low Coupling**       | Separation between UI, Controller, Domain, and Persistence              | Facilitates maintenance, testing, and system evolution                     |
+|      **High Cohesion**       | Each class has well-defined responsibilities                            | Improves readability and maintainability                                   |
+|       **Indirection**        | `JpaRepositoryFactory`, `PersistenceContext`                            | Avoids direct coupling; facilitates replacement of implementations         |
+
+## Sources from EAPLI Moodle:
+![Source 1](https://www.oodesign.com/observer-pattern.html)
+![Source 2](https://personal.utdallas.edu/~chung/SP/applying-uml-and-patterns.pdf)

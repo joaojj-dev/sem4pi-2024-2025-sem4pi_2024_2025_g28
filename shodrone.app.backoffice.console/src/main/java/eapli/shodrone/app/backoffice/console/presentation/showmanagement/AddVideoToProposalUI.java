@@ -5,7 +5,10 @@ import eapli.framework.io.util.Console;
 import eapli.shodrone.showmanagement.application.AddVideoToProposalService;
 import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
 
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class AddVideoToProposalUI extends AbstractUI {
     private final AddVideoToProposalService service;
@@ -16,9 +19,12 @@ public class AddVideoToProposalUI extends AbstractUI {
 
     @Override
     protected boolean doShow() {
-        List<ShowProposal> proposals = service.listAllProposals();
+        List<ShowProposal> proposals = service.listAllProposals().stream()
+                .filter(proposal -> proposal.videoLink() == null || proposal.videoLink().isEmpty())
+                .collect(Collectors.toList());
+
         if (proposals.isEmpty()) {
-            System.out.println("No Show Proposals available.");
+            System.out.println("No Show Proposals available without a video.");
             return false;
         }
 
@@ -37,7 +43,16 @@ public class AddVideoToProposalUI extends AbstractUI {
 
         ShowProposal selectedProposal = proposals.get(proposalIndex);
 
-        final String videoLink = Console.readLine("Enter video link:");
+        String videoLink = null;
+        while (videoLink == null) {
+            try {
+                final String linkInput = Console.readLine("Enter video link:");
+                new URL(linkInput);
+                videoLink = linkInput;
+            } catch (MalformedURLException e) {
+                System.out.println("Invalid video link. Please enter a valid URL.");
+            }
+        }
 
         try {
             service.addVideoToProposal(selectedProposal.identity(), videoLink);

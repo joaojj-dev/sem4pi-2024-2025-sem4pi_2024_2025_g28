@@ -48,4 +48,25 @@ US315 - As CRM Collaborator, I want to add a video of the simulated show so the 
     }
 ```
 
+### Acceptance Criteria Tests
+
+![Add Video To Proposal Test](AddVideoToProposalTest.png)
+
 # 4. Patterns Adopted
+
+| Design Pattern        | Where It Was Applied                           | Benefits                                                            |
+|-----------------------|-----------------------------------------------|---------------------------------------------------------------------|
+| **Service Layer**      | `AddVideoToProposalService`                    | Centralizes application logic and business rules                    |
+| **Repository Pattern** | `ShowProposalRepository`                       | Abstracts persistence of proposal data                              |
+| **Factory Pattern**    | `JpaRepositoryFactory`                         | Controlled, decoupled creation of repository instances             |
+| **Command (Action)**   | `AddVideoToProposalAction`                      | Encapsulates UI actions as reusable objects                         |
+| **Information Expert** | `ShowProposal`                                 | Responsible for video-related logic and data                        |
+| **Creator**            | `Service` or Controller                         | Controls creation/modification of `ShowProposal`                    |
+| **Controller**         | `AddVideoToProposalService`                     | Coordinates the video attachment process                            |
+| **Low Coupling**       | Separation between UI, Service, and Repositories | Facilitates maintenance and testing                                 |
+| **High Cohesion**      | Each class has clear responsibility             | Reduces complexity and increases clarity                           |
+| **Indirection**        | `JpaRepositoryFactory` and intermediate services | Decouples components for greater flexibility                      |
+
+## Sources from EAPLI Moodle:
+![Source 1](https://www.oodesign.com/observer-pattern.html)
+![Source 2](https://personal.utdallas.edu/~chung/SP/applying-uml-and-patterns.pdf)
