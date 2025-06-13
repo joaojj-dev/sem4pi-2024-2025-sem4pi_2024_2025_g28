@@ -136,6 +136,7 @@ package "Show Aggregate" {
     class NumberDrones <<value>>
     class SimulationVideo <<value>>
     class Feedback <<value>>
+    class Insurance <<value>>
 
     ShowProposal "1" --> "1" Date : has >
     ShowProposal "1" --> "1" Time : has >
@@ -143,6 +144,7 @@ package "Show Aggregate" {
     ShowProposal "1" --> "1" NumberDrones : has >
     ShowProposal "1" --> "1" SimulationVideo : has >
     ShowProposal "1" --> "1" Feedback : has >
+    ShowProposal "1" --> "1" Insurance : has >
 
     ShowProposal "1..*" --> "1" ShowRequest : belongs to >
 
