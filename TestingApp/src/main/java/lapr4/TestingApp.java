@@ -1,0 +1,92 @@
+package lapr4;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.net.Socket;
+import java.time.LocalTime;
+import java.util.List;
+import com.google.gson.*;
+import eapli.framework.infrastructure.authz.application.AuthzRegistry;
+import eapli.framework.infrastructure.authz.domain.model.PlainTextEncoder;
+import eapli.framework.io.util.Console;
+import eapli.shodrone.figuremanagement.application.FigureService;
+import eapli.shodrone.figuremanagement.domain.Figure;
+import eapli.shodrone.figuremanagement.repositories.FigureRepository;
+import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
+import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
+import persistence.PersistenceContext;
+import usermanagement.domain.ShodronePasswordPolicy;
+
+import java.lang.reflect.Type;
+import java.time.LocalDate;
+
+public class TestingApp {
+    private static final String SERVER_ADDRESS = "127.0.0.1";
+    private static final int SERVER_PORT = 12345;
+    private static final FigureService service = new FigureService();
+    private static final FigureRepository figureRepository = PersistenceContext.repositories().figures();
+    private static final ShowRequestRepository showRequestRepository = PersistenceContext.repositories().showRequests();
+
+    public static void main(String[] args) {
+        try (Socket socket = new Socket(SERVER_ADDRESS, SERVER_PORT);
+             DataInputStream in = new DataInputStream(socket.getInputStream());
+             DataOutputStream out = new DataOutputStream(socket.getOutputStream());) {
+
+            out.writeUTF("12345");
+
+            List<Figure> pubFigures = service.listAllPublicFigures();
+
+            long id = Console.readLong("Choose Figure ID to test: ");
+
+            while (!figureRepository.containsOfIdentity(id)) {
+                id = Console.readLong("Invalid ID choose again: ");
+            }
+
+            Figure figure = figureRepository.ofIdentity(id).get();
+
+            List<ShowRequest> toTest = showRequestRepository.findByCustomer(figure.customer());
+
+            for (ShowRequest request: toTest) {
+                int numDrones = request.numberDrones().numberDrones();
+                int time = request.time().hour() * 60 + request.time().minute();
+                out.write(numDrones);
+                out.write(time);
+            }
+
+
+
+        } catch (IOException e) {
+            System.err.println("Connection error: " + e.getMessage());
+        }
+    }
+
+    private static Gson createGsonWithCustomAdapters() {
+        return new GsonBuilder()
+                .registerTypeAdapter(LocalDate.class, new JsonSerializer<LocalDate>() {
+                    @Override
+                    public JsonElement serialize(LocalDate src, Type typeOfSrc, JsonSerializationContext context) {
+                        return new JsonPrimitive(src.toString());
+                    }
+                })
+                .registerTypeAdapter(LocalDate.class, new JsonDeserializer<LocalDate>() {
+                    @Override
+                    public LocalDate deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
+                        return LocalDate.parse(json.getAsString());
+                    }
+                })
+                .registerTypeAdapter(LocalTime.class, new JsonSerializer<LocalTime>() {
+                    @Override
+                    public JsonElement serialize(LocalTime src, Type typeOfSrc, JsonSerializationContext context) {
+                        return new JsonPrimitive(src.toString());
+                    }
+                })
+                .registerTypeAdapter(LocalTime.class, new JsonDeserializer<LocalTime>() {
+                    @Override
+                    public LocalTime deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
+                        return LocalTime.parse(json.getAsString());
+                    }
+                })
+                .create();
+    }
+}

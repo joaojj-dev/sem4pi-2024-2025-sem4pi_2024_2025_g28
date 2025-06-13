@@ -19,10 +19,9 @@ public class BackOfficeServerSocket {
     }
 
     private void handleClient(Socket clientSocket) {
-        try (BufferedReader in = new BufferedReader(
-                new InputStreamReader(clientSocket.getInputStream()))) {
+        try (DataInputStream in = new DataInputStream(clientSocket.getInputStream())) {
             String line;
-            while ((line = in.readLine()) != null) {
+            while (!(line = in.readUTF()).isEmpty()) {
                 System.out.println("Mensagem recebida: " + line);
             }
         } catch (IOException e) {
