@@ -19,11 +19,16 @@ public class BackOfficeServerSocket {
     }
 
     private void handleClient(Socket clientSocket) {
-        try (BufferedReader in = new BufferedReader(
-                new InputStreamReader(clientSocket.getInputStream()))) {
+        try (DataInputStream in = new DataInputStream(clientSocket.getInputStream())) {
             String line;
-            while ((line = in.readLine()) != null) {
-                System.out.println("Mensagem recebida: " + line);
+            while (true) {
+                try {
+                    line = in.readUTF();
+                    System.out.println("Mensagem recebida: " + line);
+                } catch (EOFException e) {
+                    System.out.println("Cliente desconectado.");
+                    break;
+                }
             }
         } catch (IOException e) {
             System.err.println("Erro ao comunicar com cliente: " + e.getMessage());

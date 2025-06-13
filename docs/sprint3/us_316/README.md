@@ -35,7 +35,7 @@ using the correct plugin. No proposal can be sent to the customer without prior 
 
 ## 3.1 Sequence Diagram
 
-<!--![Sequence Diagram](svg/US316-SD.svg)-->
+![Sequence Diagram](svg/US316-SD.svg)
 
 ## 3.2 Tests
 

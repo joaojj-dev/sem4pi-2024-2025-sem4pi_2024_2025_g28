@@ -9,9 +9,9 @@
 #include <sys/wait.h>
 #include <string.h>
 #include <time.h>
+#include "collision_event.h"
 
 // Adiciona o protótipo da função do cliente de colisão
-void send_collision_event(int drone1, int drone2, int x, int y, int z, int t);
 
 #define MAX_DRONES 200
 #define MAX_COLISOES 1000
@@ -22,11 +22,6 @@ typedef struct {
     int x, y, z;
     int ativo;
 } DronePosition;
-
-typedef struct {
-    int drone1, drone2;
-    int x, y, z, t;
-} CollisionEvent;
 
 typedef struct {
     pthread_mutex_t mutex;
@@ -87,22 +82,28 @@ void* colisao_thread(void* arg) {
                     data->posicoes[i].y == data->posicoes[j].y &&
                     data->posicoes[i].z == data->posicoes[j].z) {
                     if (data->total_colisoes < MAX_COLISOES) {
-                        data->colisoes[data->total_colisoes++] = (CollisionEvent){
+                        CollisionEvent event = {
                             i+1, j+1,
                             data->posicoes[i].x,
                             data->posicoes[i].y,
                             data->posicoes[i].z,
                             t+1
                         };
+                        send_collision_events(&event, 1); // Envia o evento
+                        data->colisoes[data->total_colisoes++] = event;
                         colisoes_step++;
                         printf(">>> COLISION DETECTED: Drone %d and Drone %d at (%d,%d,%d)\n",
                             i+1, j+1,
                             data->posicoes[i].x,
                             data->posicoes[i].y,
                             data->posicoes[i].z);
-                        // Envia evento para o servidor Java
-                        send_collision_event(i+1, j+1, data->posicoes[i].x, data->posicoes[i].y, data->posicoes[i].z, t+1);
                         pthread_cond_signal(&data->cond);
+                    }
+                    if (data->total_colisoes >= data->terminar) {
+                        printf("Maximum number of collisions reached. Ending simulation.\n");
+                        data->sim_terminada = 1;
+                        pthread_mutex_unlock(&data->mutex);
+                        return NULL;
                     }
                 }
             }

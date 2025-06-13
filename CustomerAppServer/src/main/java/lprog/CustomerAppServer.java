@@ -1,4 +1,4 @@
-package lapr4;
+package lprog;
 
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.showmanagement.domain.entities.ShowProposal;

@@ -9,12 +9,15 @@ This project simulates a fleet of drones that move in 3D, communicate via shared
 - A Linux system or WSL (Windows Subsystem for Linux)
 - `gcc` (C compiler) installed
 - `make` installed
+- You need to have BackOfficeServerSocket running before compiling
+- Its in this folder (shodrone.app.backoffice.console/src/main/java/BackOfficeServer)
 
 ---
 
+
 ## 🛠️ How to Compile and Run
 
-1. **Open the terminal** in the project folder  
+1. **Open a WSL terminal** 
 2. **Run the command:**
 
 ```bash
