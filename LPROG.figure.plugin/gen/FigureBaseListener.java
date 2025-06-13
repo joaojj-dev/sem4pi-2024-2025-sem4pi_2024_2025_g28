@@ -172,6 +172,18 @@ public class FigureBaseListener implements FigureListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterPositiveExpression(FigureParser.PositiveExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitPositiveExpression(FigureParser.PositiveExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterVector(FigureParser.VectorContext ctx) { }
 	/**
 	 * {@inheritDoc}

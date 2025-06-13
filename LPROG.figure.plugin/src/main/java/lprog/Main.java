@@ -42,7 +42,7 @@ public class Main {
         if (isValid) {
             System.out.println("The file is valid.");
         } else {
-            System.out.println("The file contains errors.");
+            System.out.println("The file is invalid.");
         }
     }
 }

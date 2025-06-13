@@ -19,20 +19,23 @@ declaration:
 droneTypeDeclaration: DRONETYPE ID ';';
 
 positionDeclaration: POSITION ID '=' vector ';';
-velocityDeclaration: VELOCITY ID '=' expression ';';
-distanceDeclaration: DISTANCE ID '=' expression ';';
+velocityDeclaration: VELOCITY ID '=' positiveExpression ';';
+distanceDeclaration: DISTANCE ID '=' positiveExpression ';';
 
-lineDeclaration: LINE ID '(' vectorParam ',' expression ',' ID ')' ';';
-rectangleDeclaration: RECTANGLE ID '(' vectorParam ',' expression ',' expression ',' ID ')' ';';
-circleDeclaration: CIRCLE ID '(' vectorParam ',' expression ',' ID ')' ';';
-circumferenceDeclaration: CIRCUMFERENCE ID '(' vectorParam ',' expression ',' ID ')' ';';
+lineDeclaration: LINE ID '(' vectorParam ',' positiveExpression ',' ID ')' ';';
+rectangleDeclaration: RECTANGLE ID '(' vectorParam ',' positiveExpression ',' positiveExpression ',' ID ')' ';';
+circleDeclaration: CIRCLE ID '(' vectorParam ',' positiveExpression ',' ID ')' ';';
+circumferenceDeclaration: CIRCUMFERENCE ID '(' vectorParam ',' positiveExpression ',' ID ')' ';';
 
-expression:
-      NUMBER
+expression
+    : NUMBER
     | PI
     | expression operation=(MUL|DIV) expression
     | expression operation=(ADD|SUB) expression
     | ID;
+
+positiveExpression:
+    expression;
 
 vector: '(' NUMBER ',' NUMBER ',' NUMBER ')';
 vectorParam: vector | ID;
@@ -64,7 +67,7 @@ methodCall:
     | MOVEPOS '(' vectorParam ',' expression ')'
     | ROTATE '(' vectorParam ',' vectorParam ',' expression ',' expression ')';
 
-pause: PAUSE '(' expression ')' ';';
+pause: PAUSE '(' positiveExpression ')' ';';
 
 color: RED | GREEN | YELLOW;
 

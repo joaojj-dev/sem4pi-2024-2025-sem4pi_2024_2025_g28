@@ -137,6 +137,16 @@ public interface FigureListener extends ParseTreeListener {
 	 */
 	void exitExpression(FigureParser.ExpressionContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link FigureParser#positiveExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPositiveExpression(FigureParser.PositiveExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link FigureParser#positiveExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPositiveExpression(FigureParser.PositiveExpressionContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link FigureParser#vector}.
 	 * @param ctx the parse tree
 	 */

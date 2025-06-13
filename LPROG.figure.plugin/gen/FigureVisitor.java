@@ -88,6 +88,12 @@ public interface FigureVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitExpression(FigureParser.ExpressionContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link FigureParser#positiveExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPositiveExpression(FigureParser.PositiveExpressionContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link FigureParser#vector}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
