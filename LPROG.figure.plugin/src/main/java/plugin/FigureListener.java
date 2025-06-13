@@ -1,8 +1,9 @@
 package plugin;
 
+import lprog.FigureBaseListener;
 import org.antlr.v4.runtime.tree.ErrorNode;
 
-public class FigureListener extends FigureMainListenerDSL {
+public class FigureListener extends FigureBaseListener {
 
     private boolean isValid = true;
 

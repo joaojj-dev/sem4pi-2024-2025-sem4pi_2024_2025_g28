@@ -11,9 +11,9 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-public class FigurePluginDSL {
+public class FigurePlugin {
 
-    public boolean analyzeFigureDSL(String filePath) {
+    public boolean analyzeFigure(String filePath) {
         try {
             InputStream is = new FileInputStream(filePath);
             FigureLexer lexer = new FigureLexer(CharStreams.fromStream(is));

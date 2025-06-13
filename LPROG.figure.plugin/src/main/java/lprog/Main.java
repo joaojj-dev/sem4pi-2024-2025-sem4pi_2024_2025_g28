@@ -1,6 +1,6 @@
 package lprog;
 
-import plugin.FigurePluginDSL;
+import plugin.FigurePlugin;
 
 import java.io.File;
 import java.util.Scanner;
@@ -36,8 +36,8 @@ public class Main {
         String selectedFilePath = files[choice - 1].getAbsolutePath();
         System.out.println("Selected file: " + selectedFilePath);
 
-        FigurePluginDSL pluginDSL = new FigurePluginDSL();
-        boolean isValid = pluginDSL.analyzeFigureDSL(selectedFilePath);
+        FigurePlugin pluginDSL = new FigurePlugin();
+        boolean isValid = pluginDSL.analyzeFigure(selectedFilePath);
 
         if (isValid) {
             System.out.println("The file is valid.");
