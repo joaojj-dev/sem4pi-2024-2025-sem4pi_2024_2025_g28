@@ -1,4 +1,4 @@
-package lapr4;
+package lprog;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;

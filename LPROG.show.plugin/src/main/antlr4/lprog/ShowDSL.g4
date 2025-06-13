@@ -1,4 +1,4 @@
-grammar show;
+grammar ShowDSL;
 
 
 /*
