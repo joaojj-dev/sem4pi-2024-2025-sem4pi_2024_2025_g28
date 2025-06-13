@@ -1,13 +1,11 @@
 package eapli.shodrone.app.backoffice.console.presentation.drone;
 
-import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
-import eapli.shodrone.dronemanagement.application.AddMaintenanceTypeController;
-import eapli.shodrone.dronemanagement.application.ListMaintenanceTypeController;
+import eapli.shodrone.dronemanagement.application.ListMaintenanceTypeService;
 import eapli.shodrone.dronemanagement.domain.MaintenanceType;
 
 public class ListMaintenanceTypeUI extends AbstractUI {
-    private final ListMaintenanceTypeController controller = new ListMaintenanceTypeController();
+    private final ListMaintenanceTypeService controller = new ListMaintenanceTypeService();
 
     @Override
     protected boolean doShow() {

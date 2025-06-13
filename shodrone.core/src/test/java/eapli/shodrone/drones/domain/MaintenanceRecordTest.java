@@ -24,7 +24,7 @@ public class MaintenanceRecordTest {
     public void DescriptionTest() {
         MaintenanceType type = new MaintenanceType();
 
-        MaintenanceRecord maintenanceRecord = new MaintenanceRecord(null, "testDescription", type);
+        MaintenanceRecord maintenanceRecord = new MaintenanceRecord(null, "testDescription", type, null);
 
         assertEquals("testDescription", maintenanceRecord.recordDescription());
     }

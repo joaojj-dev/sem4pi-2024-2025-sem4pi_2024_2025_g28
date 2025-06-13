@@ -37,7 +37,7 @@ public class JpaMaintenanceTypeRepository extends JpaAutoTxRepository<Maintenanc
     public Optional<MaintenanceType> findById(Integer id) // Add this method
     {
         final TypedQuery<MaintenanceType> query = entityManager().createQuery(
-                "select MaintenanceTypeId FROM MaintenanceType WHERE MaintenanceTypeId = :id", MaintenanceType.class);
+                "select t FROM MaintenanceType t WHERE t.MaintenanceTypeId = :id", MaintenanceType.class);
         query.setParameter("id", id);
         return query.getResultList().stream().findFirst();
     }

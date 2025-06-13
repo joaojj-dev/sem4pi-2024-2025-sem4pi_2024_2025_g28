@@ -20,7 +20,7 @@ public class JpaDroneRepository extends JpaAutoTxRepository<Drone, Integer, Inte
     @Override
     public boolean existsById(Integer Number) {
         final TypedQuery<Long> query = entityManager().createQuery(
-                "SELECT COUNT(f) FROM Drone f WHERE f.serialNumber = :Number", Long.class);
+                "SELECT COUNT(f) FROM Drone f WHERE f.id = :Number", Long.class);
         query.setParameter("Number", Number);
         return query.getSingleResult() > 0;
     }
@@ -58,7 +58,7 @@ public class JpaDroneRepository extends JpaAutoTxRepository<Drone, Integer, Inte
     public Optional<Drone> findById(Integer id) // Add this method
     {
         final TypedQuery<Drone> query = entityManager().createQuery(
-                "select DroneId FROM Drone WHERE DroneId = :id",Drone.class);
+                "select d FROM Drone d WHERE d.id = :id",Drone.class);
         query.setParameter("id", id);
         return query.getResultList().stream().findFirst();
     }

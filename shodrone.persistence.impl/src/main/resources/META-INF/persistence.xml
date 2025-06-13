@@ -16,7 +16,7 @@
     <class>eapli.shodrone.dronemanagement.domain.Drone</class>
     <class>eapli.shodrone.dronemanagement.domain.DroneModel</class>
     <class>eapli.shodrone.dronemanagement.domain.MaintenanceType</class>
-    <class>eapli.shodrone.dronemanagement.domain.MaintenanceLog</class>
+    <class>eapli.shodrone.dronemanagement.domain.MaintenanceRecord</class>
     <class>utentemanagement.domain.SignupRequest</class>
     <class>eapli.shodrone.figuremanagement.domain.Category</class>
     <class>eapli.shodrone.showmanagement.domain.entities.ShowRequest</class>

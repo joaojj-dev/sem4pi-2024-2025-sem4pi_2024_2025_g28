@@ -2,7 +2,7 @@ package eapli.shodrone.app.backoffice.console.presentation.showmanagement;
 
 import eapli.framework.presentation.console.AbstractUI;
 import eapli.framework.io.util.Console;
-import eapli.shodrone.dronemanagement.application.ListDroneModelController;
+import eapli.shodrone.dronemanagement.application.ListDroneModelService;
 import eapli.shodrone.dronemanagement.domain.Drone;
 import eapli.shodrone.dronemanagement.domain.DroneModel;
 import eapli.shodrone.showmanagement.application.RegisterShowProposalController;
@@ -18,7 +18,7 @@ import java.util.*;
 public class RegisterShowProposalUI extends AbstractUI {
 
     private final RegisterShowProposalController controller = new RegisterShowProposalController();
-    private final ListDroneModelController listDroneModelController = new ListDroneModelController();
+    private final ListDroneModelService listDroneModelService = new ListDroneModelService();
 
     @Override
     protected boolean doShow() {
@@ -94,7 +94,7 @@ public class RegisterShowProposalUI extends AbstractUI {
         while (true) {
             System.out.println("Available Drone Models:");
             List<DroneModel> droneModels = new ArrayList<>();
-            listDroneModelController.ListDroneModel().forEach(droneModels::add);
+            listDroneModelService.ListDroneModel().forEach(droneModels::add);
 
             if (droneModels.isEmpty()) {
                 System.out.println("No Drone Models available.");

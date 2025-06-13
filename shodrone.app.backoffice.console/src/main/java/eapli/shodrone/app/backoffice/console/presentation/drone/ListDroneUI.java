@@ -1,13 +1,11 @@
 package eapli.shodrone.app.backoffice.console.presentation.drone;
 
 import eapli.framework.presentation.console.AbstractUI;
-import eapli.shodrone.dronemanagement.application.ListDroneController;
-import eapli.shodrone.dronemanagement.application.ListDroneModelController;
+import eapli.shodrone.dronemanagement.application.ListDroneService;
 import eapli.shodrone.dronemanagement.domain.Drone;
-import eapli.shodrone.dronemanagement.domain.DroneModel;
 
 public class ListDroneUI extends AbstractUI {
-    private final ListDroneController controller = new ListDroneController();
+    private final ListDroneService controller = new ListDroneService();
 
     @Override
     protected boolean doShow() {

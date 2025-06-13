@@ -21,6 +21,7 @@
 package persistence;
 import eapli.shodrone.dronemanagement.repositories.DroneModelRepository;
 import eapli.shodrone.dronemanagement.repositories.DroneRepository;
+import eapli.shodrone.dronemanagement.repositories.MaintenanceRecordRepository;
 import eapli.shodrone.dronemanagement.repositories.MaintenanceTypeRepository;
 import eapli.shodrone.figuremanagement.repositories.CategoryRepository;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
@@ -104,6 +105,8 @@ public interface RepositoryFactory {
     public DroneRepository drones();
 
     public MaintenanceTypeRepository maintenanceTypes();
+
+    public MaintenanceRecordRepository maintenanceRecords();
 
     ShowRequestRepository showRequests();
 

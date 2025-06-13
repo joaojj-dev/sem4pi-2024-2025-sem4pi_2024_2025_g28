@@ -11,12 +11,17 @@ import java.util.Objects;
 public class MaintenanceRecord implements AggregateRoot<Integer>, Serializable {
     @Id
     @GeneratedValue (strategy = GenerationType.AUTO)
-    private int id;
+    private int maintenanceRecordId;
 
     @Column
     private Date maintenanceDate;
 
-    @OneToOne(optional = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "DRONEID", nullable = false)
+    private Drone drone;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn (name = "MAINTENANCETYPE_MAINTENANCETYPEID")
     private MaintenanceType maintenanceType;
 
     @Column
@@ -25,9 +30,11 @@ public class MaintenanceRecord implements AggregateRoot<Integer>, Serializable {
     public MaintenanceRecord() {
         this.maintenanceDate = new Date();
         this.maintenanceDescription = null;
+        this.maintenanceType = null;
     }
 
-    public MaintenanceRecord(Date date, String description, MaintenanceType type) {
+    public MaintenanceRecord(Date date, String description, MaintenanceType type, Drone drone) {
+
         this.maintenanceDate = Objects.requireNonNullElseGet(date, Date::new);
         if (description == null)
             throw new IllegalArgumentException("description must not be null");
@@ -35,7 +42,9 @@ public class MaintenanceRecord implements AggregateRoot<Integer>, Serializable {
         if (type == null) {
             throw new IllegalArgumentException("maintenance type must not be null");
         }
+
         this.maintenanceType = type;
+        this.drone = drone;
     }
 
     public Date recordDate(){
@@ -69,6 +78,6 @@ public class MaintenanceRecord implements AggregateRoot<Integer>, Serializable {
 
     @Override
     public Integer identity() {
-        return this.id;
+        return this.maintenanceRecordId;
     }
 }

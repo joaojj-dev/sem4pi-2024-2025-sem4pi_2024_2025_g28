@@ -4,7 +4,7 @@ import eapli.framework.io.util.Console;
 import eapli.framework.presentation.console.AbstractUI;
 import eapli.shodrone.dronemanagement.application.AddDroneController;
 import eapli.shodrone.dronemanagement.application.GetDroneModelController;
-import eapli.shodrone.dronemanagement.application.ListDroneModelController;
+import eapli.shodrone.dronemanagement.application.ListDroneModelService;
 import eapli.shodrone.dronemanagement.domain.Drone;
 import eapli.shodrone.dronemanagement.domain.DroneModel;
 import eapli.shodrone.dronemanagement.domain.SerialNumber;
@@ -14,7 +14,7 @@ import java.util.Arrays;
 
 public class AddDroneUI extends AbstractUI {
     private final AddDroneController controller = new AddDroneController();
-    private final ListDroneModelController listController = new ListDroneModelController();
+    private final ListDroneModelService listController = new ListDroneModelService();
     private final GetDroneModelController getDroneModelController = new GetDroneModelController();
 
     @Override
@@ -34,16 +34,14 @@ public class AddDroneUI extends AbstractUI {
             System.out.println(droneModel);
         }
 
-        DroneModel droneModel = getDroneModelController.getDroneModel(
-                Console.readInteger("Enter Drone Models ID:")
-        );
+        int id = Console.readInteger("Enter Drone Model ID:");
 
-        if(droneModel == null){
-            throw new IllegalArgumentException("Drone Model not found");
+        while (!listController.ExistsDroneModel(id)) {
+            id = Console.readInteger("Invalid enter new Drone Model ID:");
         }
 
         try {
-            Drone drone = this.controller.addDrone(serialNumber, status, droneModel);
+            Drone drone = this.controller.addDrone(serialNumber, status, id);
         } catch (final IllegalArgumentException iae) {
             iae.printStackTrace();
         }

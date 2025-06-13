@@ -85,6 +85,7 @@ public class MainMenu extends AbstractUI {
 	private static final int LIST_DRONE_MODELS_OPTION = 6;
 	private static final int ADD_MAINTENANCE_TYPE_OPTION = 7;
 	private static final int LIST_MAINTENANCE_TYPE_OPTION = 8;
+	private static final int ADD_MAINTENANCE_RECORD_OPTION = 9;
 
 	// FIGURE
 	//crm collaborator
@@ -305,6 +306,7 @@ public class MainMenu extends AbstractUI {
 		menu.addItem(LIST_DRONE_MODELS_OPTION, "List Drone Models", new ListDroneModelAction());
 		menu.addItem(ADD_MAINTENANCE_TYPE_OPTION, "Add Maintenance Type", new AddMaintenanceTypeAction());
 		menu.addItem(LIST_MAINTENANCE_TYPE_OPTION, "List Maintenance Type", new ListMaintenanceTypeAction());
+		menu.addItem(ADD_MAINTENANCE_RECORD_OPTION, "Add Maintenance Record", new AddMaintenanceRecordAction());
 
 		return menu;
 	}

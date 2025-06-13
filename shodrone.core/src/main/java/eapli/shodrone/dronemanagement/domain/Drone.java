@@ -4,6 +4,8 @@ import eapli.framework.domain.model.AggregateRoot;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Drone implements AggregateRoot<Integer>, Serializable {
@@ -14,6 +16,9 @@ public class Drone implements AggregateRoot<Integer>, Serializable {
     private final SerialNumber serialNumber;
 
     private final Status status;
+
+    @OneToMany (mappedBy = "drone", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<MaintenanceRecord> records = new ArrayList<>();
 
     @ManyToOne (fetch = FetchType.LAZY)
     @JoinColumn (name = "DRONEMODELID")
@@ -52,6 +57,11 @@ public class Drone implements AggregateRoot<Integer>, Serializable {
         return droneModel;
     }
 
+    public void addRecord(MaintenanceRecord record) {
+        this.records.add(record);
+
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -60,6 +70,11 @@ public class Drone implements AggregateRoot<Integer>, Serializable {
         sb.append("SerialNumber: ").append(serialNumber).append(",\n");
         sb.append("Status: ").append(status).append(",\n");
         sb.append("DroneModel: ").append(droneModel).append("}");
+        sb.append("Maintenance Records: {").append("\n");
+        for (MaintenanceRecord rec: this.records){
+            sb.append(rec).append(",").append("\n");
+        }
+        sb.append("}");
         return sb.toString();
     }
 
