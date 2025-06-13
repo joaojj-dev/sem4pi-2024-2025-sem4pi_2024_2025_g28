@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/bin/sh
 project_root="/mnt/c/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28"
 cd "$project_root" || exit
 echo "LOG: Generate Plantuml Diagrams"
