@@ -4,7 +4,7 @@
 #include <unistd.h>
 #include <arpa/inet.h>
 
-#define SERVER_IP "172.18.159.157"
+#define SERVER_IP "172.18.159.181"
 #define SERVER_PORT 12345
 
 void send_collision_event(int drone1, int drone2, int x, int y, int z, int t) {
