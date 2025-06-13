@@ -20,6 +20,11 @@ public class FigurePlugin {
             FigureParser parser = new FigureParser(tokens);
             ParseTree tree = parser.program();
 
+            if (tree == null) {
+                System.err.println("Error: Parse tree was not generated.");
+                return false;
+            }
+
             FigureVisitor visitor = new FigureVisitor();
             visitor.visit(tree);
 
