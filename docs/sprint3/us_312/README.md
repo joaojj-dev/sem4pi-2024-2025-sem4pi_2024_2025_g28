@@ -186,4 +186,21 @@ public class ShowProposalTest {
 
 
 ```
+### Acceptance Criteria Tests
 
+![Validation](Validation1.png)
+![Validation1](Validation2.png)
+
+# 4. Patterns Adopted
+
+|        Design Pattern        | Where It Was Applied                                       | Benefits                                                                   |
+|:----------------------------:|:-----------------------------------------------------------|:---------------------------------------------------------------------------|
+|     **Factory Pattern**      | `JpaRepositoryFactory`                                     | Centralized creation of repositories; facilitates testing and substitution |
+|    **Repository Pattern**    | `ShowProposalRepository`, `FigureRepository`               | Abstracts data access; promotes decoupling and reuse                       |
+|     **Command (Action)**     | `AddFigureToShowProposalAction`                            | Encapsulates UI actions as reusable objects                                |
+|    **Information Expert**    | `ShowProposal`                                             | Responsible for data and logic related to the proposal                     |
+|         **Creator**          | `AddFigureToShowProposalController`                        | Controls creation of the `ShowProposal` object                             |
+|        **Controller**        | `AddFigureToShowProposalController`                           | Coordinates the flow of the use case                                       |
+|       **Low Coupling**       | Separation between UI, Controller, Domain, and Persistence | Facilitates maintenance, testing, and system evolution                     |
+|      **High Cohesion**       | Each class has well-defined responsibilities               | Improves readability and maintainability                                   |
+|       **Indirection**        | `JpaRepositoryFactory`, `PersistenceContext`               | Avoids direct coupling; facilitates replacement of implementations         |
