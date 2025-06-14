@@ -200,7 +200,8 @@ public class ShowProposalTest {
 |     **Command (Action)**     | `AddFigureToShowProposalAction`                            | Encapsulates UI actions as reusable objects                                |
 |    **Information Expert**    | `ShowProposal`                                             | Responsible for data and logic related to the proposal                     |
 |         **Creator**          | `AddFigureToShowProposalController`                        | Controls creation of the `ShowProposal` object                             |
-|        **Controller**        | `AddFigureToShowProposalController`                           | Coordinates the flow of the use case                                       |
+|        **Controller**        | `AddFigureToShowProposalController`                        | Coordinates the flow of the use case                                       |
 |       **Low Coupling**       | Separation between UI, Controller, Domain, and Persistence | Facilitates maintenance, testing, and system evolution                     |
 |      **High Cohesion**       | Each class has well-defined responsibilities               | Improves readability and maintainability                                   |
 |       **Indirection**        | `JpaRepositoryFactory`, `PersistenceContext`               | Avoids direct coupling; facilitates replacement of implementations         |
+| **Service Layer**      | `AddFigureToShowProposalService`                           | Centralizes application logic and business rules                    |
