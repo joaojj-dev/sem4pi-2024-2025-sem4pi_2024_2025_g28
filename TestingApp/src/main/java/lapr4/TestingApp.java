@@ -22,7 +22,7 @@ import java.lang.reflect.Type;
 import java.time.LocalDate;
 
 public class TestingApp {
-    private static final String SERVER_ADDRESS = "127.0.0.1";
+    private static final String SERVER_ADDRESS = "172.18.159.181";
     private static final int SERVER_PORT = 12345;
     private static final FigureService service = new FigureService();
     private static final FigureRepository figureRepository = PersistenceContext.repositories().figures();
