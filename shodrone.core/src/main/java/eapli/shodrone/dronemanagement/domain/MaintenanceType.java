@@ -17,7 +17,7 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
     private boolean isEditable = true;
 
     @Column
-    private final String maintenanceTypeDescription;
+    private String maintenanceTypeDescription;
 
     public MaintenanceType(){
         this.maintenanceTypeDescription = "No Description";
@@ -39,6 +39,19 @@ public class MaintenanceType implements AggregateRoot<Integer>, Serializable {
 
     public void Edited() {
         this.isEditable = false;
+    }
+
+    public void Edit(String description) {
+        if (!this.isEditable()) {
+            return;
+        }
+        if (description == null) {
+            throw(new IllegalArgumentException("Maintenance Type Description must not be null"));
+        }
+        if (description.isBlank()) {
+            throw(new IllegalArgumentException("Maintenance Type Description must not be Empty"));
+        }
+        this.maintenanceTypeDescription = description;
     }
 
 

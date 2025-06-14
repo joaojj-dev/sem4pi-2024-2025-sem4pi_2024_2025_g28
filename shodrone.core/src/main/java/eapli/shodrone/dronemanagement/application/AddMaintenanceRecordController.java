@@ -17,30 +17,22 @@ public class AddMaintenanceRecordController {
 
     public MaintenanceRecord addMaintenanceRecord(String description, Integer idType, Integer droneId) {
 
-        System.out.println("here1");
         Optional<MaintenanceType> type = typeRepository.findById(idType);
-        System.out.println("here2");
 
         if (type.isEmpty()) {
             throw new IllegalArgumentException("Maintenance type id is invalid");
         }
 
-        System.out.println("here3");
-
         Optional<Drone> drone = droneRepository.findById(droneId);
 
-        System.out.println("here4");
         if (drone.isEmpty()) {
             throw new IllegalArgumentException("Drone id is invalid");
         }
 
-        System.out.println("here5");
         MaintenanceRecord saved = repository.save(new MaintenanceRecord(null, description, type.get(), drone.get()));
 
-        System.out.println("here6");
         drone.get().addRecord(saved);
 
-        System.out.println("here7");
         type.get().Edited();
         return saved;
     }
