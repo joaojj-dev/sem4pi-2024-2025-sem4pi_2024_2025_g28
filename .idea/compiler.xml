@@ -25,7 +25,6 @@
         </processorPath>
         <module name="server" />
         <module name="CustomerApp" />
-        <module name="TestingApp" />
         <module name="shodrone.bootstrappers" />
         <module name="shodrone.app.common.console" />
         <module name="CustomerAppServer" />
@@ -36,6 +35,15 @@
         <module name="shodrone.persistence.impl" />
         <module name="shodrone.app.user.console" />
         <module name="shodrone.app.other.console" />
+      </profile>
+      <profile name="Annotation profile for TestingApp" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+        </processorPath>
+        <module name="TestingApp" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>

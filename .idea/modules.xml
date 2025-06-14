@@ -2,8 +2,6 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/LPROG.drone.plugin/LPROG.drone.plugin.iml" filepath="$PROJECT_DIR$/LPROG.drone.plugin/LPROG.drone.plugin.iml" />
-      <module fileurl="file://$PROJECT_DIR$/LPROG.figure.plugin/LPROG.figure.plugin.iml" filepath="$PROJECT_DIR$/LPROG.figure.plugin/LPROG.figure.plugin.iml" />
       <module fileurl="file://$PROJECT_DIR$/shodrone.app1/shodrone.app1.iml" filepath="$PROJECT_DIR$/shodrone.app1/shodrone.app1.iml" />
       <module fileurl="file://$PROJECT_DIR$/shodrone.app2/shodrone.app2.iml" filepath="$PROJECT_DIR$/shodrone.app2/shodrone.app2.iml" />
       <module fileurl="file://$PROJECT_DIR$/shodrone.core/shodrone.core.iml" filepath="$PROJECT_DIR$/shodrone.core/shodrone.core.iml" />

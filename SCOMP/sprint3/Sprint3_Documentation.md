@@ -32,9 +32,9 @@ This document includes the technical documentation for all implemented User Stor
 
 
 4. **Setup the environment**: (optional)
-   - Open a Ubuntu terminal and navigate to the `SCOMP/FullSimulation` directory:
+   - Open a Ubuntu terminal and navigate to the `SCOMP/sprint3/` directory:
    ```
-   cd SCOMP/FullSimulation/
+   cd SCOMP/sprint3/
    nano collision_client.c
    ```
    - Replace the `#define SERVER_IP "<your-ip>"` line with your actual IPv4 address found in the previous step. 

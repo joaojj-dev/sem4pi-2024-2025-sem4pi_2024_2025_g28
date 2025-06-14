@@ -14,7 +14,7 @@ The members of the group:
 
 ## Distribution
 
-![Distribution.png](Distribution.png)
+![Distribution.png](distribution.png)
 
 ## Self Assessment
 
