@@ -62,10 +62,6 @@ public class BackOfficeServerSocket {
                         System.out.println("Z");
                         // Max Collisions
                         writer.write("5"+ "\n");
-                        writer.write("5"+ "\n");
-                        writer.write("5"+ "\n");
-                        writer.write("5"+ "\n");
-                        writer.write("5"+ "\n");
                         writer.flush();
                         System.out.println("Col");
 
