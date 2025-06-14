@@ -164,6 +164,7 @@ int main() {
     printf("Min Z: "); scanf("%d", &minZ);
     printf("Max Z: "); scanf("%d", &maxZ);
     printf("Maximum colisions before ending simulation: "); scanf("%d", &max_col);
+    printf("Read all input OK. Starting simulation\n");
 
     int fd = shm_open(SHM_NAME, O_CREAT|O_RDWR, 0666);
     ftruncate(fd, sizeof(SharedData));
@@ -205,13 +206,18 @@ int main() {
             drone_processo(i, data);
     }
 
+    int success = 0;
+
     for (int step = 0; step < steps; step++) {
         pthread_mutex_lock(&data->mutex);
         data->tempo_atual = step;
         pthread_mutex_unlock(&data->mutex);
         for (int i = 0; i < num_drones; i++) sem_post(&data->sem_drones[i]);
         for (int i = 0; i < num_drones; i++) sem_wait(&data->sem_main);
-        if (data->total_colisoes >= max_col) break;
+        if (data->total_colisoes >= max_col) {
+		success = 1;
+		break;
+	}
         sleep(1);
     }
 
@@ -230,5 +236,5 @@ int main() {
     munmap(wind, sizeof(int)*3); shm_unlink(ENV_SHM_NAME);
 
     printf("Simulation concluded with sucess. Verify the file 'report.txt' for details.");
-    return 0;
+    return success;
 }
