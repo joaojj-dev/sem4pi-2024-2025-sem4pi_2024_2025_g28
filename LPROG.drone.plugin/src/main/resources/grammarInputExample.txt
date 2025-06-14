@@ -1,0 +1,27 @@
+DSL version 1.0.0;
+
+DroneType drone1;
+Position pos1 = (1, 2, 3);
+Speed vel1 = 5 + 3;
+Distance dist1 = 10;
+
+Line line1(pos1, 50, drone1);
+Rectangle rect1(pos1, 10, 20, drone1);
+Circle circle1(pos1, 8, drone1);
+Circumference circ1(pos1, 6, drone1);
+
+before
+    drone1.lightsOn(RED);
+    drone1.move(pos1, 2, 4);
+endBefore
+
+group
+    drone1.movePosition(pos1, 1);
+    drone1.rotate(pos1, (0, 1, 1), 35, 3);
+endGroup
+
+after
+    drone1.lightsOff();
+endAfter
+
+//verify if it ignores the comments

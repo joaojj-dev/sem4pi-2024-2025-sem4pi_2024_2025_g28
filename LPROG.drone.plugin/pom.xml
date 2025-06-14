@@ -71,7 +71,6 @@
             <groupId>org.antlr</groupId>
             <artifactId>antlr4-runtime</artifactId>
             <version>4.13.2</version>
-            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.antlr</groupId>
@@ -89,5 +88,4 @@
             <version>0.1.0</version>
         </dependency>
     </dependencies>
-    
 </project>

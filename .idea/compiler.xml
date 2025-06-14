@@ -8,10 +8,11 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="lprog-figure" />
+        <module name="LPROG.show.plugin" />
+        <module name="lprog-proposal" />
+        <module name="lprog-drone" />
         <module name="LPROG.figure.plugin" />
         <module name="LPROG.proposal.plugin" />
-        <module name="lprog-show" />
-        <module name="lprog-proposal" />
       </profile>
       <profile name="Annotation profile for shodrone" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -41,6 +42,16 @@
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
         </processorPath>
         <module name="CustomerAppServer" />
+      </profile>
+      <profile name="Annotation profile for TestingApp" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
+        </processorPath>
+        <module name="TestingApp" />
       </profile>
       <profile name="Annotation profile for shodrone.app.backoffice.console" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -140,7 +151,8 @@
       <module name="core" target="1.5" />
       <module name="exemplo.app.backoffice.console" target="11" />
       <module name="exemplo.persistence.impl" target="11" />
-      <module name="LPROG.show.plugin" target="11" />
+      <module name="LPROG.drone.plugin" target="17" />
+      <module name="LPROG.drone.pluginn" target="17" />
       <module name="shodrone.app1" target="11" />
       <module name="shodrone.app2" target="11" />
     </bytecodeTargetLevel>

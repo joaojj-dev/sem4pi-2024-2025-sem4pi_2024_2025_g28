@@ -13,6 +13,16 @@
           <option name="language" value="" />
           <option name="generateVisitor" value="true" />
         </PerGrammarGenerationSettings>
+        <PerGrammarGenerationSettings>
+          <option name="fileName" value="*" />
+          <option name="autoGen" value="true" />
+          <option name="outputDir" value="target/generated-sources/antlr4" />
+          <option name="libDir" value="" />
+          <option name="encoding" value="" />
+          <option name="pkg" value="" />
+          <option name="language" value="" />
+          <option name="generateVisitor" value="true" />
+        </PerGrammarGenerationSettings>
       </list>
     </option>
   </component>
@@ -30,6 +40,7 @@
     </option>
     <option name="ignoredFiles">
       <set>
+        <option value="$PROJECT_DIR$/LPROG.drone.pluginn/pom.xml" />
         <option value="$PROJECT_DIR$/backoffice.console/pom.xml" />
         <option value="$PROJECT_DIR$/lprog-proposal-antlr/pom.xml" />
         <option value="$PROJECT_DIR$/shodrone.app1/pom.xml" />

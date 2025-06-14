@@ -1,5 +1,4 @@
-// Generated from /home/fabio/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/LPROG.drone.plugin/src/main/java/lprog/Grammar.g4 by ANTLR 4.13.2
-package lprog;
+// Generated from C:/Users/dinis/IdeaProjects/sem4pi-2024-2025-sem4pi_2024_2025_g28/LPROG.drone.plugin/src/main/antlr4/lprog/Grammar.g4 by ANTLR 4.13.2
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
 import org.antlr.v4.runtime.*;

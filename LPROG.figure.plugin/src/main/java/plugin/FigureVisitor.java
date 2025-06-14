@@ -386,19 +386,19 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
     @Override
     public Void visitGroupBlock(FigureParser.GroupBlockContext ctx) {
         if (ctx.GROUP() == null) {
-            System.err.println("Erro: O bloco 'group' deve começar com 'group'.");
+            System.err.println("Error: The 'group' block must start with 'group'.");
             isValid = false;
             return null;
         }
 
         if (ctx.ENDGROUP() == null) {
-            System.err.println("Erro: O bloco 'group' deve terminar com 'endgroup'.");
+            System.err.println("Error: The 'group' block must end with 'endgroup'.");
             isValid = false;
             return null;
         }
 
         if (ctx.statementBlock() == null || ctx.statementBlock().statement().isEmpty()) {
-            System.err.println("Erro: O bloco 'group' não pode estar vazio.");
+            System.err.println("Error: The 'group' block cannot be empty.");
             isValid = false;
             return null;
         }
@@ -406,7 +406,7 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
         for (FigureParser.StatementContext statementCtx : ctx.statementBlock().statement()) {
             String id = statementCtx.ID().getText();
             if (!declaredFiguresAndDrones.contains(id)) {
-                System.err.println("Erro: Figura '" + id + "' usada antes da declaração.");
+                System.err.println("Error: Figure '" + id + "' used before declaration.");
                 isValid = false;
             }
         }
