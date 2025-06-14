@@ -27,15 +27,23 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
             visit(declarationCtx);
         }
 
-        if (ctx.beforeBlock() != null) {
-            visit(ctx.beforeBlock());
+        if (ctx.beforeBlock() == null) {
+            System.err.println("Error: 'before' block is missing.");
+            isValid = false;
+            return null;
         }
+
+        visit(ctx.beforeBlock());
 
         visit(ctx.executionBlock());
 
-        if (ctx.afterBlock() != null) {
-            visit(ctx.afterBlock());
+        if (ctx.afterBlock() == null) {
+            System.err.println("Error: 'after' block is missing.");
+            isValid = false;
+            return null;
         }
+
+        visit(ctx.afterBlock());
 
         return null;
     }
@@ -169,19 +177,16 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
             String lineId = ctx.ID(0).getText();
             declaredFiguresAndDrones.add(lineId);
 
-            for (int i = 1; i < ctx.ID().size(); i++) {
-                String varName = ctx.ID(i).getText();
-                if (!variables.containsKey(varName) && !declaredFiguresAndDrones.contains(varName)) {
-                    throw new RuntimeException("Error: Variable '" + varName + "' used before declaration.");
-                }
+            visit(ctx.vectorParam());
+
+            double value = evaluateExpression(ctx.positiveExpression().expression());
+            if (value <= 0) {
+                throw new RuntimeException("Error: Positive expression in Line declaration must be greater than zero.");
             }
 
-            if (ctx.vectorParam() != null) {
-                visit(ctx.vectorParam());
-            }
-
-            if (ctx.positiveExpression() != null) {
-                evaluateExpression(ctx.positiveExpression().expression());
+            String droneType = ctx.ID(1).getText();
+            if (!declaredFiguresAndDrones.contains(droneType)) {
+                throw new RuntimeException("Error: DroneType '" + droneType + "' used before declaration.");
             }
 
         } catch (RuntimeException e) {
@@ -198,12 +203,19 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
             String rectId = ctx.ID(0).getText();
             declaredFiguresAndDrones.add(rectId);
 
-            for (int i = 1; i < ctx.ID().size(); i++) {
-                String varName = ctx.ID(i).getText();
-                if (!variables.containsKey(varName) && !declaredFiguresAndDrones.contains(varName)) {
-                    throw new RuntimeException("Error: Variable '" + varName + "' used before declaration.");
-                }
+            visit(ctx.vectorParam());
+
+            double value1 = evaluateExpression(ctx.positiveExpression(0).expression());
+            double value2 = evaluateExpression(ctx.positiveExpression(1).expression());
+            if (value1 <= 0 || value2 <= 0) {
+                throw new RuntimeException("Error: Positive expressions in Rectangle declaration must be greater than zero.");
             }
+
+            String droneType = ctx.ID(1).getText();
+            if (!declaredFiguresAndDrones.contains(droneType)) {
+                throw new RuntimeException("Error: DroneType '" + droneType + "' used before declaration.");
+            }
+
         } catch (RuntimeException e) {
             System.err.println(e.getMessage());
             isValid = false;
@@ -322,7 +334,9 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
     public Void visitVector(FigureParser.VectorContext ctx) {
         try {
             if (ctx.NUMBER(0) == null || ctx.NUMBER(1) == null || ctx.NUMBER(2) == null) {
-                throw new RuntimeException("Error: Vector contains invalid or missing values.");
+                System.err.println("Error: Vector contains invalid or missing values.");
+                isValid = false;
+                return null;
             }
 
             String xText = ctx.NUMBER(0).getText();
@@ -330,7 +344,9 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
             String zText = ctx.NUMBER(2).getText();
 
             if (!xText.matches("-?\\d+(\\.\\d+)?") || !yText.matches("-?\\d+(\\.\\d+)?") || !zText.matches("-?\\d+(\\.\\d+)?")) {
-                throw new RuntimeException("Error: Vector contains values that are not valid numbers.");
+                System.err.println("Error: Vector contains invalid or missing values.");
+                isValid = false;
+                return null;
             }
 
             double x = Double.parseDouble(xText);
@@ -338,7 +354,7 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
             double z = Double.parseDouble(zText);
 
         } catch (RuntimeException e) {
-            System.err.println(e.getMessage());
+            System.err.println("Error: Vector contains invalid or missing values.");
             isValid = false;
         }
         return null;
@@ -355,6 +371,12 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
 
     @Override
     public Void visitBeforeBlock(FigureParser.BeforeBlockContext ctx) {
+        if (!ctx.ENDBEFORE().getText().equals("endbefore")) {
+            System.err.println("Error: 'before' block must end with 'endbefore'.");
+            isValid = false;
+            return null;
+        }
+
         for (FigureParser.BeforeElementContext elementCtx : ctx.beforeElement()) {
             visit(elementCtx);
         }
@@ -363,16 +385,30 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
 
     @Override
     public Void visitGroupBlock(FigureParser.GroupBlockContext ctx) {
-        try {
-            for (FigureParser.StatementContext statementCtx : ctx.statementBlock().statement()) {
-                String id = statementCtx.ID().getText();
-                if (!declaredFiguresAndDrones.contains(id)) {
-                    throw new RuntimeException("Error: Figure '" + id + "' used before declaration.");
-                }
-            }
-        } catch (RuntimeException e) {
-            System.err.println(e.getMessage());
+        if (ctx.GROUP() == null) {
+            System.err.println("Erro: O bloco 'group' deve começar com 'group'.");
             isValid = false;
+            return null;
+        }
+
+        if (ctx.ENDGROUP() == null) {
+            System.err.println("Erro: O bloco 'group' deve terminar com 'endgroup'.");
+            isValid = false;
+            return null;
+        }
+
+        if (ctx.statementBlock() == null || ctx.statementBlock().statement().isEmpty()) {
+            System.err.println("Erro: O bloco 'group' não pode estar vazio.");
+            isValid = false;
+            return null;
+        }
+
+        for (FigureParser.StatementContext statementCtx : ctx.statementBlock().statement()) {
+            String id = statementCtx.ID().getText();
+            if (!declaredFiguresAndDrones.contains(id)) {
+                System.err.println("Erro: Figura '" + id + "' usada antes da declaração.");
+                isValid = false;
+            }
         }
 
         return visitChildren(ctx);
@@ -380,6 +416,12 @@ public class FigureVisitor extends FigureBaseVisitor<Void> {
 
     @Override
     public Void visitAfterBlock(FigureParser.AfterBlockContext ctx) {
+        if (!ctx.ENDAFTER().getText().equals("endafter")) {
+            System.err.println("Error: 'after' block must end with 'endafter'.");
+            isValid = false;
+            return null;
+        }
+
         for (FigureParser.AfterElementContext elementCtx : ctx.afterElement()) {
             visit(elementCtx);
         }

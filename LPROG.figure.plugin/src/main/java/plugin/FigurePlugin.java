@@ -18,12 +18,12 @@ public class FigurePlugin {
             FigureLexer lexer = new FigureLexer(CharStreams.fromStream(is));
             CommonTokenStream tokens = new CommonTokenStream(lexer);
             FigureParser parser = new FigureParser(tokens);
-            ParseTree tree = parser.program();
 
-            if (tree == null) {
-                System.err.println("Error: Parse tree was not generated.");
-                return false;
-            }
+            // SilentErrorListener ignore syntax errors
+            //parser.removeErrorListeners();
+            //parser.addErrorListener(new SilentErrorListener());
+
+            ParseTree tree = parser.program();
 
             FigureVisitor visitor = new FigureVisitor();
             visitor.visit(tree);
