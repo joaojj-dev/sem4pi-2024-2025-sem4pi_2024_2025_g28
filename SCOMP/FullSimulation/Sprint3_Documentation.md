@@ -1,10 +1,60 @@
-# 📘 Full Documentation - User Stories SCOMP Sprint 3
+# Documentation - User Stories SCOMP Sprint 3
 
 This document includes the technical documentation for all implemented User Stories (US361 to US366) in the drone simulation system.
 
 ---
+## How to Build and Run the Simulation
+1. **Clone the repository**:
+   ```
+   git clone <repository-url>
+   ```
+2. **Run Server**:
+   ```
+   javac -d out shodrone.app.backoffice.console/src/main/java/BackOfficeServer/BackOfficeServerSocket.java
+   java -cp out BackOfficeServer.BackOfficeServerSocket
+   ```
+3. **Find your IP** (optional)
+   - Open a new terminal and run the following command to find your local IP address:
+   ```
+   ipconfig
+   ```
+   
+   - You should see an output similar to this:
+   
+   > Wireless LAN adapter Wi-Fi:<br>
+   > Connection-specific DNS Suffix  . : home<br>
+   > Link-local IPv6 Address . . . . . : fe80::1234:1c1a:2a7d:f03%2<br>
+   > IPv4 Address. . . . . . . . . . . : 111.111.0.10<br>
+   > Subnet Mask . . . . . . . . . . . : 255.255.255.0<br>
+   > Default Gateway . . . . . . . . . : 192.172.0.1<br>
 
-## 🧩 US361 - Initialize Hybrid Simulation Environment with Shared Memory
+   - Your Ipv4 Address is the one you need to use in the next step.
+
+
+4. **Setup the environment**: (optional)
+   - Open a Ubuntu terminal and navigate to the `SCOMP/FullSimulation` directory:
+   ```
+   cd SCOMP/FullSimulation/
+   nano collision_client.c
+   ```
+   - Replace the `#define SERVER_IP "<your-ip>"` line with your actual IPv4 address found in the previous step. 
+   > For example:<br>
+   > #define SERVER_IP "111.111.0.10"
+   
+
+5. **Build the project**:
+   - Use the provided Makefile to compile the project:
+   ```
+   make
+   ```
+
+6. **Run the simulation**:
+   - After building, execute the application:
+   ```
+   make run
+   ```
+
+## US361 - Initialize Hybrid Simulation Environment with Shared Memory
 
 **Description:**  
 Start the simulation with a multi-threaded parent process and multiple child drone processes using shared memory for communication.
@@ -21,7 +71,7 @@ Start the simulation with a multi-threaded parent process and multiple child dro
 
 ---
 
-## 🧩 US362 - Function-Specific Threads in the Parent Process
+## US362 - Function-Specific Threads in the Parent Process
 
 **Description:**  
 Parent process must have threads for collision detection and report generation, running concurrently.
@@ -37,7 +87,7 @@ Parent process must have threads for collision detection and report generation, 
 
 ---
 
-## 🧩 US363 - Notify Report Thread via Condition Variables
+## US363 - Notify Report Thread via Condition Variables
 
 **Description:**  
 Collision thread must notify the report thread using a condition variable to keep the report updated in real time.
@@ -52,7 +102,7 @@ Collision thread must notify the report thread using a condition variable to kee
 
 ---
 
-## 🧩 US364 - Implement Wind Shared Memory Mechanism
+## US364 - Implement Wind Shared Memory Mechanism
 
 **Description:**  
 Wind information is stored in a shared memory vector, which is updated by an environment thread and read by drones.
@@ -68,7 +118,7 @@ Wind information is stored in a shared memory vector, which is updated by an env
 
 ---
 
-## 🧩 US365 - Final Simulation Report in File
+## US365 - Final Simulation Report in File
 
 **Description:**  
 The simulation generates a file with all collision details and a summary at the end.
@@ -84,7 +134,7 @@ The simulation generates a file with all collision details and a summary at the 
 
 ---
 
-## 🧩 US366 - Integrate Environmental Influences
+## US366 - Integrate Environmental Influences
 
 **Description:**  
 The environment influences drones via wind, read from a file and applied to drone movement.
@@ -100,7 +150,7 @@ The environment influences drones via wind, read from a file and applied to dron
 
 ---
 
-## ✅ Summary
+## Summary
 
 All User Stories from US361 to US366 are implemented with:
 - Shared memory communication

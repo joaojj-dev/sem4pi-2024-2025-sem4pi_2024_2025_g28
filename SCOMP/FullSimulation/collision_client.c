@@ -5,7 +5,7 @@
 #include <arpa/inet.h>
 #include "collision_event.h"
 
-#define SERVER_IP "172.0.0.1"
+#define SERVER_IP "127.0.0.1"
 #define SERVER_PORT 12345
 
 
