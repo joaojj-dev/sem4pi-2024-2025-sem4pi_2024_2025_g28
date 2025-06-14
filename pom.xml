@@ -23,7 +23,8 @@
 		<module>TestingApp</module>
         <module>LPROG.figure.plugin</module>
 		<module>LPROG.proposal.plugin</module>
-	</modules>
+        <module>LPROG.show.plugin</module>
+    </modules>
 	<version>0.1.0</version>
 
 
