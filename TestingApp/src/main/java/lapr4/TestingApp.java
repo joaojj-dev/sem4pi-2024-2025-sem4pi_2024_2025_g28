@@ -7,25 +7,19 @@ import java.net.Socket;
 import java.time.LocalTime;
 import java.util.List;
 import com.google.gson.*;
-import eapli.framework.infrastructure.authz.application.AuthzRegistry;
-import eapli.framework.infrastructure.authz.domain.model.PlainTextEncoder;
 import eapli.framework.io.util.Console;
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.customermanagement.domain.VatNumber;
 import eapli.shodrone.customermanagement.repositories.CustomerRepository;
-import eapli.shodrone.figuremanagement.application.FigureService;
-import eapli.shodrone.figuremanagement.domain.Figure;
-import eapli.shodrone.figuremanagement.repositories.FigureRepository;
 import eapli.shodrone.showmanagement.domain.entities.ShowRequest;
 import eapli.shodrone.showmanagement.repositories.ShowRequestRepository;
 import persistence.PersistenceContext;
-import usermanagement.domain.ShodronePasswordPolicy;
 
 import java.lang.reflect.Type;
 import java.time.LocalDate;
 
 public class TestingApp {
-    private static final String SERVER_ADDRESS = "172.29.105.37";
+    private static final String SERVER_ADDRESS = "192.168.31.153";
     private static final int SERVER_PORT = 12345;
     private static final CustomerRepository customerRepository = PersistenceContext.repositories().customers();
     private static final ShowRequestRepository showRequestRepository = PersistenceContext.repositories().showRequests();
@@ -58,7 +52,6 @@ public class TestingApp {
                 int numDrones = request.numberDrones().numberDrones();
                 int time = request.duration().hour() * 60 + request.duration().minute();
                 out.writeUTF(String.valueOf(numDrones));
-                System.out.println(time);
                 out.writeUTF(String.valueOf(time));
 
                 String res = in.readUTF();

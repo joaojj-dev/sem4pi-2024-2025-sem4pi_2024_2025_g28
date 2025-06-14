@@ -232,8 +232,8 @@ public class ShodroneBootstrapper implements Action {
 				ShowRequest showRequest = new ShowRequest(
 						customer,
 						new eapli.shodrone.showmanagement.domain.valueObjects.Description("Show Request " + i),
-						new NumberDrones(5),
-						new Duration(0, 5),
+						new NumberDrones(10),
+						new Duration(0, 15 + i),
 						new Place("Place " + i),
 						new Time(i, 0),
 						ShowRequestStatus.PENDING
