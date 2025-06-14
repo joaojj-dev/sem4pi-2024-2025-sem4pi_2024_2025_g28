@@ -7,11 +7,13 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="figure" />
         <module name="LPROG.show.plugin" />
+        <module name="lprog-figure" />
         <module name="lprog-proposal" />
-        <module name="LPROG.drone.plugin" />
         <module name="LPROG.figure.plugin" />
         <module name="LPROG.proposal.plugin" />
+        <module name="lprog-show" />
       </profile>
       <profile name="Annotation profile for shodrone" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -20,6 +22,7 @@
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
         </processorPath>
+        <module name="TestingApp" />
         <module name="server" />
       </profile>
       <profile name="Annotation profile for CustomerApp" enabled="true">
@@ -41,16 +44,6 @@
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
         </processorPath>
         <module name="CustomerAppServer" />
-      </profile>
-      <profile name="Annotation profile for TestingApp" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar" />
-        </processorPath>
-        <module name="TestingApp" />
       </profile>
       <profile name="Annotation profile for shodrone.app.backoffice.console" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
