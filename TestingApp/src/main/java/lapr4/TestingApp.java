@@ -22,7 +22,7 @@ import java.lang.reflect.Type;
 import java.time.LocalDate;
 
 public class TestingApp {
-    private static final String SERVER_ADDRESS = "172.18.159.181";
+    private static final String SERVER_ADDRESS = "172.29.105.37";
     private static final int SERVER_PORT = 12345;
     private static final FigureService service = new FigureService();
     private static final FigureRepository figureRepository = PersistenceContext.repositories().figures();
@@ -32,28 +32,20 @@ public class TestingApp {
         try (Socket socket = new Socket(SERVER_ADDRESS, SERVER_PORT);
              DataInputStream in = new DataInputStream(socket.getInputStream());
              DataOutputStream out = new DataOutputStream(socket.getOutputStream());) {
+            out.writeUTF("Test Drones");
 
-            out.writeUTF("12345");
+            int numDrones = 4;
+            int time = 5;
+            out.writeUTF(String.valueOf(numDrones));
+            out.writeUTF(String.valueOf(time));
 
-            List<Figure> pubFigures = service.listAllPublicFigures();
+            String res = in.readUTF();
 
-            long id = Console.readLong("Choose Figure ID to test: ");
-
-            while (!figureRepository.containsOfIdentity(id)) {
-                id = Console.readLong("Invalid ID choose again: ");
+            if(res.equals("TEST SUCCESS")){
+                System.out.println("SIMULATION SUCCESSFUL");
+            } else if (res.equals("TEST FAIL")) {
+                System.out.println("SIMULATION FAILED");
             }
-
-            Figure figure = figureRepository.ofIdentity(id).get();
-
-            List<ShowRequest> toTest = showRequestRepository.findByCustomer(figure.customer());
-
-            for (ShowRequest request: toTest) {
-                int numDrones = request.numberDrones().numberDrones();
-                int time = request.time().hour() * 60 + request.time().minute();
-                out.write(numDrones);
-                out.write(time);
-            }
-
 
 
         } catch (IOException e) {
