@@ -26,6 +26,14 @@ public class Duration {
         return hours >= 0 && minutes >= 0 && minutes < 60;
     }
 
+    public int hour() {
+            return hours;
+    }
+
+    public int minute() {
+            return minutes;
+    }
+
     @Override
     public String toString() {
         return String.format("%02d:%02d", hours, minutes);

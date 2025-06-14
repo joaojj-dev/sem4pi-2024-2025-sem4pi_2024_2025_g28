@@ -10,6 +10,9 @@ import com.google.gson.*;
 import eapli.framework.infrastructure.authz.application.AuthzRegistry;
 import eapli.framework.infrastructure.authz.domain.model.PlainTextEncoder;
 import eapli.framework.io.util.Console;
+import eapli.shodrone.customermanagement.domain.Customer;
+import eapli.shodrone.customermanagement.domain.VatNumber;
+import eapli.shodrone.customermanagement.repositories.CustomerRepository;
 import eapli.shodrone.figuremanagement.application.FigureService;
 import eapli.shodrone.figuremanagement.domain.Figure;
 import eapli.shodrone.figuremanagement.repositories.FigureRepository;
@@ -24,39 +27,38 @@ import java.time.LocalDate;
 public class TestingApp {
     private static final String SERVER_ADDRESS = "172.29.105.37";
     private static final int SERVER_PORT = 12345;
-    private static final FigureService service = new FigureService();
-    private static final FigureRepository figureRepository = PersistenceContext.repositories().figures();
+    private static final CustomerRepository customerRepository = PersistenceContext.repositories().customers();
     private static final ShowRequestRepository showRequestRepository = PersistenceContext.repositories().showRequests();
 
     public static void main(String[] args) {
         try (Socket socket = new Socket(SERVER_ADDRESS, SERVER_PORT);
              DataInputStream in = new DataInputStream(socket.getInputStream());
              DataOutputStream out = new DataOutputStream(socket.getOutputStream());) {
-            out.writeUTF("Test Drones");
-            String line = in.readUTF();
-            if(line.equals("Test Done")){
-                System.out.println("Complete");
+
+            List<Customer> customers = customerRepository.findAll();
+
+            for (Customer customer : customers) {
+                System.out.println(customer);
             }
 
-            List<Figure> pubFigures = service.listAllPublicFigures();
+            String vat = Console.readLine("Choose Vat Number of Customer to test Requests: ");
 
-            long id = Console.readLong("Choose Figure ID to test: ");
-
-            while (!figureRepository.containsOfIdentity(id)) {
-                id = Console.readLong("Invalid ID choose again: ");
+            while (!customerRepository.containsOfIdentity(new VatNumber(vat))) {
+                vat = Console.readLine("Invalid Vat Number choose again: ");
             }
 
-            Figure figure = figureRepository.ofIdentity(id).get();
+            Customer customer = customerRepository.ofIdentity(new VatNumber(vat)).get();
 
-            List<ShowRequest> toTest = showRequestRepository.findByCustomer(figure.customer());
-
-            out.writeUTF("Test Drones");
+            List<ShowRequest> toTest = showRequestRepository.findByCustomer(customer);
 
             boolean passed = true;
             for (ShowRequest request: toTest) {
+                System.out.println(request);
+                out.writeUTF("Test Drone");
                 int numDrones = request.numberDrones().numberDrones();
-                int time = request.time().hour() * 60 + request.time().minute();
+                int time = request.duration().hour() * 60 + request.duration().minute();
                 out.writeUTF(String.valueOf(numDrones));
+                System.out.println(time);
                 out.writeUTF(String.valueOf(time));
 
                 String res = in.readUTF();

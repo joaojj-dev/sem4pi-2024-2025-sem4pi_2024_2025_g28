@@ -26,7 +26,7 @@ public class BackOfficeServerSocket {
                 try {
                     line = in.readUTF();
 
-                    if (line.equals("Test Drones")) {
+                    if (line.equals("Test Drone")) {
                         System.out.println("Testing");
 
                         StringBuilder sb = new StringBuilder();

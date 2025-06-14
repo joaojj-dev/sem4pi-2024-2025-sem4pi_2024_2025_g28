@@ -232,10 +232,10 @@ public class ShodroneBootstrapper implements Action {
 				ShowRequest showRequest = new ShowRequest(
 						customer,
 						new eapli.shodrone.showmanagement.domain.valueObjects.Description("Show Request " + i),
-						new NumberDrones(20),
-						new Duration(1, 0),
+						new NumberDrones(5),
+						new Duration(0, 5),
 						new Place("Place " + i),
-						new Time(14 + i, 0),
+						new Time(i, 0),
 						ShowRequestStatus.PENDING
 				);
 				PersistenceContext.repositories().showRequests().save(showRequest);
