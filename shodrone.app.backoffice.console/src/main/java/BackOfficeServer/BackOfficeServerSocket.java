@@ -65,10 +65,21 @@ public class BackOfficeServerSocket {
                         writer.flush();
                         System.out.println("Col");
 
-                        BufferedReader br = new BufferedReader(new InputStreamReader(process.getInputStream()));
-                        while (process.isAlive()) {
-                            System.out.println(br.readLine());
-                        }
+                        Thread t = new Thread(() -> {
+                            try (BufferedReader br = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+                                String output;
+                                while ((output = br.readLine()) != null) {
+                                    System.out.println(output);
+                                }
+                            } catch (IOException e) {
+                                e.printStackTrace();
+                            }
+                        });
+                        t.start();
+
+                        process.waitFor();
+
+                        t.join();
 
                         if (process.exitValue() == 0) {
                             out.writeUTF("TEST SUCCESS");
@@ -85,6 +96,8 @@ public class BackOfficeServerSocket {
                 } catch (EOFException e) {
                     System.out.println("Cliente desconectado.");
                     break;
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
             }
         } catch (IOException e) {
