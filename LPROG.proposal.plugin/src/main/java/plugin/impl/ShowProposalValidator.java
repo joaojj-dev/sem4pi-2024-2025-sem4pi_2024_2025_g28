@@ -22,27 +22,24 @@ public class ShowProposalValidator {
             throw new IllegalArgumentException("Address cannot be empty");
         }
 
-        // Verifica nome da rua (tudo antes do primeiro dígito do código postal)
-        String street = address.replaceAll("\\d{4}-\\d{3}.*", "").trim();
-        if (street.isEmpty()) {
-            throw new IllegalArgumentException("Street name in address cannot be empty");
-        }
-
-        // Procura linha do código postal
-        String[] lines = address.split("\\r?\\n");
-        String zipLine = null;
-        for (String line : lines) {
-            if (line.trim().startsWith("Zip Code:")) {
-                zipLine = line.trim();
+        String[] addressParts = address.trim().split(" ");
+        String postalCode = null;
+        for (String part : addressParts) {
+            if (part.matches("\\d{4}-\\d{3}")) {
+                postalCode = part;
                 break;
             }
         }
-        if (zipLine == null) {
-            throw new IllegalArgumentException("Postal code line missing in address");
+        if (postalCode == null) {
+            throw new IllegalArgumentException("Postal code missing in address");
         }
-        String postalCode = zipLine.replace("Zip Code:", "").replace("'", "").trim();
         if (!postalCode.matches("\\d{4}-\\d{3}")) {
             throw new IllegalArgumentException("Postal code must follow the format DDDD-DDD");
+        }
+
+        String street = address.replace(postalCode, "").trim();
+        if (street.isEmpty()) {
+            throw new IllegalArgumentException("Street name in address cannot be empty");
         }
 
         // [proposal number] e [show proposal number]
@@ -114,8 +111,13 @@ public class ShowProposalValidator {
 
         // [quantity]
         String quantity = data.get("[quantity]");
-        if (!isValidPositiveNumber(quantity)) {
+        if (quantity == null || quantity.trim().isEmpty()) {
             throw new IllegalArgumentException("Quantity must be a positive number and not zero");
+        }
+        for (String q : quantity.split("\\r?\\n")) {
+            if (!isValidPositiveNumber(q)) {
+                throw new IllegalArgumentException("Quantity must be a positive number and not zero");
+            }
         }
 
         // [position in show]

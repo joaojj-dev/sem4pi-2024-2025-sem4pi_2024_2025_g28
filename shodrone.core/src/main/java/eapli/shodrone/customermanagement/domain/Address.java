@@ -54,9 +54,7 @@ public class Address implements ValueObject, Serializable {
     }
 
     public String toString() {
-        return "Address:" +
-                "\n  Street: '" + street + '\'' +
-                "\n  Zip Code: '" + zipCode + '\'';
+        return street + " " + zipCode;
     }
 
 }

@@ -53,7 +53,7 @@ signature:
 CRM_MANAGER_PLACEHOLDER NEWLINE 'CRM Manager' NEWLINE;
 
 pageBreak:
-PAGE_BREAK_PLACEHOLDER NEWLINE;
+NEWLINE;
 
 
 
@@ -69,12 +69,12 @@ figureListPT;
 droneListPT:
 '#Lista de drones utilizados' NEWLINE
 MODEL_PLACEHOLDER ' – ' QUANTITY_PLACEHOLDER ' unidades.' NEWLINE
-DOTS NEWLINE NEWLINE;
+NEWLINE NEWLINE;
 
 figureListPT:
 '#Lista de figuras' NEWLINE
 POSITION_IN_SHOW_PLACEHOLDER ' – ' FIGURE_NAME_PLACEHOLDER NEWLINE
-DOTS NEWLINE*;
+NEWLINE*;
 
 
 attachmentEN:
@@ -89,12 +89,12 @@ figureListEN;
 droneListEN:
 '#List of used drones' NEWLINE
 MODEL_PLACEHOLDER ' – ' QUANTITY_PLACEHOLDER ' units.' NEWLINE
-DOTS NEWLINE NEWLINE;
+NEWLINE NEWLINE;
 
 figureListEN:
 '#List of figures' NEWLINE
 POSITION_IN_SHOW_PLACEHOLDER ' – ' FIGURE_NAME_PLACEHOLDER NEWLINE
-DOTS NEWLINE*;
+NEWLINE*;
 
 /*
 * Lexer Rules
@@ -119,6 +119,5 @@ QUANTITY_PLACEHOLDER : '[' [Qq] 'uantity]';
 POSITION_IN_SHOW_PLACEHOLDER : '[' [Pp] 'osition ' [Ii] 'n ' [Ss] 'how]';
 FIGURE_NAME_PLACEHOLDER : '[' [Ff] 'igure ' [Nn] 'ame]';
 NEWLINE: ('\r'? ' '? '\n');
-DOTS: '...' (' ')*;
 TEXT : ~('[' | ']' | '\r' | '\n')+;
 COMMENT: '//' ~[\r\n]* -> skip;

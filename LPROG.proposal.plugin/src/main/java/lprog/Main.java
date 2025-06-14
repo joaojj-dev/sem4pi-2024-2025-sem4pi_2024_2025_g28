@@ -14,6 +14,7 @@ import plugin.PluginLoader;
 import plugin.impl.ProposalTemplateFillVisitor;
 import plugin.impl.ProposalTemplatePlugin;
 import plugin.impl.ShowProposalValidator;
+import plugin.impl.ShowProposalDocPlugin;
 
 import eapli.shodrone.customermanagement.domain.Customer;
 import eapli.shodrone.showmanagement.domain.entities.ShowProposal;
@@ -32,14 +33,12 @@ public class Main {
 
             Path resourcesPath = Paths.get("shodrone.core/src/main/proposalTemplates");
 
-            // Buscar nomes registados na BD
             ProposalTemplateRepository templateRepo = PersistenceContext.repositories().proposalTemplates();
             Set<String> nomesBD = new HashSet<>();
             for (ProposalTemplate t : templateRepo.findAll()) {
                 nomesBD.add(t.content());
             }
 
-            // Listar apenas ficheiros .txt, sem "showgen" e registados na BD
             List<String> files = Files.list(resourcesPath)
                     .filter(Files::isRegularFile)
                     .map(path -> path.getFileName().toString())
@@ -72,7 +71,6 @@ public class Main {
             String inputFile = resourcesPath.resolve(selectedFile).toString();
             String program = Files.readString(Paths.get(inputFile));
 
-            // Validação do template com a gramática
             ProposalPlugin plugin = loader.getPluginByLanguage("ProposalTemplate");
             if (plugin == null) {
                 System.out.println("Plugin for the language “ProposalTemplate” not found.");
@@ -83,7 +81,6 @@ public class Main {
                 return;
             }
 
-            // --- Obter clientes do core ---
             List<Customer> customers = buscarClientesDaBaseDeDados();
             if (customers.isEmpty()) {
                 System.out.println("No customers registered.");
@@ -120,10 +117,8 @@ public class Main {
             }
             ShowProposal show = shows.get(showIdx);
 
-            // --- Preencher mapa de placeholders com dados do show ---
             Map<String, String> data = preencherMapaComDadosDoShow(show);
 
-            // Validação dos dados
             try {
                 ShowProposalValidator.validate(data);
             } catch (Exception e) {
@@ -148,13 +143,25 @@ public class Main {
             ProposalTemplateFillVisitor fillVisitor = new ProposalTemplateFillVisitor(data);
             StringBuilder filledDoc = fillVisitor.visit(tree);
 
-            // Guardar o ficheiro gerado com _showgen<ID>
             String baseName = selectedFile.endsWith(".txt")
                     ? selectedFile.substring(0, selectedFile.length() - 4)
                     : selectedFile;
             String outputFile = resourcesPath.resolve(baseName + "_showgen" + show.id() + ".txt").toString();
             Files.writeString(Paths.get(outputFile), filledDoc.toString());
             System.out.println("Show Proposal document generated in: " + outputFile);
+
+            loader.registerPlugin(new ShowProposalDocPlugin());
+            ProposalPlugin docPlugin = loader.getPluginByLanguage("ShowProposalDoc");
+            String outputContent = Files.readString(Paths.get(outputFile));
+            if (docPlugin != null) {
+                if (docPlugin.validateProgram(outputContent)) {
+                    System.out.println("NOTIFICATION: The file generated is valid according to grammar ShowProposalDoc.");
+                } else {
+                    System.err.println("Error: The generated file is NOT valid according to the ShowProposalDoc grammar.");
+                }
+            } else {
+                System.err.println("Plugin ShowProposalDoc not found.");
+            }
 
         } catch (Exception e) {
             System.err.println("Unexpected error: " + e.getMessage());
@@ -170,7 +177,6 @@ public class Main {
     private static List<ShowProposal> buscarShowProposalsDoCliente(Customer cliente) {
         ShowProposalRepository showProposalRepository = PersistenceContext.repositories().showProposals();
         List<ShowProposal> shows = (List<ShowProposal>) showProposalRepository.findAll();
-        // Filtra só os shows do customer selecionado
         String vat = cliente.vatNumber().toString();
         List<ShowProposal> filtered = new ArrayList<>();
         for (ShowProposal show : shows) {
@@ -197,19 +203,19 @@ public class Main {
         data.put("[time of the event]", show.time().toString());
         data.put("[duration]", String.valueOf(show.showRequest().duration()));
 
-        // Agrupar drones por modelo
         Map<String, Integer> modeloQtd = new LinkedHashMap<>();
         for (Drone drone : show.drones()) {
             String nomeModelo = drone.droneModel().ModelName().toString();
             modeloQtd.put(nomeModelo, modeloQtd.getOrDefault(nomeModelo, 0) + 1);
         }
-        // Preencher modelos (todos)
-        StringBuilder modelos = new StringBuilder();
+        List<String> modelosList = new ArrayList<>();
+        List<String> quantidadesList = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : modeloQtd.entrySet()) {
-            modelos.append(entry.getKey()).append(" – ").append(entry.getValue()).append(" unidades.\n");
+            modelosList.add(entry.getKey());
+            quantidadesList.add(String.valueOf(entry.getValue()));
         }
-        data.put("[model]", modelos.toString().trim());
-        data.put("[quantity]", String.valueOf(show.drones().size()));
+        data.put("[model]", String.join("\n", modelosList));
+        data.put("[quantity]", String.join("\n", quantidadesList));
 
         StringBuilder posicoes = new StringBuilder();
         StringBuilder descricoes = new StringBuilder();
