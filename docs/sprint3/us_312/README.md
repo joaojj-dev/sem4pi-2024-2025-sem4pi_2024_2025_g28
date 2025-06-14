@@ -5,7 +5,7 @@
 
 # 1. Requirements
 
-US348 Add figures to a proposal - As a CRM Collaborator, I want to add one of the available figures to a show proposal.
+US312 Add figures to a proposal - As a CRM Collaborator, I want to add one of the available figures to a show proposal.
 
 
 # 2. Analysis
