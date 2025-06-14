@@ -12,11 +12,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-public class ProposalTemplateService {
+public class ConfigureTemplateService {
     private static final String TEMPLATE_FOLDER = "shodrone.core/src/main/proposalTemplates";
     private final ProposalTemplateRepository repository;
 
-    public ProposalTemplateService(ProposalTemplateRepository repository) {
+    public ConfigureTemplateService(ProposalTemplateRepository repository) {
         this.repository = repository;
     }
 
@@ -41,9 +41,9 @@ public class ProposalTemplateService {
                 .anyMatch(template -> template.content().equals(fileName));
     }
 
-    public List<String> listarTemplatesDisponiveisParaRegisto() {
+    public List<String> listAvailableTemplatesForRegistration() {
         Path templatesPath = Paths.get(TEMPLATE_FOLDER);
-        Set<String> nomesBD = StreamSupport.stream(repository.findAll().spliterator(), false)
+        Set<String> fnamesBD = StreamSupport.stream(repository.findAll().spliterator(), false)
                 .map(ProposalTemplate::content)
                 .collect(Collectors.toSet());
         try {
@@ -54,7 +54,7 @@ public class ProposalTemplateService {
                     .filter(nome -> !nome.contains("showgen"))
                     .collect(Collectors.toList());
         } catch (Exception e) {
-            throw new RuntimeException("Erro ao listar templates disponíveis para registo", e);
+            throw new RuntimeException("Error listing available templates for registration", e);
         }
     }
 }

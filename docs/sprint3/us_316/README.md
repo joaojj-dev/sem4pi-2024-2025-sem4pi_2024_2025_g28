@@ -85,6 +85,22 @@ class ProposalTemplateTest {
 
 ### Acceptance Tests
 
-<!--![Acceptance Test](acctest1.png) (...)-->
+![Acceptance Test](acctest1.png)
+
+<br>
+
+![Acceptance Test](acctest2.png)
 
 # 4. Patterns Adopted
+
+|     Design Pattern     | Where It Was Applied                                       | Benefits                                                                   |
+|:----------------------:|:-----------------------------------------------------------|:---------------------------------------------------------------------------|
+|  **Factory Pattern**   | `JpaRepositoryFactory`                                     | Centralized creation of repositories; facilitates testing and substitution |
+| **Repository Pattern** | `CustomerRepository`                                       | Abstracts data access; promotes decoupling and reuse                       |
+|  **Command (Action)**  | `SendShowProposalAction`                                   | Encapsulates UI actions as reusable objects                                |
+| **Information Expert** | `Customer`                                                 | Responsible for data and logic related to the proposal template            |
+|      **Service**       | `SendShowProposalService`                                  | Centralises business logic, separating it from the Controller and the UI   |
+|     **Controller**     | `SendShowProposalController`                               | Coordinates the flow of the use case                                       |
+|    **Low Coupling**    | Separation between UI, Controller, Domain, and Persistence | Facilitates maintenance, testing, and system evolution                     |
+|   **High Cohesion**    | Each class has well-defined responsibilities               | Improves readability and maintainability                                   |
+|    **Indirection**     | `JpaRepositoryFactory`, `PersistenceContext`               | Avoids direct coupling; facilitates replacement of implementations         |

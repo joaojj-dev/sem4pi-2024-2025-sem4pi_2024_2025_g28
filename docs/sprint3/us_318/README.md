@@ -126,11 +126,8 @@ class ProposalTemplateTest {
 |  **Command (Action)**  | `ConfigureTemplateAction`                                  | Encapsulates UI actions as reusable objects                                |
 | **Information Expert** | `ProposalTemplate`                                         | Responsible for data and logic related to the proposal template            |
 |      **Creator**       | `ConfigureTemplateController`                              | Controls creation of the `ProposalTemplate` object                         |
+|      **Service**       | `ConfigureTemplateService`                                 | Centralises business logic, separating it from the Controller and the UI   |
 |     **Controller**     | `ConfigureTemplateController`                              | Coordinates the flow of the use case                                       |
 |    **Low Coupling**    | Separation between UI, Controller, Domain, and Persistence | Facilitates maintenance, testing, and system evolution                     |
 |   **High Cohesion**    | Each class has well-defined responsibilities               | Improves readability and maintainability                                   |
 |    **Indirection**     | `JpaRepositoryFactory`, `PersistenceContext`               | Avoids direct coupling; facilitates replacement of implementations         |
-
-## Sources from EAPLI Moodle:
-![Source 1](https://www.oodesign.com/observer-pattern.html)
-![Source 2](https://personal.utdallas.edu/~chung/SP/applying-uml-and-patterns.pdf)

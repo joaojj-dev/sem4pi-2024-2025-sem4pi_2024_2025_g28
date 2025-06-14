@@ -2,9 +2,9 @@ package eapli.shodrone.showmanagement.application;
 
 public class ConfigureTemplateController {
 
-    private final ProposalTemplateService service;
+    private final ConfigureTemplateService service;
 
-    public ConfigureTemplateController(ProposalTemplateService service) {
+    public ConfigureTemplateController(ConfigureTemplateService service) {
         this.service = service;
     }
 

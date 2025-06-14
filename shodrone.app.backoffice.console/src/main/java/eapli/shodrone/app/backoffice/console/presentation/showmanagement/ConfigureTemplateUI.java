@@ -3,18 +3,17 @@ package eapli.shodrone.app.backoffice.console.presentation.showmanagement;
 import eapli.framework.presentation.console.AbstractUI;
 import eapli.framework.io.util.Console;
 import eapli.shodrone.showmanagement.application.ConfigureTemplateController;
-import eapli.shodrone.showmanagement.application.ProposalTemplateService;
+import eapli.shodrone.showmanagement.application.ConfigureTemplateService;
 import eapli.shodrone.showmanagement.repositories.ProposalTemplateRepository;
 
-import java.io.File;
 import java.util.List;
 
 public class ConfigureTemplateUI extends AbstractUI {
 
-    private final ProposalTemplateService service;
+    private final ConfigureTemplateService service;
 
     public ConfigureTemplateUI(ProposalTemplateRepository repository) {
-        this.service = new ProposalTemplateService(repository);
+        this.service = new ConfigureTemplateService(repository);
     }
 
     @Override
@@ -25,7 +24,7 @@ public class ConfigureTemplateUI extends AbstractUI {
 
     private void insertTemplate() {
         try {
-            List<String> availableTemplates = service.listarTemplatesDisponiveisParaRegisto();
+            List<String> availableTemplates = service.listAvailableTemplatesForRegistration();
 
             if (availableTemplates.isEmpty()) {
                 System.out.println("No templates available to register.");
