@@ -33,18 +33,46 @@ public class TestingApp {
              DataInputStream in = new DataInputStream(socket.getInputStream());
              DataOutputStream out = new DataOutputStream(socket.getOutputStream());) {
             out.writeUTF("Test Drones");
+            String line = in.readUTF();
+            if(line.equals("Test Done")){
+                System.out.println("Complete");
+            }
 
-            int numDrones = 4;
-            int time = 5;
-            out.writeUTF(String.valueOf(numDrones));
-            out.writeUTF(String.valueOf(time));
+            List<Figure> pubFigures = service.listAllPublicFigures();
 
-            String res = in.readUTF();
+            long id = Console.readLong("Choose Figure ID to test: ");
 
-            if(res.equals("TEST SUCCESS")){
-                System.out.println("SIMULATION SUCCESSFUL");
-            } else if (res.equals("TEST FAIL")) {
-                System.out.println("SIMULATION FAILED");
+            while (!figureRepository.containsOfIdentity(id)) {
+                id = Console.readLong("Invalid ID choose again: ");
+            }
+
+            Figure figure = figureRepository.ofIdentity(id).get();
+
+            List<ShowRequest> toTest = showRequestRepository.findByCustomer(figure.customer());
+
+            out.writeUTF("Test Drones");
+
+            boolean passed = true;
+            for (ShowRequest request: toTest) {
+                int numDrones = request.numberDrones().numberDrones();
+                int time = request.time().hour() * 60 + request.time().minute();
+                out.writeUTF(String.valueOf(numDrones));
+                out.writeUTF(String.valueOf(time));
+
+                String res = in.readUTF();
+
+                if(res.equals("TEST SUCCESS")){
+                    System.out.println("SIMULATION SUCCESSFUL");
+                } else if (res.equals("TEST FAIL")) {
+                    passed = false;
+                    System.out.println("SIMULATION FAILED");
+                }
+            }
+
+            if(passed){
+                System.out.println("ALL TESTS PASSED");
+            } else {
+                System.out.println("ALL TESTS FAILED");
             }
 
 
