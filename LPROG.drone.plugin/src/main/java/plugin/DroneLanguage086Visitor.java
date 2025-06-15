@@ -128,7 +128,7 @@ public class DroneLanguage086Visitor extends DroneLanguage086BaseVisitor<Object>
         return value.toString();
     }
 
-    public Map<String, Object> getVariables() {
+    public Map<String, Object> Objects() {
         return variables;
     }
 

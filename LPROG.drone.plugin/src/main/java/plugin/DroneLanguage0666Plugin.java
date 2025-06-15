@@ -28,7 +28,7 @@ public class DroneLanguage0666Plugin {
             DroneLanguage0666Visitor visitor = new DroneLanguage0666Visitor();
             visitor.visit(tree);
 
-            System.out.println(visitor.Objects());
+            //System.out.println(visitor.Objects());
 
             return visitor.isValid();
 

@@ -29,6 +29,7 @@ public class DroneLanguage0666Visitor extends DroneLanguage0666BaseVisitor<Objec
     public Object visitVariableDeclaration(DroneLanguage0666Parser.VariableDeclarationContext ctx) {
         String name = ctx.ID().getText();
         Object value = visit(ctx.expression());
+        System.out.println("Declared variable: " + name + " = " + formatValue(value));
         variables.put(name, value);
         return null;
     }
@@ -95,6 +96,7 @@ public class DroneLanguage0666Visitor extends DroneLanguage0666BaseVisitor<Objec
 
     @Override
     public Object visitInstructionsSection(DroneLanguage0666Parser.InstructionsSectionContext ctx) {
+        System.out.println("instruction: " + ctx.getText());
         return super.visitInstructionsSection(ctx);
     }
 
@@ -110,5 +112,19 @@ public class DroneLanguage0666Visitor extends DroneLanguage0666BaseVisitor<Objec
 
     public boolean isValid(){
         return validProgram;
+    }
+
+    private String formatValue(Object value) {
+        if (value instanceof double[]) {
+            return Arrays.toString((double[]) value);
+        } else if (value instanceof double[][]) {
+            StringBuilder sb = new StringBuilder("[");
+            for (double[] vec : (double[][]) value) {
+                sb.append(Arrays.toString(vec)).append(", ");
+            }
+            if (sb.length() > 1) sb.setLength(sb.length() - 2);
+            return sb.append("]").toString();
+        }
+        return value.toString();
     }
 }

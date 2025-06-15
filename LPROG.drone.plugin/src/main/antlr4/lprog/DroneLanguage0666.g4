@@ -1,6 +1,6 @@
 grammar DroneLanguage0666;
 
-program: header variablesSection* instructionsSection*;
+program: header (variablesSection | instructionsSection)*;
 
 header: 'DroneTwo' 'programming' 'language' 'version' versionNumber;
 
@@ -53,14 +53,15 @@ floatExpr
 instructionsSection: instruction+;
 
 instruction
-    : 'takeOff' '(' floatExpr | ID ',' floatExpr | ID ')' ';'
-    | 'land' '(' floatExpr | ID')' ';'
-    | 'move' '(' (vectorExpr | ID | arrayExpr) ',' floatExpr (',' floatExpr)? ')' ';'
-    | 'movePath' '(' (arrayExpr | ID) ',' floatExpr | ID ')' ';'
-    | 'hoover' '(' floatExpr | ID ')' ';'
-    | 'lightsOn' '(' ')' ';'
+    : 'takeOff' '(' (floatExpr | ID) ',' (floatExpr | ID) ')' ';'
+    | 'land' '(' (floatExpr | ID)')' ';'
+    | 'move' '(' (vectorExpr | ID | arrayExpr) ',' (floatExpr | ID) (',' (floatExpr | ID))? ')' ';'
+    | 'moveCircle' '(' (arrayExpr | ID) ',' (floatExpr | ID) ',' (floatExpr | ID)')'
+    | 'movePath' '(' (arrayExpr | ID) ',' (floatExpr | ID) ')' ';'
+    | 'hoover' '(' (floatExpr | ID) ')' ';'
+    | 'lightsOn' '(' (COLOR)? ')' ';'
     | 'lightsOff' '(' ')' ';'
-    | 'blink' '(' floatExpr ')' ';'
+    | 'blink' '(' floatExpr | ID ')' ';'
     ;
 
 // TOKENS
@@ -77,6 +78,8 @@ MUL: '*';
 DIV: '/';
 ADD: '+';
 SUB: '-';
+
+COLOR: 'red' | 'green' | 'yellow';
 
 WS: [ \t\r\n]+ -> skip;
 COMMENT: '//' ~[\r\n]* -> skip;

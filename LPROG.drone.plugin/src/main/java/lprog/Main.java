@@ -2,6 +2,7 @@ package lprog;
 
 import plugin.DroneLanguage0666Plugin;
 import plugin.DroneLanguage086Plugin;
+import plugin.DroneLanguage086Visitor;
 import plugin.GrammarPlugin;
 
 import java.io.File;
@@ -18,6 +19,17 @@ public class Main {
         if (files == null || files.length == 0) {
             System.out.println("No files found in the folder.");
             return;
+        }
+
+        int choiceLang = -1;
+        while (choiceLang < 1 || choiceLang > 3) {
+            System.out.println("\nSelect one of languages below:\n1-DSL version 1.0.0\n2-DroneTwo programming language version 0.666\n3-DroneOne programming language version 0.86");
+
+            choiceLang = scanner.nextInt();
+
+            if (choiceLang < 1 || choiceLang > 3) {
+                System.out.println("Invalid choice. Please try again.");
+            }
         }
 
         int choice = -1;
@@ -38,8 +50,21 @@ public class Main {
         String selectedFilePath = files[choice - 1].getAbsolutePath();
         System.out.println("Selected file: " + selectedFilePath);
 
-        DroneLanguage0666Plugin pluginDSL = new DroneLanguage0666Plugin();
-        boolean isValid = pluginDSL.analyzeGrammar(selectedFilePath);
+        boolean isValid = switch (choiceLang) {
+            case 1 -> {
+                GrammarPlugin pluginDSL = new GrammarPlugin();
+                yield pluginDSL.analyzeGrammar(selectedFilePath);
+            }
+            case 2 -> {
+                DroneLanguage0666Plugin plugin666 = new DroneLanguage0666Plugin();
+                yield plugin666.analyzeGrammar(selectedFilePath);
+            }
+            case 3 -> {
+                DroneLanguage086Plugin plugin086 = new DroneLanguage086Plugin();
+                yield plugin086.analyzeGrammar(selectedFilePath);
+            }
+            default -> false;
+        };
 
 
         if (isValid) {

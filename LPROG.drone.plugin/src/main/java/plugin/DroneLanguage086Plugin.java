@@ -28,6 +28,8 @@ public class DroneLanguage086Plugin {
             DroneLanguage086Visitor visitor = new DroneLanguage086Visitor();
             visitor.visit(tree);
 
+            //System.out.println(visitor.Objects());
+
             return visitor.isValid();
 
         } catch (IOException e) {
