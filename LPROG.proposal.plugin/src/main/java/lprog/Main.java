@@ -117,7 +117,7 @@ public class Main {
             }
             ShowProposal show = shows.get(showIdx);
 
-            Map<String, String> data = preencherMapaComDadosDoShow(show);
+            Map<String, String> data = preencherMapaComDadosDoShow(show, program);
 
             try {
                 ShowProposalValidator.validate(data);
@@ -187,7 +187,7 @@ public class Main {
         return filtered;
     }
 
-    private static Map<String, String> preencherMapaComDadosDoShow(ShowProposal show) {
+    private static Map<String, String> preencherMapaComDadosDoShow(ShowProposal show, String program) {
         Map<String, String> data = new HashMap<>();
         data.put("[Company name]", show.showRequest().customer().name().toString());
         data.put("[Address with postal code and country]", show.showRequest().customer().address().toString());
@@ -195,7 +195,8 @@ public class Main {
         data.put("[proposal number]", show.id().toString());
         data.put("[date]", show.date().toString());
         data.put("[CRM Manager Name]", show.collaboratorName());
-        data.put("[valor do seguro]", String.valueOf(show.insurance()));
+        String insuranceKey = program.contains("[insurance amount]") ? "[insurance amount]" : "[valor do seguro]";
+        data.put(insuranceKey, String.valueOf(show.insurance()));
         data.put("[link to show's simulation video]", show.videoLink());
         data.put("[show proposal number]", show.id().toString());
         data.put("[GPS coordinates of the location]", show.showRequest().place().toString());

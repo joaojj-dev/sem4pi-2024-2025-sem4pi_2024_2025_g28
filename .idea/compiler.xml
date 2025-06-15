@@ -137,12 +137,6 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="app.bootstrap" target="1.5" />
-      <module name="backoffice.console" target="11" />
-      <module name="bootstrappers" target="1.5" />
-      <module name="core" target="1.5" />
-      <module name="exemplo.app.backoffice.console" target="11" />
-      <module name="exemplo.persistence.impl" target="11" />
       <module name="shodrone.app1" target="11" />
       <module name="shodrone.app2" target="11" />
     </bytecodeTargetLevel>

@@ -23,9 +23,8 @@ public class ProposalTemplateFillVisitor extends ProposalTemplateBaseVisitor<Str
         StringBuilder sb = new StringBuilder();
         sb.append(ctx.getStart().getText()).append(System.lineSeparator());
 
-        // MODEL_PLACEHOLDER child(2), separator child(3), QUANTITY_PLACEHOLDER child(4), suffix child(5)
-        String separator = ctx.getChild(3).getText();  // " – "
-        String suffix    = ctx.getChild(5).getText();  // " unidades."
+        String separator = ctx.getChild(3).getText();
+        String suffix    = ctx.getChild(5).getText();
 
         String[] modelos     = data.getOrDefault("[model]",    "").split("\\r?\\n");
         String[] quantidades = data.getOrDefault("[quantity]", "").split("\\r?\\n");
@@ -48,8 +47,8 @@ public class ProposalTemplateFillVisitor extends ProposalTemplateBaseVisitor<Str
         StringBuilder sb = new StringBuilder();
         sb.append(ctx.getStart().getText()).append(System.lineSeparator());
 
-        String separator = ctx.getChild(3).getText();  // " – "
-        String suffix = ctx.getChild(5).getText();  // " units."
+        String separator = ctx.getChild(3).getText();
+        String suffix = ctx.getChild(5).getText();
 
         String[] modelos = data.getOrDefault("[model]","").split("\\r?\\n");
         String[] quantidades = data.getOrDefault("[quantity]", "").split("\\r?\\n");
@@ -72,8 +71,7 @@ public class ProposalTemplateFillVisitor extends ProposalTemplateBaseVisitor<Str
         StringBuilder sb = new StringBuilder();
         sb.append(ctx.getStart().getText()).append(System.lineSeparator());
 
-        // child(2) = POSITION_IN_SHOW_PLACEHOLDER, child(3) = " – ", child(4) = FIGURE_NAME_PLACEHOLDER
-        String separator = ctx.getChild(3).getText();  // agora apanha corretamente " – "
+        String separator = ctx.getChild(3).getText();
 
         String[] posicoes = data.getOrDefault("[position in show]", "").split("\\r?\\n");
         String[] figuras  = data.getOrDefault("[figure name]",     "").split("\\r?\\n");
@@ -93,7 +91,7 @@ public class ProposalTemplateFillVisitor extends ProposalTemplateBaseVisitor<Str
         StringBuilder sb = new StringBuilder();
         sb.append(ctx.getStart().getText()).append(System.lineSeparator());
 
-        String separator = ctx.getChild(3).getText();  // " – "
+        String separator = ctx.getChild(3).getText();
 
         String[] posicoes = data.getOrDefault("[position in show]", "").split("\\r?\\n");
         String[] figuras  = data.getOrDefault("[figure name]",     "").split("\\r?\\n");

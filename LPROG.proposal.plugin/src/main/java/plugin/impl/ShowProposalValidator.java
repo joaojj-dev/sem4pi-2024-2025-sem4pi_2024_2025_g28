@@ -68,9 +68,12 @@ public class ShowProposalValidator {
             throw new IllegalArgumentException("CRM Manager Name cannot be empty");
         }
 
-        // [valor do seguro]
+        // [valor do seguro]/[insurance amount]
         String valorSeguro = data.get("[valor do seguro]");
-        if (valorSeguro != null) { // Só valida se existir no mapa
+        if (valorSeguro == null) {
+            valorSeguro = data.get("[insurance amount]");
+        }
+        if (valorSeguro != null) {
             try {
                 double valor = Double.parseDouble(valorSeguro);
                 if (valor <= 0) throw new IllegalArgumentException("Insurance value must be positive and non-zero");

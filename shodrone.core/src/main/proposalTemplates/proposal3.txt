@@ -1,37 +1,37 @@
-Dear,
-[Customer Representative Name]
+Exmas. Senhoras
 [Company name]
 [Address with postal code and country]
 [VAT Number]
 
-Reference [proposal number] / [date]
-Show Proposal
+Referência [proposal number] / [date]
+Proposta de Show
 
-[Company Name] is a VIP client and Shodrone is pleased to submit for your consideration a proposal for the execution of an aerial show with drones, as described below.
-Shodrone is a company that prioritizes safety, which is why it uses the most advanced AI technology to support the development of its shows, with all shows being previously and carefully tested/simulated with AI-Test© technology before being presented to the client. In the link [link to show video] there is a video with a simulation of the proposed show.
+A Shodrone tem o prazer de submeter à V/ apreciação uma proposta para execução de um show aéreo com drones, conforme descrição abaixo.
+A Shodrone é uma empresa que dá prioridade à segurança, pelo que usa a mais avançada tecnologia de IA para apoiar o desenvolvimento dos seus shows, sendo que todos os shows são prévia e cuidadosamente testados/simulados com a tecnologia AI-Test© antes de serem apresentados ao cliente. No link [link to show's simulation video] encontra-se um vídeo com a simulação do show proposto.
 
-With the application of AI-Test©, a Shodrone exclusive, we are confident in offering liability insurance in the amount of [insurance amount] for the show. Detailed show data is presented in the attachment.
+Com a aplicação do AI-Test©, um exclusivo da Shodrone, temos a confiança de oferecer um seguro de responsabilidade civil no valor de [valor do seguro]EUR para o show. Os dados detalhados do show são apresentados em anexo.
 
-Looking forward to hearing from you soon.
+Estando certos que seremos alvo da V/ preferência.
 
-Best regards,
+Subscrevemo-nos ao dispor.
+
+Melhores cumprimentos,
 
 [CRM Manager Name]
 CRM Manager
 
-[page break]
 
-Attachment – Show Details [show proposal number]
 
-Location – [GPS coordinates of the location]
-Date – [date of the event]
-Time – [time of the event]
-Duration – [duration] minutes
+Anexo – Detalhes do Show [show proposal number]
 
-#List of used drones
-[model] – [quantity] units.
-...
+Local de realização – [GPS coordinates of the location]
+Data – [date of the event]
+Hora – [time of the event]
+Duração – [duration] minutos
 
-#List of figures
+#Lista de drones utilizados
+[model] – [quantity] unidades.
+
+
+#Lista de figuras
 [position in show] – [figure name]
-...
