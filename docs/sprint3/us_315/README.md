@@ -1,4 +1,4 @@
-# US315 - Add video of simulaƟon to the proposal
+# US315 - Add video of simulation to the proposal
 =======================================
 
 # 1. Requirements

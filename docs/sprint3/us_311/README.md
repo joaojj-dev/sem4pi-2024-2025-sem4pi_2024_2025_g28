@@ -76,3 +76,19 @@ public void testRegisterShowProposalExceedingDroneLimitThrowsException() {
         new ShowProposal(date, time, ShowProposalStatus.PENDING, showRequest, drones, collaboratorName)
     );
 }
+```
+
+# Patterns Adopted
+
+| **Design Pattern**    | **Where It Was Applied**                       | **Benefits**                                                       |
+|-----------------------|-----------------------------------------------|---------------------------------------------------------------------|
+| **Service Layer**      | `RegisterShowProposalController`               | Centralizes application logic and business rules                   |
+| **Repository Pattern** | `ShowProposalRepository` and `DroneRepository` | Abstracts persistence of proposal and drone data                   |
+| **Factory Pattern**    | `JpaRepositoryFactory`                         | Controlled, decoupled creation of repository instances             |
+| **Command (Action)**   | `RegisterShowProposalUI`                       | Encapsulates UI actions as reusable objects                        |
+| **Information Expert** | `ShowProposal`                                 | Responsible for proposal-related logic and data                    |
+| **Creator**            | `RegisterShowProposalController`               | Controls creation/modification of `ShowProposal`                   |
+| **Controller**         | `RegisterShowProposalController`               | Coordinates the proposal registration process                      |
+| **Low Coupling**       | Separation between UI, Service, and Repositories | Facilitates maintenance and testing                                |
+| **High Cohesion**      | Each class has clear responsibility             | Reduces complexity and increases clarity                          |
+| **Indirection**        | `JpaRepositoryFactory` and intermediate services | Decouples components for greater flexibility                      |
