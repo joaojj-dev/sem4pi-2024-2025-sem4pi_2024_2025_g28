@@ -110,33 +110,22 @@ The User Stories were developed according to the table shown above. However, all
 
 *Tasks performed*:
 
-- Grammar DroneLanguage086.g4 supporting:
-    -Validation of drone commands (takeOff, land, move, movePath, hoover, lightsOn, lightsOff, blink).
-    -Validation of physical constraints (velocity, position, orientation).
-    -Grammar structured into blocks (header, variablesSection, instructionsSection).
-    -Explanatory comments in all grammar rules.
-    -Use of DroneLanguage086Listener to process the grammar and validate if the drone program is correct.
-    -Development of DroneLanguage086Plugin to integrate the grammar with the system, allowing the analysis 
-    of drone programs in the backoffice application whenever the user asks to register a new drone program.
+- DroneLanguage086Plugin and DroneLanguage0666Plugin:
+  -Utilizes the DroneLanguage086Lexer and DroneLanguage086Parser (or DroneLanguage0666Lexer and DroneLanguage0666Parser) to analyze the grammar.
+  -Validates commands such as takeOff, land, move, movePath, hoover, lightsOn, lightsOff, blink.
+  -Checks physical constraints like speed, position, and orientation.
+  -Modular structure with blocks for headers, variables, and instructions.
+  -Integrated into the system for drone program analysis in the backoffice
 
-- Grammar DroneLanguage0666.g4 supporting:
-    -Validation of drone commands (takeOff, land, move, moveCircle, movePath, hoover, lightsOn, lightsOff, blink).
-    -Validation of physical constraints (velocity, position, orientation).
-    -Grammar structured into blocks (header, variablesSection, instructionsSection).
-    -Explanatory comments in all grammar rules.
-    -Use of DroneLanguage0666Listener to process the grammar and validate if the drone program is correct.
-    -Development of DroneLanguage0666Plugin to integrate the grammar with the system, allowing the analysis of drone programs in 
-    the backoffice application whenever the user asks to register a new drone program.
+- GrammarPlugin:
+  -Utilizes the GrammarLexer and GrammarParser to analyze the grammar.
+  -Validates commands such as lightsOn, lightsOff, move, movePosition, rotate, pause.
+  -Checks physical constraints like position, speed, and distance.
+  -Validates geometric shapes such as lines, rectangles, circles, and circumferences.
+  -Modular structure with blocks for headers, declarations, pre-execution, execution, and post-execution.
+  -Integrated into the system for drone program analysis in the backoffice.
 
-- Grammar Grammar.g4 supporting:
-    -Validation of drone commands (lightsOn, lightsOff, move, movePosition, rotate, pause).
-    -Validation of physical constraints (position, speed, distance).
-    -Validation of geometric shapes (line, rectangle, circle, circumference).
-    -Grammar structured into blocks (header, declaration, beforeBlock, executionBlock, afterBlock).
-    -Explanatory comments in all grammar rules.
-    -Use of GrammarListener to process the grammar and validate if the drone program is correct.
-    -Development of GrammarPlugin to integrate the grammar with the system, allowing the analysis of drone programs in the 
-    backoffice application whenever the user asks to register a new drone program.
+
 
 ### ▸ US347 Proposal Generation
 
