@@ -96,6 +96,7 @@ public class MainMenu extends AbstractUI {
 	private static final int ADD_FIGURE_OPTION = 1;
 	//crm manager
 	private static final int DECOMMISSION_FIGURE_OPTION = 1;
+	private static final int CONFIGURE_TEMPLATE_OPTION = 1;
 
 	//FIGURE CATEGORY
 	private static final int ADD_FIGURE_CATEGORY = 1;
@@ -110,9 +111,8 @@ public class MainMenu extends AbstractUI {
 	// SHOW PROPOSAL
 	private static final int REGISTER_SHOW_PROPOSAL_OPTION = 1;
 	private static final int SEND_SHOW_PROPOSAL_OPTION = 2;
-	private static final int CONFIGURE_TEMPLATE_OPTION = 3;
-	private static final int ADD_VIDEO_TO_PROPOSAL_OPTION = 4;
-	private static final int ADD_FIGURE_TO_PROPOSAL_OPTION = 5;
+	private static final int ADD_VIDEO_TO_PROPOSAL_OPTION = 3;
+	private static final int ADD_FIGURE_TO_PROPOSAL_OPTION = 4;
 
 	//EDIT SHOW REQUEST
 
@@ -126,6 +126,7 @@ public class MainMenu extends AbstractUI {
 	private static final int SHOW_REQUEST_OPTION = 6;
 	private static final int DRONES_REQUEST_OPTION = 7;
 	private static final int SHOW_PROPOSAL_OPTION = 8;
+	private static final int PROPOSAL_TEMPLATE_OPTION = 9;
 
 
 	private static final String SEPARATOR_LABEL = "--------------";
@@ -202,6 +203,11 @@ public class MainMenu extends AbstractUI {
 			mainMenu.addSubMenu(FIGURE_OPTION, figuresCRMmanMenu);
 		}
 
+		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_MANAGER)) {
+			final var figuresCRMmanMenu = buildProposalTemplateMenuCRMMan();
+			mainMenu.addSubMenu(PROPOSAL_TEMPLATE_OPTION, figuresCRMmanMenu);
+		}
+
 		if (authz.isAuthenticatedUserAuthorizedTo(ShodroneRoles.CRM_COLLABORATOR)) {
 			final var categoryMenu = buildCategoryMenu();
 			mainMenu.addSubMenu(CATEGORY_OPTION, categoryMenu);
@@ -273,6 +279,13 @@ public class MainMenu extends AbstractUI {
 		return menu;
 	}
 
+	private Menu buildProposalTemplateMenuCRMMan() {
+		final var menu = new Menu("Proposal Templates >");
+		menu.addItem(CONFIGURE_TEMPLATE_OPTION, "Configure Proposal Template", new ConfigureTemplateAction());
+		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
+		return menu;
+	}
+
 	private Menu buildCategoryMenu() {
 		final var menu = new Menu("Categories >");
 
@@ -317,7 +330,6 @@ public class MainMenu extends AbstractUI {
 		final var menu = new Menu("Show Proposals >");
 		menu.addItem(REGISTER_SHOW_PROPOSAL_OPTION, "Register Show Proposal", new RegisterShowProposalAction());
 		menu.addItem(SEND_SHOW_PROPOSAL_OPTION, "Send Show Proposal", new SendShowProposalAction());
-		menu.addItem(CONFIGURE_TEMPLATE_OPTION, "Configure Proposal Template", new ConfigureTemplateAction());
 		menu.addItem(ADD_VIDEO_TO_PROPOSAL_OPTION, "Add Video to Proposal", new AddVideoToProposalAction());
 		menu.addItem(ADD_FIGURE_TO_PROPOSAL_OPTION, "Add Figure to Proposal", new AddFigureToShowProposalAction());
 		menu.addItem(EXIT_OPTION, RETURN_LABEL, Actions.SUCCESS);
