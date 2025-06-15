@@ -16,6 +16,7 @@ The members of the group:
 
 ![Distribution.png](Distribution.png)
 ![Distribution.png](Distribution2.png)
+![Distribution.png](Distribution3.png)
 
 ## Self Assessment
 
