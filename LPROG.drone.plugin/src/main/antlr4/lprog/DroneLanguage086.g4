@@ -1,33 +1,24 @@
 grammar DroneLanguage086;
 
-program: header typesSection variablesSection instructionsSection;
+program: header variablesSection* instructionsSection*;
 
 header: 'DroneOne' 'programming' 'language' 'version' versionNumber;
 
-versionNumber: NUMBER ('.' NUMBER)?;
-
-typesSection: 'Types' typeDescription+;
-
-typeDescription: TYPE_NAME '-' typeDefinition;
+versionNumber: NUMBER (('.' NUMBER)+)?;
 
 typeDefinition:
       simpleType
-    | vectorType
     | floatingPointType
     | integerType
     ;
 
-simpleType: 'floating' 'point' 'number' ('in' UNIT)?;
+simpleType: 'floating' 'point' 'number';
 
-vectorType: '(' 'x' ',' 'y' ',' 'z' ')' (',' 'so' 'that' 'x' ',' 'y' 'and' 'z' 'are' 'floating' 'point' 'numbers' 'in' UNIT)?;
+floatingPointType: 'floating' 'point' 'number';
 
-floatingPointType: 'floating' 'point' 'number' ('in' UNIT)?;
+integerType: 'integer' 'number';
 
-integerType: 'integer' 'number' ('in' UNIT)?;
-
-UNIT: 'm' | 'm/s' | 'rad/s' | 'ms';
-
-variablesSection: 'Variables' variableDeclaration+;
+variablesSection: variableDeclaration+;
 
 variableDeclaration: TYPE_NAME ID '=' expression ';';
 
@@ -42,7 +33,7 @@ expression
 
 vectorExpr: '(' floatExpr ',' floatExpr ',' floatExpr ')';
 
-arrayExpr: '(' '(' vectorExpr (',' vectorExpr)* ')' ')';
+arrayExpr: '(' vectorExpr (',' vectorExpr)* ')';
 
 floatExpr
     : NUMBER
@@ -51,16 +42,16 @@ floatExpr
     | ID
     ;
 
-// INSTRUCTIONS
+// INSTRUCTIONSwaypoints
 
-instructionsSection: 'Instructions' instruction+;
+instructionsSection: instruction+;
 
 instruction
-    : 'takeOff' '(' floatExpr ',' floatExpr ')' ';'
-    | 'land' '(' floatExpr ')' ';'
+    : 'takeOff' '(' floatExpr | ID ',' floatExpr | ID ')' ';'
+    | 'land' '(' floatExpr | ID')' ';'
     | 'move' '(' (vectorExpr | ID | arrayExpr) ',' floatExpr (',' floatExpr)? ')' ';'
-    | 'movePath' '(' arrayExpr ',' floatExpr ')' ';'
-    | 'hoover' '(' floatExpr ')' ';'
+    | 'movePath' '(' (arrayExpr | ID) ',' floatExpr | ID ')' ';'
+    | 'hoover' '(' floatExpr | ID ')' ';'
     | 'lightsOn' '(' ')' ';'
     | 'lightsOff' '(' ')' ';'
     | 'blink' '(' floatExpr ')' ';'

@@ -19,7 +19,7 @@ takeOff(hoverHeight, takeoffVelocity);
 hoover(waitTime);
 lightsOn();
 
-movePath(waypoints, cruiseVelocity);
+movePath(((0, 0, 5), (10, 0, 5), (10, 10, 10), (0, 10, 15)), cruiseVelocity);
 
 Vector spiral = (1, 1, 1) - (0, 0, 0);
 move(spiral, cruiseVelocity, 5000);

@@ -1,8 +1,8 @@
-grammar Grammar086;
+grammar DroneLanguage0666;
 
 program: header variablesSection* instructionsSection*;
 
-header: 'DroneOne' 'programming' 'language' 'version' versionNumber;
+header: 'DroneTwo' 'programming' 'language' 'version' versionNumber;
 
 versionNumber: NUMBER (('.' NUMBER)+)?;
 
@@ -14,20 +14,15 @@ value:
 
 typeDefinition:
       simpleType
-    | vectorType
     | floatingPointType
     | integerType
     ;
 
-simpleType: 'floating' 'point' 'number' ('in' UNIT)?;
+simpleType: 'floating' 'point' 'number';
 
-vectorType: '(' 'x' ',' 'y' ',' 'z' ')' (',' 'so' 'that' 'x' ',' 'y' 'and' 'z' 'are' 'floating' 'point' 'numbers' 'in' UNIT)?;
+floatingPointType: 'floating' 'point' 'number';
 
-floatingPointType: 'floating' 'point' 'number' ('in' UNIT)?;
-
-integerType: 'integer' 'number' ('in' UNIT)?;
-
-UNIT: 'm' | 'm/s' | 'rad/s' | 'ms';
+integerType: 'integer' 'number';
 
 variablesSection: variableDeclaration+;
 
@@ -53,16 +48,16 @@ floatExpr
     | ID
     ;
 
-// INSTRUCTIONS
+// INSTRUCTIONSwaypoints
 
 instructionsSection: instruction+;
 
 instruction
-    : 'takeOff' '(' floatExpr ',' floatExpr ')' ';'
-    | 'land' '(' floatExpr ')' ';'
+    : 'takeOff' '(' floatExpr | ID ',' floatExpr | ID ')' ';'
+    | 'land' '(' floatExpr | ID')' ';'
     | 'move' '(' (vectorExpr | ID | arrayExpr) ',' floatExpr (',' floatExpr)? ')' ';'
-    | 'movePath' '(' arrayExpr | ID ',' floatExpr | ID ')' ';'
-    | 'hoover' '(' floatExpr ')' ';'
+    | 'movePath' '(' (arrayExpr | ID) ',' floatExpr | ID ')' ';'
+    | 'hoover' '(' floatExpr | ID ')' ';'
     | 'lightsOn' '(' ')' ';'
     | 'lightsOff' '(' ')' ';'
     | 'blink' '(' floatExpr ')' ';'
@@ -70,7 +65,7 @@ instruction
 
 // TOKENS
 
-TYPE_NAME: 'Position' | 'Vector' | 'LinearVelocity' | 'AngularVelocity' | 'Distance' | 'Time';
+TYPE_NAME: 'Vector' | 'LinearVelocity' | 'AngularVelocity' | 'Distance' | 'Time' | 'Point';
 
 ID: [a-zA-Z_][a-zA-Z_0-9]*;
 

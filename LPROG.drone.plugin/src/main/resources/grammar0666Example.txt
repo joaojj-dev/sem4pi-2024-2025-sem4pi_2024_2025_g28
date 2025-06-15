@@ -1,0 +1,35 @@
+DroneTwo programming language version 0.666
+
+// Variable declarations
+Point takeoffPoint = (0, 0, 1.5);
+Point center = (5, 5, 5);
+Vector upDirection = (0, 0, 1);
+Vector moveDirection = (1, 0, 0) - (0, 0, 0);
+
+LinearVelocity liftSpeed = 1.5;
+LinearVelocity forwardSpeed = 3.0;
+AngularVelocity spinSpeed = PI / 8;
+
+Distance hoverHeight = 3.0;
+Time hoverTime = 4000; // 4 seconds
+
+Point pointsPath = ((0, 0, 2), (10, 0, 2), (10, 10, 2), (0, 10, 2));
+Point circleCenter = (0, 0, 2);
+Time circleDuration = 5000; // 5 seconds
+
+// Start flight routine
+takeOff(hoverHeight, liftSpeed);
+hoover(hoverTime);
+
+lightsOn(red);
+
+movePath(pointsPath, forwardSpeed);
+
+moveCircle(circleCenter, PI, spinSpeed); // Half circle around center
+
+move(moveDirection, forwardSpeed, 3000); // Move in a direction for 3s
+
+moveCircle(center, circleDuration, spinSpeed); // Full circle for duration
+
+lightsOff();
+land(2.0);

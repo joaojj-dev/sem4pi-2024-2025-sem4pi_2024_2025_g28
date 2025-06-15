@@ -1,5 +1,7 @@
 package lprog;
 
+import plugin.DroneLanguage0666Plugin;
+import plugin.DroneLanguage086Plugin;
 import plugin.GrammarPlugin;
 
 import java.io.File;
@@ -36,8 +38,9 @@ public class Main {
         String selectedFilePath = files[choice - 1].getAbsolutePath();
         System.out.println("Selected file: " + selectedFilePath);
 
-        GrammarPlugin pluginDSL = new GrammarPlugin();
+        DroneLanguage0666Plugin pluginDSL = new DroneLanguage0666Plugin();
         boolean isValid = pluginDSL.analyzeGrammar(selectedFilePath);
+
 
         if (isValid) {
             System.out.println("The file is valid.");
