@@ -1,0 +1,31 @@
+DroneOne programming language version 0.86
+// Variable declarations
+Position startPos = (0, 0, 0);
+Position hoverPos = (0, 0, 5);
+Vector up = (0, 0, 1);
+Vector forward = (1, 0, 0);
+LinearVelocity takeoffVelocity = 2.0;
+LinearVelocity cruiseVelocity = 5.0;
+AngularVelocity rotationSpeed = PI / 10;
+Time waitTime = 3000; // 3 seconds
+
+Position waypoints = ((0, 0, 5), (10, 0, 5), (10, 10, 10), (0, 10, 15));
+
+Distance hoverHeight = 5.0;
+
+// Start drone routine
+takeOff(hoverHeight, takeoffVelocity);
+
+hoover(waitTime);
+lightsOn();
+
+movePath(waypoints, cruiseVelocity);
+
+Vector spiral = (1, 1, 1) - (0, 0, 0);
+move(spiral, cruiseVelocity, 5000);
+
+blink(500);
+hoover(2000);
+
+lightsOff();
+land(1.5);
