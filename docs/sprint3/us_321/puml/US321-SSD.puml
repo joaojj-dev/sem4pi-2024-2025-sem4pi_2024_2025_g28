@@ -1,0 +1,29 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US321 - As a Drone Tech, I want to add a maintenance type
+
+autonumber
+
+actor "Drone Tech" as DTEC
+
+participant ":System" as System
+
+activate DTEC
+
+    DTEC -> System : asks to create a maintenance type
+    activate System
+
+        System --> DTEC : asks for description
+
+        DTEC -> System : gives Description
+
+        System -> System : creates and saves maintenance type
+
+        System -> DTEC : shows success message
+    deactivate System
+
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US322 - As a Drone Tech, I want to list all maintenance types in the system.
+
+autonumber
+
+actor "DroneTech" as DTEC
+participant "«presentation»\nEditMaintenanceTypeUI" as UI
+participant "«application»\nListMaintenanceTypeService" as Service
+participant "«application»\nMaintenanceTypeRepository" as Repo
+
+activate DTEC
+
+    DTEC -> UI : asks to list maintenance types
+    activate UI
+
+    UI -> Service : asks for list of maintenance types
+    activate Service
+
+    Service -> Repo : asks for maintenanceTypeList
+
+    activate Repo
+
+    Repo --> Service : maintenanceTypeList
+
+    deactivate Repo
+
+    Service --> UI : maintenanceTypeList
+    deactivate Service
+
+    UI --> DTEC : shows a list of maintenance types
+    deactivate UI
+
+deactivate DTEC
+
+@enduml

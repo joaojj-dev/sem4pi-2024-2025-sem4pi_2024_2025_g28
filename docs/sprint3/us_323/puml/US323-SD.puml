@@ -1,0 +1,82 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US323 - As a Drone Tech, I want to edit an exisƟng maintenance type
+
+autonumber
+
+actor "DroneTech" as DTEC
+participant "«presentation»\nEditMaintenanceTypeUI" as UI
+participant "«application»\nEditMaintenanceTypeController" as CTRL
+participant "«application»\nListMaintenanceTypeService" as Service
+participant "«application»\nMaintenanceTypeRepository" as Repo
+participant "«application»\nMaintenanceType" as MTYPE
+
+activate DTEC
+
+    DTEC -> UI : asks to edit maintenance type
+    activate UI
+
+    UI -> Service : asks for list of maintenance types
+
+    Service -> Repo : asks for maintenanceTypeList
+
+    Repo --> Service : maintenanceTypeList
+
+    Service --> UI : maintenanceTypeList
+
+    UI --> DTEC : shows a list of maintenance types and requests to select one
+    deactivate UI
+
+    DTEC -> UI : selects maintenance type
+    activate UI
+
+    UI -> Service : ExistsMaintenanceType(id)
+    activate Service
+
+    Service -> Repo : existsById(id)
+    activate Repo
+    Repo --> Service : boolean
+    deactivate Repo
+    Service --> UI : boolean
+    deactivate Service
+
+    UI -> MTYPE: isEditable()
+    MTYPE --> UI: boolean
+
+
+    alt "Maintenance type exists and is editable"
+        UI -> DTEC : asks for new description
+        activate CTRL
+
+        DTEC --> UI : gives new description
+
+        UI -> CTRL : editMaintenanceType(id, description)
+
+        CTRL -> Repo : ExistsMaintenanceType(id)
+
+        Repo --> CTRL : maintenance type
+
+        CTRL -> MTYPE : Edit(description)
+        MTYPE --> CTRL : void
+
+        CTRL -> Repo : save(maintenance type)
+
+        Repo --> CTRL : maintenance type
+
+        deactivate CTRL
+
+        CTRL --> UI : maintenance type
+
+        UI --> DTEC : shows success message
+    else "Maintenance type does not exist or is not editable"
+        UI --> DTEC : asks for new id
+
+    end
+    deactivate UI
+
+deactivate DTEC
+
+@enduml

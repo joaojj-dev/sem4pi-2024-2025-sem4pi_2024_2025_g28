@@ -1,0 +1,36 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US323 - As a Drone Tech, I want to edit an exisƟng maintenance type
+
+autonumber
+
+actor "Drone Tech" as DTEC
+
+participant ":System" as System
+
+activate DTEC
+
+    DTEC -> System : asks to edit a maintenance type
+    activate System
+
+        System --> DTEC : shows a list with maintenance types
+    deactivate System
+
+    DTEC -> System : selects one maintenance type
+
+    activate System
+        System -> System : validates the maintenance type
+        alt Template is Valid
+            System -> System : register the new maintenance type descrition in database
+        else Template is not Valid
+            System -> DTEC : asks for new maintenance type
+        end
+        System --> DTEC : displays operation success
+    deactivate System
+
+
+@enduml

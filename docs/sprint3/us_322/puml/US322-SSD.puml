@@ -1,0 +1,23 @@
+@startuml
+
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - US322 - As a Drone Tech, I want to edit an exisƟng maintenance type
+
+autonumber
+
+actor "Drone Tech" as DTEC
+
+participant ":System" as System
+
+activate DTEC
+
+    DTEC -> System : asks for list of maintenance types
+    activate System
+
+        System --> DTEC : shows a list with maintenance types
+    deactivate System
+
+@enduml

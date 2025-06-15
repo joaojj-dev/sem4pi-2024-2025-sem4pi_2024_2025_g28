@@ -1,0 +1,36 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Sequence Diagram (SD) - US321 - As a Drone Tech, I want to add a maintenance type
+
+autonumber
+
+actor "DroneTech" as DTEC
+participant "«presentation»\nAddMaintenanceTypeUI" as UI
+participant "«presentation»\nAddMaintenanceTypeController" as CTRL
+participant "«application»\nMaintenanceTypeRepository" as Repo
+
+activate DTEC
+
+    DTEC -> UI : asks to create maintenance type
+    activate UI
+
+    UI --> DTEC : asks for maintenance type decription
+
+    DTEC -> UI: gives description
+
+    UI -> CTRL:addMaintenanceType(description)
+
+    CTRL -> Repo: save(maintenance type)
+
+    Repo --> CTRL: maintenance type
+
+    CTRL --> UI: maintenance type
+
+    UI --> DTEC: show success message
+    deactivate UI
+deactivate DTEC
+
+@enduml
